@@ -1,0 +1,12 @@
+{% if owner %}<p><a href="{% url 'collections:bucket' %}">Manage aspirations</a></p>{% endif %}
+<ul>
+{% for aspiration in bucket_page %}
+  <li>
+    {% if owner %}<a href="{% url 'collections:bucket-edit' aspiration.public_id %}">{{ aspiration.display_title }}</a>
+    {% elif aspiration.catalogue_item %}<a href="{% url 'catalogue:detail' aspiration.catalogue_item.public_id %}">{{ aspiration.display_title }}</a>
+    {% else %}{{ aspiration.display_title }}{% endif %}
+    {% if aspiration.fulfilled %}<small>Fulfilled</small>{% endif %}
+  </li>
+{% empty %}<li>No aspirations to show.</li>{% endfor %}
+</ul>
+{% include "components/pagination.html" with page_obj=bucket_page %}

@@ -39,6 +39,7 @@
 | LOK-033 | Complete locally | Verified private album media, editing, download and deletion, and immediate memory photo revocation. |
 | LOK-034 | Complete locally | Verified entry order, private saved-item isolation, consented covers and revocable bookmarks and discovery. |
 | LOK-035 | Complete locally | Verified cross-domain favourites, Home filtering, anonymous preview and current privacy. |
+| LOK-036 | Complete locally | Verified all eligible aspiration types, optional fulfilment, manual order, revocation and no-script Edge reflow. |
 
 LOK-017 tests the architecture end to end with one user. LOK-058 is optional. LOK-067 is private beta and LOK-068 is the public launch gate.
 

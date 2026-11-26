@@ -662,6 +662,10 @@ Support:
 
 No deadlines, countdowns or completion percentages.
 
+LOK-036 supports custom aspirations and public catalogue targets, optional
+fulfilled state, manual order and per-item visibility. Public visibility
+requires the profile and Lifetime Bucket List page to be accessible.
+
 ## 5.19 Statistics
 
 Provide descriptive insights into saved interests.

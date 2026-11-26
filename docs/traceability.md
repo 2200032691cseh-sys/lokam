@@ -23,6 +23,7 @@ The [task index](../tasks/README.md) maps all 69 tasks to the original brief. Th
 | Photography & Memories (§5.15) | test_lok_033 covers private album uploads, attachment edits, download and deletion, memory revocation, cross-owner denial and no-script reflow. |
 | Collections (§5.16) | test_lok_034 covers mixed ordering, target exclusivity, private entry isolation, cover opt-in, bookmark and discovery revocation, and browser reflow. |
 | Favourites (§5.17) | test_lok_035 covers cross-domain filtering, privacy of originating pages, public preview, Home and keyboard reflow. |
-| Pending requirements | LOK-036–069 list the required checks and dependencies. |
+| Lifetime Bucket List (§5.18) | test_lok_036 covers supported target kinds, optional fulfillment, ordering, visibility revocation and no-script reflow. |
+| Pending requirements | LOK-037–069 list the required checks and dependencies. |
 
 Passing these checks establishes the behaviours they exercise. The default suite skips opt-in live-provider tests.

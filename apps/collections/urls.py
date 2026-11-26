@@ -1,9 +1,12 @@
 from django.urls import path
 
-from . import views
+from . import bucket, views
 
 app_name = "collections"
 urlpatterns = [
+    path("bucket/", bucket.aspirations, name="bucket"),
+    path("bucket/new/", bucket.edit_aspiration, name="bucket-new"),
+    path("bucket/<uuid:public_id>/", bucket.edit_aspiration, name="bucket-edit"),
     path("", views.index, name="index"),
     path("new/", views.edit, name="new"),
     path("<uuid:collection_id>/", views.detail, name="detail"),

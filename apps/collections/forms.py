@@ -6,7 +6,48 @@ from apps.libraries.models import UserItem
 from apps.libraries.services import available_items
 from apps.media.models import AssetState, MediaAsset
 
-from .models import Collection
+from .models import BucketListItem, Collection
+from .services import bucket_targets
+
+
+class BucketListForm(forms.ModelForm):
+    catalogue_id = forms.UUIDField(required=False, widget=forms.HiddenInput)
+
+    class Meta:
+        model = BucketListItem
+        fields = ["title", "position", "fulfilled", "visibility"]
+        labels = {"title": "Custom aspiration"}
+        help_texts = {
+            "position": "Lower numbers appear first.",
+            "fulfilled": "Optional",
+        }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if self.instance.catalogue_item_id:
+            self.fields["title"].disabled = True
+
+    def clean(self):
+        data = super().clean()
+        if self.errors:
+            return data
+        identifier, title = data.get("catalogue_id"), data.get("title")
+        if self.instance.pk and identifier:
+            self.add_error(
+                "title", "Add a new aspiration to choose a different catalogue item."
+            )
+        elif identifier:
+            item = bucket_targets().filter(public_id=identifier).first()
+            if item is None or title:
+                self.add_error(
+                    "title",
+                    "Choose one eligible catalogue item or enter a custom aspiration.",
+                )
+            else:
+                self.instance.catalogue_item = item
+        elif not (self.instance.catalogue_item_id or title):
+            self.add_error("title", "Enter a custom aspiration.")
+        return data
 
 
 class DestinationChoices(forms.ModelMultipleChoiceField):

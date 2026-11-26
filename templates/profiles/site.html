@@ -58,6 +58,8 @@
       {% include "profiles/memories.html" %}
     {% elif collection_page is not None %}
       {% include "profiles/collections.html" %}
+    {% elif bucket_page is not None %}
+      {% include "profiles/bucket.html" %}
     {% elif page.key == "favourites" %}
       {% include "profiles/favourites.html" %}
     {% elif item_page is not None %}

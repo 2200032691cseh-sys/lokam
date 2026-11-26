@@ -80,3 +80,38 @@ class Bookmark(models.Model):
                 fields=("owner", "collection"), name="collections_unique_bookmark"
             )
         ]
+
+
+class BucketListItem(models.Model):
+    public_id = models.UUIDField(default=uuid.uuid4, unique=True, editable=False)
+    owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
+    catalogue_item = models.ForeignKey(
+        "catalogue.CatalogueItem", null=True, blank=True, on_delete=models.CASCADE
+    )
+    title = models.CharField(max_length=240, blank=True)
+    position = models.PositiveIntegerField(default=0)
+    fulfilled = models.BooleanField(default=False)
+    visibility = models.CharField(
+        max_length=9, choices=Visibility.choices, default=Visibility.PRIVATE
+    )
+
+    @property
+    def display_title(self):
+        return self.catalogue_item.title if self.catalogue_item_id else self.title
+
+    class Meta:
+        constraints = [
+            models.CheckConstraint(
+                condition=(models.Q(catalogue_item__isnull=True) & ~models.Q(title=""))
+                | models.Q(catalogue_item__isnull=False, title=""),
+                name="collections_bucket_exactly_one_target",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(visibility__in=Visibility.values),
+                name="collections_bucket_known_visibility",
+            ),
+            models.UniqueConstraint(
+                fields=("owner", "catalogue_item"),
+                name="collections_unique_catalogue_aspiration",
+            ),
+        ]

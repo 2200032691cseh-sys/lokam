@@ -1,5 +1,17 @@
 # Verified development progress
 
+## LOK-036 Lifetime Bucket List
+
+Completed ordered custom and catalogue aspirations, optional fulfilment, and
+per-item visibility. Public display requires the profile and origin page,
+and withdrawn canonical targets disappear on the next request.
+
+The standard suite passed 70 tests with 20 opt-in cases skipped. Two focused
+cases passed with Edge enabled. Local documentation, Ruff, typing,
+boundaries, secret scanning, Django and migration drift checks passed.
+
+Resume with [LOK-037 Statistics](../tasks/LOK-037-statistics.md).
+
 ## LOK-035 Favourites
 
 Completed unified cross-domain favourites with title, type and Home
@@ -10,8 +22,6 @@ The standard suite passed 69 tests with 19 opt-in cases skipped. Both
 focused cases passed with Edge enabled after adjusting the test locator to
 match the rendered field label. Local documentation, Ruff, typing,
 boundaries, secrets, Django and migration drift checks passed.
-
-Resume with [LOK-036 Lifetime Bucket List](../tasks/LOK-036-lifetime-bucket-list.md).
 
 ## LOK-034 Cross-domain Collections
 
