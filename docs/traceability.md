@@ -14,6 +14,7 @@ The [task index](../tasks/README.md) maps all 69 tasks to the original brief. Th
 | History (§5.6) | test_lok_024 covers signed acquisition, owner-only notes, favourites, filtering, chronological constraints and reviewed relationships. The live smoke command is separate. |
 | Culture & Heritage (§5.7) | test_lok_025 integration coverage and the lok_025 browser case cover private saves, local-name search, reviewed links, alphabetical display and keyboard reflow. |
 | Travel & Map (§5.8) | test_lok_026 and the lok_026 browser case cover visit states, coordinate constraints, private collection scope, map controls, keyboard reflow and tile failure. |
-| Pending requirements | LOK-027–069 list the required checks and dependencies. |
+| Food & Cuisine (§5.9) | test_lok_027 and its browser case cover reviewed regional links, private recipes and food notes, restaurant filtering and reflow without JavaScript. |
+| Pending requirements | LOK-028–069 list the required checks and dependencies. |
 
 Passing these checks establishes the behaviours they exercise. The default suite skips opt-in live-provider tests.

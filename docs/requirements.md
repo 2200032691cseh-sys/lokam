@@ -438,6 +438,11 @@ Support:
 
 Do not implement nutrition scoring, calorie tracking or weight management.
 
+LOK-027 provides dish and cuisine details, restaurant saves, private food
+notes and recipe links. The owner can record ingredients, flavours and textures
+on a save. Shared regional traditions and links to culture, cuisine and
+destinations use catalogue citations and the existing review gate.
+
 ## 5.10 Languages
 
 Support:

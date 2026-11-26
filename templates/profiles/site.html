@@ -29,6 +29,9 @@
       <p><a href="{% url 'libraries:manual' %}?kind=place">Add a destination</a></p>
       <p><a href="{% url 'collections:travel' %}">Travel collections</a></p>
     {% endif %}
+    {% if owner and page.key == "food-cuisine" %}
+      <p><a href="{% url 'libraries:manual' %}?kind=dish">Add a dish</a> · <a href="{% url 'libraries:add' %}">Find food or restaurants</a></p>
+    {% endif %}
     {% if library_filter %}
       <form method="get">
         {% include "components/form_fields.html" with form=library_filter %}

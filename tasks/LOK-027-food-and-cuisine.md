@@ -1,6 +1,6 @@
 # LOK-027 Food and cuisine
 
-**Status** Planned. Architecture and task authorization required before implementation.
+**Status** Complete locally. See [progress](../docs/progress.md) for verification.
 
 ## Problem being solved
 
@@ -32,17 +32,27 @@ See [decision register](../docs/decisions/README.md) for ADR-001 through ADR-004
 
 ## Files to create or modify
 
-apps/catalogue/, apps/libraries/, templates/libraries/food.html. Add task-specific verification in the closest appropriate suite when code is in scope.
+The catalogue stores public dish and cuisine detail. The library and profile
+reuse their scoped editor and list. Public food descriptions render through
+`templates/catalogue/food_details.html`.
 
 ## Database changes
 
 Add or revise Dish and Cuisine using the [schema contract](../docs/database.md). Verify constraints against PostgreSQL.
+
+Food annotations are tied one-to-one to the personal save. Links and notes
+remain under owner-only editing.
 
 ## Implementation instructions
 
 1. Verify the named dependencies and identify the affected model, service, route or operator workflow.
 2. Model dishes, ingredients, textures, flavours, recipes, restaurants and personal experiences.
 3. Verify the workflow through its normal entry point and record the evidence.
+
+Operators use `curate_food` with a stable catalogue UUID and citation to add
+shared food details. The optional cuisine, culture and region references
+stage graph links. Final publication uses the existing evidence review
+command. Saved recipe links are private and only navigate on user action.
 
 ## Security considerations
 

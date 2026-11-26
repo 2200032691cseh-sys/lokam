@@ -22,6 +22,9 @@
 {% if item.kind == "culture" %}
   {% include "catalogue/culture_details.html" with culture=item.culture %}
 {% endif %}
+{% if item.kind == "dish" or item.kind == "cuisine" %}
+  {% include "catalogue/food_details.html" %}
+{% endif %}
 {% if item.kind == "place" and item.place.latitude is not None and item.place.longitude is not None and item.place %}
   {% include "catalogue/place_details.html" %}
 {% endif %}

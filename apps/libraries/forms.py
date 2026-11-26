@@ -17,6 +17,7 @@ from apps.integrations.adapters import MUSIC_ENDPOINTS
 from .models import (
     STATE_OPTIONS,
     BookAnnotation,
+    FoodAnnotation,
     MovieAnnotation,
     MusicAnnotation,
     SaveState,
@@ -165,6 +166,20 @@ class ItemSettingsForm(forms.ModelForm):
             ]
 
 
+class FoodAnnotationForm(forms.ModelForm):
+    recipe_url = forms.URLField(
+        label="Saved recipe URL",
+        help_text="Only you can see this link.",
+        required=False,
+        max_length=500,
+        assume_scheme="https",
+    )
+
+    class Meta:
+        model = FoodAnnotation
+        fields = ["ingredients", "flavours", "textures", "recipe_url"]
+
+
 class BookAnnotationForm(forms.ModelForm):
     class Meta:
         model = BookAnnotation
@@ -303,6 +318,18 @@ class LibraryFilterForm(forms.Form):
                 choices=[
                     ("", "All cultural types"),
                     *CATALOGUE_SUBTYPES["culture"].items(),
+                ],
+            )
+        if kind == ItemKind.DISH:
+            self.fields["query"].label = "Food, restaurant or ingredient"
+            self.fields["food_type"] = forms.ChoiceField(
+                required=False,
+                label="Food type",
+                choices=[
+                    ("", "All food and restaurants"),
+                    (ItemKind.DISH, "Dish"),
+                    (ItemKind.CUISINE, "Cuisine"),
+                    (ItemKind.PLACE, "Restaurant"),
                 ],
             )
 

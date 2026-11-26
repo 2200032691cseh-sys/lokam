@@ -18,6 +18,9 @@
   {% if annotation_form %}
     <fieldset><legend>{{ annotation_heading }}</legend>
       {% include "components/form_fields.html" with form=annotation_form %}
+      {% if annotation_form.instance.recipe_link %}
+        <p><a href="{{ annotation_form.instance.recipe_link }}" rel="noreferrer">Open saved recipe</a></p>
+      {% endif %}
     </fieldset>
   {% endif %}
   <button type="submit">Save changes</button>

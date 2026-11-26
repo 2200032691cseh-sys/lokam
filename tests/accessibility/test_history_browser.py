@@ -6,6 +6,7 @@ from django.urls import reverse
 from apps.catalogue.models import (
     CatalogueItem,
     Culture,
+    Dish,
     HistoricalEntity,
     ItemKind,
     Place,
@@ -22,6 +23,7 @@ from apps.catalogue.models import (
         pytest.param(ItemKind.HISTORY, "event", "490 BCE", id="lok_024"),
         pytest.param(ItemKind.CULTURE, "festival", "Local festival", id="lok_025"),
         pytest.param(ItemKind.PLACE, "museum", "Location", id="lok_026"),
+        pytest.param(ItemKind.DISH, "", "Food details", id="lok_027"),
     ],
 )
 def test_detail_reflows_and_supports_keyboard(live_server, kind, subtype, detail):
@@ -37,8 +39,10 @@ def test_detail_reflows_and_supports_keyboard(live_server, kind, subtype, detail
         HistoricalEntity.objects.create(item=item, start_year=-490, end_year=-489)
     elif kind == ItemKind.CULTURE:
         Culture.objects.create(item=item, local_name=detail)
-    else:
+    elif kind == ItemKind.PLACE:
         Place.objects.create(item=item, latitude=0, longitude=0)
+    else:
+        Dish.objects.create(item=item, ingredients="Rice and herbs")
     url = live_server.url + reverse("catalogue:detail", args=[item.public_id])
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(channel="msedge")

@@ -327,6 +327,22 @@ class Place(models.Model):
         ]
 
 
+class Cuisine(models.Model):
+    item = models.OneToOneField(
+        CatalogueItem, on_delete=models.CASCADE, related_name="cuisine"
+    )
+    regional_tradition = models.CharField(max_length=400, blank=True)
+
+
+class Dish(models.Model):
+    item = models.OneToOneField(
+        CatalogueItem, on_delete=models.CASCADE, related_name="dish"
+    )
+    ingredients = models.CharField(max_length=600, blank=True)
+    flavours = models.CharField(max_length=300, blank=True)
+    textures = models.CharField(max_length=300, blank=True)
+
+
 class Person(models.Model):
     item = models.OneToOneField(
         CatalogueItem, on_delete=models.CASCADE, related_name="person"

@@ -8,7 +8,9 @@ from django.db.models import Q
 
 from apps.catalogue.models import (
     CatalogueItem,
+    Cuisine,
     Culture,
+    Dish,
     HistoricalEntity,
     ItemKind,
     Place,
@@ -147,7 +149,18 @@ def save_manual_item(
         Place.objects.get_or_create(
             item=item, defaults={"latitude": latitude, "longitude": longitude}
         )
+    if kind == ItemKind.DISH:
+        Dish.objects.get_or_create(item=item)
+    if kind == ItemKind.CUISINE:
+        Cuisine.objects.get_or_create(item=item)
     return save_item(owner, item)
+
+
+def page_kind_filter(key):
+    eligible = Q(item__kind__in=PAGE_KINDS.get(key, ()))
+    if key == PageKey.FOOD:
+        eligible |= Q(item__kind=ItemKind.PLACE, item__subtype="restaurant")
+    return eligible
 
 
 def page_items(profile, viewer, page):
@@ -156,8 +169,8 @@ def page_items(profile, viewer, page):
         UserItem.objects.select_related(*relations)
         .filter(
             access_filter(viewer, owner_field="owner_id"),
+            page_kind_filter(page.key),
             owner_id=profile.user_id,
-            item__kind__in=PAGE_KINDS.get(page.key, ()),
             item__in=available_items(viewer),
             owner__profile__pages__in=visible_pages(
                 profile, viewer, include_disabled_for_owner=True
@@ -168,7 +181,15 @@ def page_items(profile, viewer, page):
 
 
 def filter_saved_items(
-    rows, *, state, query, favourite, music_kind="", history_type="", culture_type=None
+    rows,
+    *,
+    state,
+    query,
+    favourite,
+    music_kind="",
+    history_type="",
+    culture_type=None,
+    food_type=None,
 ):
     if state:
         rows = rows.filter(state=state)
@@ -178,12 +199,20 @@ def filter_saved_items(
         rows = rows.filter(item__kind=music_kind)
     if subtype := history_type or culture_type:
         rows = rows.filter(item__subtype=subtype)
+    if food_type:
+        rows = rows.filter(item__kind=food_type)
     if not query:
         return rows
     if culture_type is not None:
         return rows.filter(
             Q(item__title_key__contains=query)
             | Q(item__culture__local_name__icontains=query)
+            | Q(item__aliases__title_key__contains=query)
+        ).distinct()
+    if food_type is not None:
+        return rows.filter(
+            Q(item__title_key__contains=query)
+            | Q(item__dish__ingredients__icontains=query)
             | Q(item__aliases__title_key__contains=query)
         ).distinct()
     names = public_items().filter(title_key__contains=query)

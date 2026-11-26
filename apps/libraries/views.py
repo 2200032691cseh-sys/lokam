@@ -18,6 +18,7 @@ from apps.integrations.http import ProviderUnavailable
 
 from .forms import (
     BookAnnotationForm,
+    FoodAnnotationForm,
     ItemSettingsForm,
     ManualItemForm,
     MovieAnnotationForm,
@@ -27,6 +28,7 @@ from .forms import (
 )
 from .models import (
     BookAnnotation,
+    FoodAnnotation,
     MovieAnnotation,
     MusicAnnotation,
     TVAnnotation,
@@ -62,6 +64,13 @@ ANNOTATION_FORMS = {
         "Personal film details",
     ),
     ItemKind.SHOW: (TVAnnotation, TVAnnotationForm, "tv", "Personal TV details"),
+    ItemKind.CUISINE: (
+        FoodAnnotation,
+        FoodAnnotationForm,
+        "food",
+        "Private food details",
+    ),
+    ItemKind.DISH: (FoodAnnotation, FoodAnnotationForm, "food", "Private food details"),
     **{
         kind: (MusicAnnotation, MusicAnnotationForm, "music", "Personal music details")
         for kind in MUSIC_ENDPOINTS
@@ -163,7 +172,10 @@ def edit(request, saved_id):
     form = ItemSettingsForm(data, instance=saved)
     annotation_form = None
     heading = ""
-    if config := ANNOTATION_FORMS.get(saved.item.kind):
+    config = ANNOTATION_FORMS.get(saved.item.kind)
+    if saved.item.kind == ItemKind.PLACE and saved.item.subtype == "restaurant":
+        config = ANNOTATION_FORMS[ItemKind.DISH]
+    if config:
         model, factory, prefix, heading = config
         annotation = model.objects.filter(saved_item=saved).first() or model(
             saved_item=saved

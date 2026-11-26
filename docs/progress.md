@@ -1,5 +1,20 @@
 # Verified development progress
 
+## LOK-027 Food & Cuisine
+
+Completed dish and cuisine details, private food annotations and recipe
+links, restaurant filtering and review-gated context links. The existing
+library note supports personal food experiences. Shared content requires a
+source citation, and coverage depends on curation.
+
+The focused PostgreSQL checks passed. The full suite with Playwright and Edge
+passed 60 tests with six opt-in legacy provider tests skipped. Edge verified
+food detail at 320px and 1280px with JavaScript disabled. Documentation,
+Ruff, mypy, import boundaries, secret scanning, Django and migration drift
+checks passed locally.
+
+Resume with [LOK-028 Languages](../tasks/LOK-028-languages.md).
+
 ## LOK-026 Travel and Map
 
 Completed the destination list, optional validated coordinates, typed Wikidata
@@ -15,8 +30,6 @@ The browser intercepted tile requests to verify opt-in, attribution and the
 fallback without depending on provider availability. Live tile capacity
 remains unverified. Django, migration drift, lint, format, mypy, boundary,
 secret and documentation checks passed locally.
-
-Resume with [LOK-027 Food & Cuisine](../tasks/LOK-027-food-and-cuisine.md).
 
 ## LOK-025 Culture & Heritage
 

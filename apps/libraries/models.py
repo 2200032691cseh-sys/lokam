@@ -1,7 +1,7 @@
 import uuid
 
 from django.conf import settings
-from django.core.validators import MaxValueValidator, MinValueValidator
+from django.core.validators import MaxValueValidator, MinValueValidator, URLValidator
 from django.db import models
 
 from apps.catalogue.models import CatalogueItem, ItemKind
@@ -73,6 +73,26 @@ class UserItem(models.Model):
                 name="libraries_valid_rating",
             ),
         ]
+
+
+class FoodAnnotation(models.Model):
+    saved_item = models.OneToOneField(
+        UserItem, on_delete=models.CASCADE, related_name="food_annotation"
+    )
+    ingredients = models.CharField(max_length=600, blank=True)
+    flavours = models.CharField(max_length=300, blank=True)
+    textures = models.CharField(max_length=300, blank=True)
+    recipe_url = models.URLField(
+        max_length=500, blank=True, validators=[URLValidator(schemes=["https", "http"])]
+    )
+
+    @property
+    def recipe_link(self):
+        return (
+            self.recipe_url
+            if self.recipe_url.startswith(("https://", "http://"))
+            else ""
+        )
 
 
 class BookAnnotation(models.Model):

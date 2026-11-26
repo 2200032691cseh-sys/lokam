@@ -1,0 +1,11 @@
+{% if item.dish.ingredients or item.dish.flavours or item.dish.textures or item.cuisine.regional_tradition %}
+  <section aria-labelledby="food-details">
+    <h2 id="food-details">Food details</h2>
+    <dl>
+      {% if item.dish.ingredients %}<dt>Ingredients</dt><dd>{{ item.dish.ingredients }}</dd>{% endif %}
+      {% if item.dish.flavours %}<dt>Flavours</dt><dd>{{ item.dish.flavours }}</dd>{% endif %}
+      {% if item.dish.textures %}<dt>Textures</dt><dd>{{ item.dish.textures }}</dd>{% endif %}
+      {% if item.cuisine.regional_tradition %}<dt>Regional tradition</dt><dd>{{ item.cuisine.regional_tradition }}</dd>{% endif %}
+    </dl>
+  </section>
+{% endif %}
