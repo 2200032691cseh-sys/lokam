@@ -1,0 +1,52 @@
+{% extends "platform/base.html" %}
+{% block title %}Connections | Lokam{% endblock %}
+{% block content %}
+<h1>Connections</h1>
+<form method="post">
+  {% csrf_token %}
+  {{ form.username.as_field_group }}
+  {{ form.action.errors }}
+  <button type="submit" name="action" value="follow">Follow or request access</button>
+</form>
+<h2>Incoming requests</h2>
+<ul>{% for row in requests %}
+  <li>{{ row.follower.username }}
+    <form method="post" aria-label="Request from {{ row.follower.username }}">
+      {% csrf_token %}
+      <input type="hidden" name="username" value="{{ row.follower.username }}">
+      <button type="submit" name="action" value="approve">Approve</button>
+      <button type="submit" name="action" value="reject">Reject</button>
+    </form>
+  </li>
+{% empty %}<li>No incoming requests.</li>{% endfor %}</ul>
+<h2>Followers</h2>
+<ul>{% for row in followers %}
+  <li>{{ row.follower.username }}{% if row.follower_id in mutual %} · Mutual{% endif %}
+    <form method="post" aria-label="Follower {{ row.follower.username }}">
+      {% csrf_token %}
+      <input type="hidden" name="username" value="{{ row.follower.username }}">
+      <button type="submit" name="action" value="remove">Remove follower</button>
+    </form>
+  </li>
+{% empty %}<li>No followers.</li>{% endfor %}</ul>
+<h2>Following</h2>
+<ul>{% for row in following %}
+  <li>{{ row.target.username }}{% if row.target_id in mutual %} · Mutual{% endif %}
+    <form method="post" aria-label="Following {{ row.target.username }}">
+      {% csrf_token %}
+      <input type="hidden" name="username" value="{{ row.target.username }}">
+      <button type="submit" name="action" value="unfollow">Unfollow</button>
+    </form>
+  </li>
+{% empty %}<li>No accepted follows.</li>{% endfor %}</ul>
+<h2>Outgoing requests</h2>
+<ul>{% for row in pending %}
+  <li>{{ row.target.username }}
+    <form method="post" aria-label="Request to {{ row.target.username }}">
+      {% csrf_token %}
+      <input type="hidden" name="username" value="{{ row.target.username }}">
+      <button type="submit" name="action" value="unfollow">Cancel request</button>
+    </form>
+  </li>
+{% empty %}<li>No outgoing requests.</li>{% endfor %}</ul>
+{% endblock %}

@@ -1,6 +1,12 @@
 # Privacy and authorization
 
-The profile and page visibility queries also constrain site navigation. Owners can preview the same personal content an anonymous visitor would see and manage a hidden page. Follower visibility stays restricted to owners until approved follow relationships are implemented. Changes apply to subsequent visitor requests.
+The profile and page visibility queries also constrain site navigation. Owners can preview the same personal content an anonymous visitor would see and manage a hidden page. Approved followers can access follower-visible records when the containing profile and page also allow access. Pending requests grant no access. Changes apply to subsequent visitor requests.
+
+Members can follow a public profile or request access by username. For
+nonpublic profiles, the target approves or declines the request. Owners see
+their own incoming requests, followers, outgoing requests and following list.
+Mutual means both directions are accepted. Removing a follower or unfollowing
+revokes follower access on subsequent reads.
 
 External search is explicit. The result confirmation is signed for the current member and expires after ten minutes. Manual catalogue entries and their relationships stay owner-only. A visitor sees a shared saved title only when the profile, origin page, relationship and catalogue record all allow access. Notes remain owner-only.
 

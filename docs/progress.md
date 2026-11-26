@@ -1,13 +1,24 @@
 # Verified development progress
 
+## LOK-049 Follows and Requests
+
+Added owner-only Connections lists with request, approval, rejection,
+removal and mutual following. Accepted follow relationships feed the
+composed visibility policy. The integration test covered repeat requests,
+unrelated-member denial, pending access, mutual state and revocation.
+The standard regression run passed 93 tests with 26 opt-in cases skipped.
+The focused Edge check passed keyboard submission and reflow at 320px and
+1280px without JavaScript. Lint, formatting, Django and migration drift
+checks passed.
+
+Resume with [LOK-050 Public Discovery and Sharing](../tasks/LOK-050-public-discovery-and-sharing.md).
+
 ## LOK-048 Recommendation Evaluation
 
 Measured the current ranker against labelled English and Telugu fixtures.
 Precision@3 was 0.778 and recall@3 was 1.000 across three nonempty cases.
 The run found zero private results or unsupported factual explanations and
 used at most 12 database queries per profile.
-
-Resume with [LOK-049 Follows and Requests](../tasks/LOK-049-follows-and-requests.md).
 
 ## LOK-047 Feedback and Reset
 

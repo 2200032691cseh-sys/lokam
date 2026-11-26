@@ -36,6 +36,7 @@ The [task index](../tasks/README.md) maps all 69 tasks to the original brief. Th
 | Onboarding and Discover (§6–8) | test_lok_046 covers optional themes, public eligibility, duplicate prevention, scoped filters, owner-only rediscovery and keyboard submission without JavaScript. |
 | Feedback and reset (§8.8–8.9) | test_lok_047 covers score changes, dismissal, owner binding, generation fencing, retry and rebuild. |
 | Recommendation evaluation (§8.10, §24) | test_lok_048 measures labelled relevance, diversity, coverage, query cost, privacy and evidence correctness. |
-| Pending requirements | LOK-049–069 list the required checks and dependencies. |
+| Follows and requests (§6, §11) | test_lok_049 verifies pair transitions, approved follower access, mutual states, owner lists and revocation. |
+| Pending requirements | LOK-050–069 list the required checks and dependencies. |
 
 Passing these checks establishes the behaviours they exercise. The default suite skips opt-in live-provider tests.

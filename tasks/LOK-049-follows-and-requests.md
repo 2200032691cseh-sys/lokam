@@ -1,6 +1,6 @@
 # LOK-049 Follows and requests
 
-**Status** Planned. Architecture and task authorization required before implementation.
+**Status** Complete locally. See [verification](../docs/progress.md).
 
 ## Problem being solved
 
