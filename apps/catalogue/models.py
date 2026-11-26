@@ -343,6 +343,14 @@ class Dish(models.Model):
     textures = models.CharField(max_length=300, blank=True)
 
 
+class Language(models.Model):
+    item = models.OneToOneField(
+        CatalogueItem, on_delete=models.CASCADE, related_name="language_detail"
+    )
+    writing_system = models.CharField(max_length=240, blank=True)
+    script_sample = models.CharField(max_length=300, blank=True)
+
+
 class Person(models.Model):
     item = models.OneToOneField(
         CatalogueItem, on_delete=models.CASCADE, related_name="person"

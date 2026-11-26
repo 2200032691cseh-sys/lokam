@@ -18,6 +18,7 @@ from .models import (
     STATE_OPTIONS,
     BookAnnotation,
     FoodAnnotation,
+    LanguageEntry,
     MovieAnnotation,
     MusicAnnotation,
     SaveState,
@@ -48,6 +49,7 @@ class ManualItemForm(forms.Form):
             ("History", tuple(CATALOGUE_SUBTYPES["history"].items())),
             ("Culture and Heritage", tuple(CATALOGUE_SUBTYPES["culture"].items())),
             ("Travel", tuple(CATALOGUE_SUBTYPES["place"].items())),
+            ("Languages", tuple(CATALOGUE_SUBTYPES["language"].items())),
         ],
     )
     local_name = forms.CharField(
@@ -89,15 +91,21 @@ class ManualItemForm(forms.Form):
         kind = data.get("kind")
         if kind != ItemKind.CULTURE and data.get("local_name"):
             self.add_error("local_name", "This field applies to culture only.")
-        if kind in {ItemKind.HISTORY, ItemKind.CULTURE, ItemKind.PLACE}:
+        if kind in {
+            ItemKind.HISTORY,
+            ItemKind.CULTURE,
+            ItemKind.PLACE,
+            ItemKind.LANGUAGE,
+        }:
             subtype = data.get("subtype")
-            if (subtype or kind != ItemKind.PLACE) and (
+            if (subtype or kind in {ItemKind.HISTORY, ItemKind.CULTURE}) and (
                 subtype not in CATALOGUE_SUBTYPES[kind] and "subtype" not in self.errors
             ):
                 self.add_error("subtype", "Choose a subject type for this category.")
         elif data.get("subtype"):
             self.add_error(
-                "subtype", "This field applies to history, culture and travel only."
+                "subtype",
+                "This field applies to history, culture, travel and languages.",
             )
         latitude, longitude = data.get("latitude"), data.get("longitude")
         if kind != ItemKind.PLACE:
@@ -153,7 +161,7 @@ class ItemSettingsForm(forms.ModelForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        if self.instance.item.kind == ItemKind.CULTURE:
+        if self.instance.item.kind in {ItemKind.CULTURE, ItemKind.LANGUAGE}:
             self.fields.pop("rating")
         states = [
             SaveState.SAVED,
@@ -164,6 +172,39 @@ class ItemSettingsForm(forms.ModelForm):
             self.fields["visibility"].choices = [
                 (Visibility.PRIVATE, Visibility.PRIVATE.label)
             ]
+
+
+class LanguageEntryForm(forms.ModelForm):
+    url = forms.URLField(
+        label="Resource URL",
+        required=False,
+        max_length=500,
+        assume_scheme="https",
+    )
+
+    class Meta:
+        model = LanguageEntry
+        fields = ["kind", "label", "note", "url"]
+        labels = {"label": "Word, phrase or resource name"}
+
+    def clean(self):
+        data = super().clean()
+        kind = data.get("kind")
+        if (
+            kind
+            and "url" not in self.errors
+            and (
+                bool(data.get("url"))
+                != (
+                    kind in {LanguageEntry.Kind.DICTIONARY, LanguageEntry.Kind.RESOURCE}
+                )
+            )
+        ):
+            self.add_error(
+                "url",
+                "Enter a URL for a dictionary or learning resource. Leave it blank for words and phrases.",
+            )
+        return data
 
 
 class FoodAnnotationForm(forms.ModelForm):
@@ -330,6 +371,16 @@ class LibraryFilterForm(forms.Form):
                     (ItemKind.DISH, "Dish"),
                     (ItemKind.CUISINE, "Cuisine"),
                     (ItemKind.PLACE, "Restaurant"),
+                ],
+            )
+        if kind == ItemKind.LANGUAGE:
+            self.fields["query"].label = "Language, script or writing system"
+            self.fields["language_type"] = forms.ChoiceField(
+                required=False,
+                label="Linguistic type",
+                choices=[
+                    ("", "All language entries"),
+                    *CATALOGUE_SUBTYPES["language"].items(),
                 ],
             )
 

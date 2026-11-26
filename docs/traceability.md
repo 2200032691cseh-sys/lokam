@@ -15,6 +15,7 @@ The [task index](../tasks/README.md) maps all 69 tasks to the original brief. Th
 | Culture & Heritage (§5.7) | test_lok_025 integration coverage and the lok_025 browser case cover private saves, local-name search, reviewed links, alphabetical display and keyboard reflow. |
 | Travel & Map (§5.8) | test_lok_026 and the lok_026 browser case cover visit states, coordinate constraints, private collection scope, map controls, keyboard reflow and tile failure. |
 | Food & Cuisine (§5.9) | test_lok_027 and its browser case cover reviewed regional links, private recipes and food notes, restaurant filtering and reflow without JavaScript. |
-| Pending requirements | LOK-028–069 list the required checks and dependencies. |
+| Languages (§5.10) | test_lok_028 and its browser case cover Unicode entries, private resource links, known state, citation and no-script reflow. |
+| Pending requirements | LOK-029–069 list the required checks and dependencies. |
 
 Passing these checks establishes the behaviours they exercise. The default suite skips opt-in live-provider tests.

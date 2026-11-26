@@ -37,6 +37,7 @@ FILTERABLE_PAGES = {
     PageKey.CULTURE: ItemKind.CULTURE,
     PageKey.TRAVEL: ItemKind.PLACE,
     PageKey.FOOD: ItemKind.DISH,
+    PageKey.LANGUAGES: ItemKind.LANGUAGE,
 }
 
 

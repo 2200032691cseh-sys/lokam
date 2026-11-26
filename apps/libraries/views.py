@@ -20,6 +20,7 @@ from .forms import (
     BookAnnotationForm,
     FoodAnnotationForm,
     ItemSettingsForm,
+    LanguageEntryForm,
     ManualItemForm,
     MovieAnnotationForm,
     MusicAnnotationForm,
@@ -29,6 +30,7 @@ from .forms import (
 from .models import (
     BookAnnotation,
     FoodAnnotation,
+    LanguageEntry,
     MovieAnnotation,
     MusicAnnotation,
     TVAnnotation,
@@ -207,3 +209,50 @@ def remove(request, saved_id):
     saved.delete()
     messages.success(request, "Removed from your library.")
     return redirect("libraries:index")
+
+
+@never_cache
+@login_required
+@require_http_methods(["GET", "POST"])
+@transaction.atomic
+def language_entries(request, saved_id):
+    saved_items = UserItem.objects.select_related("item").filter(
+        owner=request.user, item__kind=ItemKind.LANGUAGE
+    )
+    if request.method == "POST":
+        saved_items = saved_items.select_for_update(of=("self",))
+    saved = get_object_or_404(saved_items, public_id=saved_id)
+    form = LanguageEntryForm(request.POST if request.method == "POST" else None)
+    if form.is_valid():
+        data = form.cleaned_data
+        saved.language_entries.get_or_create(
+            kind=data["kind"],
+            label=data["label"],
+            url=data["url"],
+            defaults={"note": data["note"]},
+        )
+        return redirect("libraries:language-entries", saved_id)
+    entries = saved.language_entries.order_by("kind", "label", "pk")
+    return render(
+        request,
+        "libraries/language_entries.html",
+        {
+            "saved": saved,
+            "form": form,
+            "page_obj": Paginator(entries, 24).get_page(request.GET.get("page")),
+        },
+    )
+
+
+@never_cache
+@login_required
+@require_POST
+def remove_language_entry(request, saved_id, entry_id):
+    entry = get_object_or_404(
+        LanguageEntry,
+        public_id=entry_id,
+        saved_item__public_id=saved_id,
+        saved_item__owner=request.user,
+    )
+    entry.delete()
+    return redirect("libraries:language-entries", saved_id)

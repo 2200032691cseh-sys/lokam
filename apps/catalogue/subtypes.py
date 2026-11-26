@@ -27,6 +27,13 @@ CATALOGUE_SUBTYPES: dict[str, dict[str, str]] = {
         "experience": "Cultural experience",
     },
     "tv-show": {"documentary": "Documentary"},
+    "language": {
+        "language": "Language",
+        "writing-system": "Writing system",
+        "script": "Script",
+        "alphabet": "Alphabet",
+        "linguistic-subject": "Linguistic subject",
+    },
     "place": {
         "country": "Country",
         "region": "Region",

@@ -75,6 +75,42 @@ class UserItem(models.Model):
         ]
 
 
+class LanguageEntry(models.Model):
+    class Kind(models.TextChoices):
+        WORD = "word", "Favourite word"
+        PHRASE = "phrase", "Favourite phrase"
+        DICTIONARY = "dictionary", "Dictionary"
+        RESOURCE = "resource", "Learning resource"
+
+    public_id = models.UUIDField(default=uuid.uuid4, unique=True, editable=False)
+    saved_item = models.ForeignKey(
+        UserItem, on_delete=models.CASCADE, related_name="language_entries"
+    )
+    kind = models.CharField(max_length=12, choices=Kind.choices)
+    label = models.CharField(max_length=120)
+    note = models.CharField(max_length=500, blank=True)
+    url = models.URLField(
+        max_length=500, blank=True, validators=[URLValidator(schemes=["https", "http"])]
+    )
+
+    @property
+    def link(self):
+        return self.url if self.url.startswith(("https://", "http://")) else ""
+
+    class Meta:
+        constraints = [
+            models.CheckConstraint(
+                condition=models.Q(kind__in=("word", "phrase"), url="")
+                | (models.Q(kind__in=("dictionary", "resource")) & ~models.Q(url="")),
+                name="libraries_language_entry_kind_and_url",
+            ),
+            models.UniqueConstraint(
+                fields=("saved_item", "kind", "label", "url"),
+                name="libraries_language_entry_unique",
+            ),
+        ]
+
+
 class FoodAnnotation(models.Model):
     saved_item = models.OneToOneField(
         UserItem, on_delete=models.CASCADE, related_name="food_annotation"

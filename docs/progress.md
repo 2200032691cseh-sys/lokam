@@ -1,5 +1,21 @@
 # Verified development progress
 
+## LOK-028 Languages
+
+Completed cited writing-system and script detail, known and interest states,
+and a private library for favourite words, phrases, dictionaries and learning
+links. The database checks entry kind and URL presence. Owner checks protect
+views and mutations. The existing reviewed graph handles shared connections
+when identifiers and evidence are available.
+
+Two focused PostgreSQL checks passed. The full PostgreSQL and Edge suite
+passed 63 tests with six opt-in legacy provider tests skipped. Edge verified
+Unicode detail rendering and keyboard reflow at 320px and 1280px without
+JavaScript. Documentation, Ruff, mypy, boundary, secret, Django and migration
+drift checks passed locally.
+
+Resume with [LOK-029 Mythology & Folklore](../tasks/LOK-029-mythology-and-folklore.md).
+
 ## LOK-027 Food & Cuisine
 
 Completed dish and cuisine details, private food annotations and recipe
@@ -12,8 +28,6 @@ passed 60 tests with six opt-in legacy provider tests skipped. Edge verified
 food detail at 320px and 1280px with JavaScript disabled. Documentation,
 Ruff, mypy, import boundaries, secret scanning, Django and migration drift
 checks passed locally.
-
-Resume with [LOK-028 Languages](../tasks/LOK-028-languages.md).
 
 ## LOK-026 Travel and Map
 

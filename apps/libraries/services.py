@@ -13,6 +13,7 @@ from apps.catalogue.models import (
     Dish,
     HistoricalEntity,
     ItemKind,
+    Language,
     Place,
     Predicate,
     normalize_name,
@@ -153,6 +154,8 @@ def save_manual_item(
         Dish.objects.get_or_create(item=item)
     if kind == ItemKind.CUISINE:
         Cuisine.objects.get_or_create(item=item)
+    if kind == ItemKind.LANGUAGE:
+        Language.objects.get_or_create(item=item)
     return save_item(owner, item)
 
 
@@ -190,6 +193,7 @@ def filter_saved_items(
     history_type="",
     culture_type=None,
     food_type=None,
+    language_type=None,
 ):
     if state:
         rows = rows.filter(state=state)
@@ -197,7 +201,7 @@ def filter_saved_items(
         rows = rows.filter(favourite=True)
     if music_kind in MUSIC_ENDPOINTS:
         rows = rows.filter(item__kind=music_kind)
-    if subtype := history_type or culture_type:
+    if subtype := history_type or culture_type or language_type:
         rows = rows.filter(item__subtype=subtype)
     if food_type:
         rows = rows.filter(item__kind=food_type)
@@ -213,6 +217,12 @@ def filter_saved_items(
         return rows.filter(
             Q(item__title_key__contains=query)
             | Q(item__dish__ingredients__icontains=query)
+            | Q(item__aliases__title_key__contains=query)
+        ).distinct()
+    if language_type is not None:
+        return rows.filter(
+            Q(item__title_key__contains=query)
+            | Q(item__language_detail__writing_system__icontains=query)
             | Q(item__aliases__title_key__contains=query)
         ).distinct()
     names = public_items().filter(title_key__contains=query)

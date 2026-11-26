@@ -1,6 +1,6 @@
 # LOK-028 Languages
 
-**Status** Planned. Architecture and task authorization required before implementation.
+**Status** Complete locally. See [progress](../docs/progress.md) for verification.
 
 ## Problem being solved
 
@@ -32,17 +32,27 @@ See [decision register](../docs/decisions/README.md) for ADR-001 through ADR-004
 
 ## Files to create or modify
 
-apps/catalogue/, apps/libraries/, templates/libraries/languages.html. Add task-specific verification in the closest appropriate suite when code is in scope.
+Catalogue and library detail models, owner-scoped language entry routes,
+`templates/libraries/language_entries.html`, catalogue details and focused
+PostgreSQL and browser tests.
 
 ## Database changes
 
 Add or revise Language and scoped phrases using the [schema contract](../docs/database.md). Verify constraints against PostgreSQL.
+
+The entry kind determines whether a URL is required. Words and phrases keep
+their original Unicode and use no URL. Dictionary and learning-resource
+entries require an HTTP(S) URL.
 
 ## Implementation instructions
 
 1. Verify the named dependencies and identify the affected model, service, route or operator workflow.
 2. Add scripts, words, phrases, dictionaries, learning links and known/interest state.
 3. Verify the workflow through its normal entry point and record the evidence.
+
+Use `curate_language` to record sourced shared script details. An optional
+verified Wikidata ID allows the existing graph importer to stage language
+edges to other catalogue records. Reviewed source coverage is incremental.
 
 ## Security considerations
 

@@ -465,6 +465,11 @@ Support:
 
 No compulsory proficiency assessments or learning streaks.
 
+LOK-028 supports known and interest states, cited writing-system and script
+details, and owner-only words, phrases, dictionaries and learning links.
+The library preserves original Unicode. Language links to shared cultural
+subjects and works use the existing reviewed graph.
+
 ## 5.11 Mythology & Folklore
 
 Support:

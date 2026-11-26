@@ -54,6 +54,8 @@ PROVENANCE_FIELDS = {
     "flavours",
     "textures",
     "regional_tradition",
+    "writing_system",
+    "script_sample",
     "aliases",
     "identifiers",
     "credits",

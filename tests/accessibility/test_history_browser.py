@@ -9,6 +9,7 @@ from apps.catalogue.models import (
     Dish,
     HistoricalEntity,
     ItemKind,
+    Language,
     Place,
 )
 
@@ -24,6 +25,7 @@ from apps.catalogue.models import (
         pytest.param(ItemKind.CULTURE, "festival", "Local festival", id="lok_025"),
         pytest.param(ItemKind.PLACE, "museum", "Location", id="lok_026"),
         pytest.param(ItemKind.DISH, "", "Food details", id="lok_027"),
+        pytest.param(ItemKind.LANGUAGE, "language", "తెలుగు", id="lok_028"),
     ],
 )
 def test_detail_reflows_and_supports_keyboard(live_server, kind, subtype, detail):
@@ -41,8 +43,10 @@ def test_detail_reflows_and_supports_keyboard(live_server, kind, subtype, detail
         Culture.objects.create(item=item, local_name=detail)
     elif kind == ItemKind.PLACE:
         Place.objects.create(item=item, latitude=0, longitude=0)
-    else:
+    elif kind == ItemKind.DISH:
         Dish.objects.create(item=item, ingredients="Rice and herbs")
+    else:
+        Language.objects.create(item=item, script_sample=detail)
     url = live_server.url + reverse("catalogue:detail", args=[item.public_id])
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(channel="msedge")
