@@ -1,6 +1,6 @@
 # LOK-042 Embedding evaluation
 
-**Status** Planned. Architecture and task authorization required before implementation.
+**Status** Complete locally. The candidate missed the recorded quality gate and remains disabled.
 
 ## Problem being solved
 
@@ -43,6 +43,11 @@ No additional tables planned. Review existing constraints and indexes.
 1. Verify the named dependencies and identify the affected model, service, route or operator workflow.
 2. Benchmark multilingual CPU model licence, quality, memory and latency against baseline.
 3. Verify the workflow through its normal entry point and record the evidence.
+
+The pinned CPU evaluation and acceptance limits are recorded in the
+[recommendation engine](../docs/recommendation-engine.md#cpu-embedding-evaluation).
+The experiment measured no overall recall improvement and a Telugu regression.
+The lexical and reviewed-graph baseline remains active.
 
 ## Security considerations
 

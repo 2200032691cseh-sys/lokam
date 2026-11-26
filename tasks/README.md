@@ -45,6 +45,7 @@
 | LOK-039 | Complete locally | Verified staff review, dry runs, preserved references and annotations, conflict rollback and concurrent retries. |
 | LOK-040 | Complete locally | Verified English and Telugu search, exact IDs, typo tolerance, scoped suggestions and PostgreSQL index plans. |
 | LOK-041 | Complete locally | Verified typed categories, candidate provenance, provider expiry and withdrawal, reviewed feed import and Edge reflow. |
+| LOK-042 | Complete locally | Measured pinned E5-small on CPU. Overall recall was unchanged and Telugu recall fell, so semantic suggestions stay disabled. |
 
 LOK-017 tests the architecture end to end with one user. LOK-058 is optional. LOK-067 is private beta and LOK-068 is the public launch gate.
 

@@ -45,3 +45,42 @@ branding. Local verification uses fixtures. [TMDB attribution requirements](http
 [TV recommendations](https://developer.themoviedb.org/reference/tv-series-recommendations)
 [RSS 2.0 specification](https://www.rssboard.org/rss-specification)
 [Atom specification](https://www.rfc-editor.org/rfc/rfc4287)
+
+## CPU embedding evaluation
+
+LOK-042 compared a fixed graph, metadata and lexical baseline with
+`intfloat/multilingual-e5-small` on 28 synthetic catalogue snippets and
+10 labelled English, Telugu and mixed-script queries. No account content
+was used. The model card lists an MIT licence. The pinned revision is
+`614241f622f53c4eeff9890bdc4f31cfecc418b3`. The tested artifacts were
+`onnx/model.onnx` and `onnx/tokenizer.json`.
+
+| Scope | Baseline P@3 | E5 P@3 | Baseline R@3 | E5 R@3 |
+|---|---:|---:|---:|---:|
+| All | .533 | .533 | .800 | .800 |
+| English | .417 | .583 | .625 | .875 |
+| Telugu | .556 | .444 | .833 | .667 |
+| Mixed | .667 | .556 | 1.000 | .833 |
+
+The go/no-go limits were at least +.10 recall@3 overall, no precision loss,
+Telugu recall of at least two thirds and no regression, warm p95 at most
+1,000 ms, and peak memory at most 1,400 MiB. On Windows with an i5-9300H and
+two inference threads, model load took 3,505 ms, the first query 22.92 ms,
+warm p50 16.36 ms, warm p95 21.65 ms, and indexing 28 passages in batches of
+four took 624.88 ms. Peak working set was 1,130.10 MiB.
+
+Keep semantic suggestions disabled. Quality missed the combined and Telugu
+gates even though the measured CPU costs were within bounds. This fixture
+supports a preliminary decision. Broader evaluation is tracked in LOK-048.
+
+To repeat locally, place the pinned artifacts in the ignored
+`models/e5-small-614241f` directory. Verify SHA-256 values
+`ca456c06b3a9505ddfd9131408916dd79290368331e7d76bb621f1cba6bc8665`
+and `0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39`
+respectively and run the isolated evaluator.
+
+```powershell
+uv run --locked --with onnxruntime==1.32.0 --with tokenizers==0.23.3 --with numpy==2.5.5 --with psutil==7.2.2 python tests/recommendations/evaluate_embeddings.py models/e5-small-614241f
+```
+
+[Pinned model artifacts and licence](https://huggingface.co/intfloat/multilingual-e5-small/tree/614241f622f53c4eeff9890bdc4f31cfecc418b3)

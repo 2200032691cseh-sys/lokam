@@ -1,5 +1,21 @@
 # Verified development progress
 
+## LOK-042 Embedding Evaluation
+
+Benchmarked the pinned E5-small ONNX model on a Windows CPU against a
+deterministic graph, tag and lexical fixture. Overall recall@3 stayed at
+0.80. Telugu recall fell from 0.83 to 0.67. The warm p95 of 21.65 ms and
+peak working set of 1,130.10 MiB passed their limits. Semantic suggestions
+stay disabled under the predeclared quality gate.
+
+Five focused evaluator tests and 85 standard tests passed. Twenty-four
+opt-in cases were skipped. Local documentation, lint, format, typing,
+boundary, secret and whitespace checks passed. The model files were
+checksum-verified and remain outside Git. The fixture and exact repeat
+command are in the [recommendation plan](recommendation-engine.md).
+
+Resume with [LOK-043 Semantic Retrieval](../tasks/LOK-043-semantic-retrieval.md).
+
 ## LOK-041 Full Candidate Sources
 
 Completed typed discovery categories, credited-creator evidence, bounded
@@ -11,8 +27,6 @@ The standard suite passed 80 tests with 24 opt-in cases skipped. Three
 focused cases passed with Edge enabled. Local documentation, lint, format,
 typing, boundary, secrets, Django and migration drift checks passed. TMDB
 and feed verification used fixtures.
-
-Resume with [LOK-042 Embedding Evaluation](../tasks/LOK-042-embedding-evaluation.md).
 
 ## LOK-040 Global Multilingual Search
 
