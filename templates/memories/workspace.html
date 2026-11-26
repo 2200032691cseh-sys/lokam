@@ -1,0 +1,24 @@
+{% extends "platform/base.html" %}
+{% block title %}Photography &amp; Memories | Lokam{% endblock %}
+{% block content %}
+<h1>Photography &amp; Memories</h1>
+<p><a href="{% url 'media:index' %}">Upload and manage photos</a></p>
+<section aria-labelledby="memory-workspace-albums">
+  <h2 id="memory-workspace-albums">Private albums</h2>
+  <p><a href="{% url 'memories:album-new' %}">Create an album</a></p>
+  <ul>
+  {% for album in albums %}
+    <li><a href="{% url 'memories:album-edit' album.public_id %}">{{ album.title }}</a></li>
+  {% empty %}<li>No albums yet.</li>{% endfor %}
+  </ul>
+</section>
+<section aria-labelledby="memory-workspace-entries">
+  <h2 id="memory-workspace-entries">Memories</h2>
+  <p><a href="{% url 'memories:memory-new' %}">Write a memory</a></p>
+  <ul>
+  {% for memory in memories %}
+    <li><a href="{% url 'memories:memory-edit' memory.public_id %}">{{ memory.title }}</a></li>
+  {% empty %}<li>No memories yet.</li>{% endfor %}
+  </ul>
+</section>
+{% endblock %}

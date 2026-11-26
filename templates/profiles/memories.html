@@ -1,0 +1,7 @@
+{% if owner %}<p><a href="{% url 'memories:workspace' %}">Manage memories and private albums</a></p>{% endif %}
+<ul>
+  {% for memory in memory_page %}
+    <li><a href="{% url 'memories:detail' profile.user.username memory.public_id %}{% if preview %}?preview=public{% endif %}">{{ memory.title }}</a> <small>{{ memory.get_kind_display }}</small></li>
+  {% empty %}<li>No memories to show.</li>{% endfor %}
+</ul>
+{% include "components/pagination.html" with page_obj=memory_page %}

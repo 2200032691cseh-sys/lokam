@@ -1,0 +1,18 @@
+{% extends "platform/base.html" %}
+{% block title %}Photo details | Lokam{% endblock %}
+{% block content %}
+<h1>{% if photo.pk %}Edit photo details{% else %}Attach a photo{% endif %}</h1>
+<p><a href="{% url back_route record.public_id %}">{{ record.title }}</a></p>
+<p><a href="{% url 'media:index' %}">Upload and manage photos</a></p>
+<form method="post">
+  {% csrf_token %}
+  {% include "components/form_fields.html" %}
+  <button type="submit">Save photo details</button>
+</form>
+{% if photo.pk %}
+<form method="post">
+  {% csrf_token %}
+  <button type="submit" name="action" value="delete">Remove photo from {{ mode }}</button>
+</form>
+{% endif %}
+{% endblock %}

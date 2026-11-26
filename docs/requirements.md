@@ -598,6 +598,12 @@ Support:
 
 Strip sensitive EXIF information from publicly served images.
 
+LOK-033 adds owner-only ordered albums and undated or dated memories,
+with captions, image descriptions and links to saved interests. Memories
+can be shared through the profile and Photography & Memories page. Sharing
+their photos requires a separate opt-in. Downloads use processed images
+and the private upload pipeline.
+
 ## 5.16 Collections
 
 Users can create collections spanning any number of interest domains.

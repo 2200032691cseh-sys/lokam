@@ -1,0 +1,36 @@
+{% extends "platform/base.html" %}
+{% block title %}{% if record.pk %}{{ record.title }}{% else %}New {{ mode }}{% endif %} | Lokam{% endblock %}
+{% block content %}
+<h1>{% if record.pk %}Edit {{ mode }}{% else %}New {{ mode }}{% endif %}</h1>
+<p><a href="{% url 'memories:workspace' %}">Photography &amp; Memories</a></p>
+{% if record.pk and mode == "memory" %}<p><a href="{% url 'memories:detail' request.user.username record.public_id %}">View memory</a></p>{% endif %}
+<form method="post">
+  {% csrf_token %}
+  {% include "components/form_fields.html" %}
+  <button type="submit">Save {{ mode }}</button>
+</form>
+{% if record.pk %}
+  <section aria-labelledby="photo-heading" class="image-library">
+    <h2 id="photo-heading">Photos</h2>
+    <p>{% if mode == "album" %}<a href="{% url 'memories:album-photo-add' record.public_id %}">Attach a photo</a>{% else %}<a href="{% url 'memories:memory-photo-add' record.public_id %}">Attach a photo</a>{% endif %}</p>
+    <ul>
+      {% for photo in photos %}
+        <li>
+          <figure>
+            <img src="{% url 'media:image' photo.asset.public_id 'small' %}" loading="lazy"
+                 width="{{ photo.asset.variants.small.width }}" height="{{ photo.asset.variants.small.height }}"
+                 alt="{{ photo.image_description|default:photo.asset.description }}">
+            {% if photo.caption %}<figcaption>{{ photo.caption }}</figcaption>{% endif %}
+          </figure>
+          <p><a href="{% url 'media:image' photo.asset.public_id 'large' %}?download=1">Download {{ photo.image_description|default:photo.asset.description }}</a></p>
+          <p>{% if mode == "album" %}<a href="{% url 'memories:album-photo-edit' record.public_id photo.public_id %}">Edit photo details</a>{% else %}<a href="{% url 'memories:memory-photo-edit' record.public_id photo.public_id %}">Edit photo details</a>{% endif %}</p>
+        </li>
+      {% empty %}<li>No photos attached.</li>{% endfor %}
+    </ul>
+  </section>
+  <form method="post">
+    {% csrf_token %}
+    <button type="submit" name="action" value="delete">Delete {{ mode }}</button>
+  </form>
+{% endif %}
+{% endblock %}

@@ -1,5 +1,21 @@
 # Verified development progress
 
+## LOK-033 Photography & Memories
+
+Completed private albums, editable photo captions and descriptions, manual
+ordering, optional dates, stories and owner-scoped links to saved interests.
+Memory sharing composes profile, page and memory access. Photos require a
+separate opt-in. Upload, download and asset deletion reuse the private media
+pipeline. Removing an attachment preserves its source asset.
+
+The standard suite passed 66 tests with 17 opt-in cases skipped. Three
+focused cases passed with Edge enabled, covering media processing and
+download, edits, deletion, revocation and no-script reflow. Local
+documentation, lint, format, type, boundary, secret, Django and migration
+drift checks passed.
+
+Resume with [LOK-034 Cross-domain Collections](../tasks/LOK-034-cross-domain-collections.md).
+
 ## LOK-032 Learning & Exploration
 
 Completed typed learning formats, cited resource and feed links, private
@@ -10,8 +26,6 @@ later candidate-source work.
 The standard suite passed 64 tests with 16 opt-in cases skipped. Three
 focused cases passed with Edge enabled. Documentation, Ruff, mypy, boundary,
 secret scanning, Django and migration drift checks passed locally.
-
-Resume with [LOK-033 Photography & Memories](../tasks/LOK-033-photography-and-memories.md).
 
 ## LOK-031 Activities & Experiences
 

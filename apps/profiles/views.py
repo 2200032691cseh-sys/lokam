@@ -16,6 +16,7 @@ from apps.core.policies import viewer_owns
 from apps.libraries.forms import LibraryFilterForm
 from apps.libraries.services import PAGE_KINDS, filter_saved_items, page_items
 from apps.media.views import image_response
+from apps.memories.services import visible_memories
 
 from .forms import PageForm, ProfileForm
 from .home import home_features, visible_avatar
@@ -64,6 +65,7 @@ def website(request, username, page=PageKey.HOME):
     )
     item_page = None
     library_filter = None
+    memory_page = None
     if current.key in PAGE_KINDS:
         rows = page_items(profile, viewer, current)
         if kind := FILTERABLE_PAGES.get(current.key):
@@ -71,6 +73,10 @@ def website(request, username, page=PageKey.HOME):
             if library_filter.is_valid():
                 rows = filter_saved_items(rows, **library_filter.cleaned_data)
         item_page = Paginator(rows, 24).get_page(request.GET.get("page"))
+    if current.key == PageKey.MEMORIES:
+        memory_page = Paginator(visible_memories(profile, viewer), 24).get_page(
+            request.GET.get("page")
+        )
     return render(
         request,
         "profiles/site.html",
@@ -82,6 +88,7 @@ def website(request, username, page=PageKey.HOME):
             "preview": preview,
             "item_page": item_page,
             "library_filter": library_filter,
+            "memory_page": memory_page,
             **(home_features(profile, viewer) if current.key == PageKey.HOME else {}),
         },
     )

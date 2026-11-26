@@ -54,7 +54,9 @@
         <button>Filter</button>
       </form>
     {% endif %}
-    {% if item_page is not None %}
+    {% if memory_page is not None %}
+      {% include "profiles/memories.html" %}
+    {% elif item_page is not None %}
       <ul>
       {% for saved in item_page %}
         <li{% if page.key == "travel" and saved.item.place and saved.item.place.latitude is not None %} data-place-name="{{ saved.item.title }}" data-latitude="{{ saved.item.place.latitude|unlocalize }}" data-longitude="{{ saved.item.place.longitude|unlocalize }}"{% endif %}>
