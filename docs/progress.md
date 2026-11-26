@@ -1,5 +1,18 @@
 # Verified development progress
 
+## LOK-031 Activities & Experiences
+
+Completed typed activities and experiences, private memories and favourites,
+and reviewed links to destinations and learning resources. An activity save
+needs neither a date nor a score.
+
+The standard suite passed 62 tests with 15 opt-in cases skipped. Three
+focused cases passed with Edge enabled, including keyboard reflow without
+JavaScript. Documentation, Ruff, typing, boundaries, secret scanning,
+Django and migration drift checks passed locally.
+
+Resume with [LOK-032 Learning & Exploration](../tasks/LOK-032-learning-and-exploration.md).
+
 ## LOK-030 Philosophy & Psychology
 
 Completed concept and thinker types, private reflections, cited public
@@ -10,8 +23,6 @@ The standard PostgreSQL suite passed 60 tests with 14 opt-in cases skipped.
 Two focused cases passed with Edge enabled, including keyboard and no-script
 reflow at 320px and 1280px. Local documentation, Ruff, typing, boundary,
 secrets, Django and migration drift checks passed.
-
-Resume with [LOK-031 Activities and Experiences](../tasks/LOK-031-activities-and-experiences.md).
 
 ## LOK-029 Mythology & Folklore
 

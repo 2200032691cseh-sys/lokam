@@ -37,6 +37,12 @@
     <p>{{ item.concept.scope_note }}</p>
   </section>
 {% endif %}
+{% if item.kind == "activity" and item.activity.overview %}
+  <section aria-labelledby="activity-overview">
+    <h2 id="activity-overview">About this activity</h2>
+    <p>{{ item.activity.overview }}</p>
+  </section>
+{% endif %}
 {% if item.kind == "place" and item.place.latitude is not None and item.place.longitude is not None and item.place %}
   {% include "catalogue/place_details.html" %}
 {% endif %}

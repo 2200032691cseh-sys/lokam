@@ -41,6 +41,9 @@
     {% if owner and page.key == "philosophy-psychology" %}
       <p><a href="{% url 'libraries:manual' %}?kind=concept">Add a concept or question</a></p>
     {% endif %}
+    {% if owner and page.key == "activities-experiences" %}
+      <p><a href="{% url 'libraries:manual' %}?kind=activity">Add an activity or experience</a></p>
+    {% endif %}
     {% if library_filter %}
       <form method="get">
         {% include "components/form_fields.html" with form=library_filter %}
@@ -54,7 +57,7 @@
         <li{% if page.key == "travel" and saved.item.place and saved.item.place.latitude is not None %} data-place-name="{{ saved.item.title }}" data-latitude="{{ saved.item.place.latitude|unlocalize }}" data-longitude="{{ saved.item.place.longitude|unlocalize }}"{% endif %}>
           {% if owner %}<a href="{% url 'libraries:edit' saved.public_id %}">{{ saved.item.title }}</a>
           {% else %}<a href="{% url 'catalogue:detail' saved.item.public_id %}">{{ saved.item.title }}</a>{% endif %}
-          {% if page.key == "history" or page.key == "culture-heritage" or page.key == "travel" or page.key == "languages" or page.key == "mythology-folklore" or page.key == "philosophy-psychology" %}
+          {% if page.key == "history" or page.key == "culture-heritage" or page.key == "travel" or page.key == "languages" or page.key == "mythology-folklore" or page.key == "philosophy-psychology" or page.key == "activities-experiences" %}
             {% if saved.item.subtype_label %}<small>{{ saved.item.subtype_label }}</small>{% endif %}
           {% endif %}
           {% if page.key == "travel" or page.key == "languages" %}<small>{{ saved.get_state_display }}</small>{% endif %}

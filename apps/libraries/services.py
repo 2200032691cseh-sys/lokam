@@ -7,6 +7,7 @@ from django.db import transaction
 from django.db.models import Q
 
 from apps.catalogue.models import (
+    Activity,
     CatalogueItem,
     Concept,
     Cuisine,
@@ -162,6 +163,8 @@ def save_manual_item(
         MythologicalEntity.objects.get_or_create(item=item)
     if kind == ItemKind.CONCEPT:
         Concept.objects.get_or_create(item=item)
+    if kind == ItemKind.ACTIVITY:
+        Activity.objects.get_or_create(item=item)
     return save_item(owner, item)
 
 
@@ -202,6 +205,7 @@ def filter_saved_items(
     language_type=None,
     mythology_type=None,
     concept_type=None,
+    activity_type=None,
 ):
     if state:
         rows = rows.filter(state=state)
@@ -215,6 +219,7 @@ def filter_saved_items(
         or language_type
         or mythology_type
         or concept_type
+        or activity_type
     ):
         rows = rows.filter(item__subtype=subtype)
     if food_type:
@@ -227,6 +232,7 @@ def filter_saved_items(
         (language_type, "item__language_detail__writing_system__icontains"),
         (mythology_type, "item__mythological_entity__tradition_name__icontains"),
         (concept_type, "item__concept__scope_note__icontains"),
+        (activity_type, "item__activity__overview__icontains"),
     ):
         if filter_value is not None:
             return rows.filter(

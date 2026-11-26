@@ -55,6 +55,14 @@ CATALOGUE_SUBTYPES: dict[str, dict[str, str]] = {
         "intellectual-tradition": "Intellectual tradition",
         "question": "Question of interest",
     },
+    "activity": {
+        "hobby": "Hobby",
+        "recreation": "Recreational activity",
+        "creative": "Creative activity",
+        "outdoor": "Outdoor experience",
+        "cultural": "Cultural experience",
+        "everyday": "Everyday experience",
+    },
     "place": {
         "country": "Country",
         "region": "Region",

@@ -1,6 +1,6 @@
 # LOK-031 Activities and experiences
 
-**Status** Planned. Architecture and task authorization required before implementation.
+**Status** Complete locally. See [progress](../docs/progress.md) for verification.
 
 ## Problem being solved
 
@@ -32,7 +32,9 @@ See [decision register](../docs/decisions/README.md) for ADR-001 through ADR-004
 
 ## Files to create or modify
 
-apps/catalogue/, templates/libraries/activities.html. Add task-specific verification in the closest appropriate suite when code is in scope.
+Catalogue activity detail and curation, the scoped library editor and
+Activities & Experiences profile filters, the shared detail template, and
+PostgreSQL and browser tests.
 
 ## Database changes
 
@@ -43,6 +45,11 @@ Add or revise Activity using the [schema contract](../docs/database.md). Verify 
 1. Verify the named dependencies and identify the affected model, service, route or operator workflow.
 2. Add hobby, leisure, outdoor and cultural experiences with interests and memories.
 3. Verify the workflow through its normal entry point and record the evidence.
+
+Use `curate_activity` with a citation and optional related public catalogue
+IDs. The existing review gate controls publication of the links. Activity
+saves use personal notes for text memories without requiring a visit date or
+collecting a performance score.
 
 ## Security considerations
 

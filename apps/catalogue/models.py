@@ -365,6 +365,13 @@ class Concept(models.Model):
     scope_note = models.CharField(max_length=500, blank=True)
 
 
+class Activity(models.Model):
+    item = models.OneToOneField(
+        CatalogueItem, on_delete=models.CASCADE, related_name="activity"
+    )
+    overview = models.CharField(max_length=500, blank=True)
+
+
 class Person(models.Model):
     item = models.OneToOneField(
         CatalogueItem, on_delete=models.CASCADE, related_name="person"

@@ -544,6 +544,11 @@ Support:
 
 No performance scoring or mandatory dates.
 
+LOK-031 provides typed activities and experiences, private memories and
+notes, and filters for interests and favourites. Cited public activity
+details can connect to destinations and learning resources through the
+reviewed graph. Photo-backed memories use the separate LOK-033 workflow.
+
 ## 5.14 Learning & Exploration
 
 Support:

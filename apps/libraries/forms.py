@@ -52,6 +52,10 @@ class ManualItemForm(forms.Form):
             ("Languages", tuple(CATALOGUE_SUBTYPES["language"].items())),
             ("Mythology and Folklore", tuple(CATALOGUE_SUBTYPES["mythology"].items())),
             ("Philosophy and Psychology", tuple(CATALOGUE_SUBTYPES["concept"].items())),
+            (
+                "Activities and Experiences",
+                tuple(CATALOGUE_SUBTYPES["activity"].items()),
+            ),
         ],
     )
     local_name = forms.CharField(
@@ -100,6 +104,7 @@ class ManualItemForm(forms.Form):
             ItemKind.LANGUAGE,
             ItemKind.MYTHOLOGY,
             ItemKind.CONCEPT,
+            ItemKind.ACTIVITY,
         }:
             subtype = data.get("subtype")
             if (
@@ -110,6 +115,7 @@ class ManualItemForm(forms.Form):
                     ItemKind.CULTURE,
                     ItemKind.MYTHOLOGY,
                     ItemKind.CONCEPT,
+                    ItemKind.ACTIVITY,
                 }
             ) and (
                 subtype not in CATALOGUE_SUBTYPES[kind] and "subtype" not in self.errors
@@ -178,8 +184,11 @@ class ItemSettingsForm(forms.ModelForm):
             ItemKind.CULTURE,
             ItemKind.LANGUAGE,
             ItemKind.CONCEPT,
+            ItemKind.ACTIVITY,
         }:
             self.fields.pop("rating")
+        if self.instance.item.kind == ItemKind.ACTIVITY:
+            self.fields["note"].label = "Personal memory or note"
         states = [
             SaveState.SAVED,
             *STATE_OPTIONS.get(self.instance.item.kind, [SaveState.INTEREST]),
@@ -420,6 +429,17 @@ class LibraryFilterForm(forms.Form):
                 choices=[
                     ("", "All concepts and questions"),
                     *CATALOGUE_SUBTYPES["concept"].items(),
+                ],
+            )
+
+        if kind == ItemKind.ACTIVITY:
+            self.fields["query"].label = "Activity or experience"
+            self.fields["activity_type"] = forms.ChoiceField(
+                required=False,
+                label="Activity type",
+                choices=[
+                    ("", "All activities and experiences"),
+                    *CATALOGUE_SUBTYPES["activity"].items(),
                 ],
             )
 

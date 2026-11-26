@@ -40,6 +40,7 @@ FILTERABLE_PAGES = {
     PageKey.LANGUAGES: ItemKind.LANGUAGE,
     PageKey.MYTHOLOGY: ItemKind.MYTHOLOGY,
     PageKey.PHILOSOPHY: ItemKind.CONCEPT,
+    PageKey.ACTIVITIES: ItemKind.ACTIVITY,
 }
 
 
