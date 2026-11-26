@@ -12,6 +12,7 @@ from apps.libraries.models import SaveState, UserItem
 
 from .categories import category_matches
 from .providers import eligible_provider_suggestions
+from .ranking import rank_candidates
 from .semantic import similar_items
 
 SEED_LIMIT = 40
@@ -34,6 +35,7 @@ class Recommendation:
     via: CatalogueItem | None = None
     method: str = "relationship"
     source_url: str = ""
+    preference: float = 0.0
 
 
 def _preference(saved):
@@ -42,7 +44,7 @@ def _preference(saved):
         weight += 2.0
     if saved.rating is not None:
         weight += (saved.rating - 3) * 0.15
-    return weight
+    return weight / 3.3
 
 
 def _direct_edge(edge, seed):
@@ -75,8 +77,8 @@ def _graph_candidates(seeds):
                 continue
             seed = seeds[seed_id]
             item, reason = _direct_edge(edge, seed.item)
-            score = 4 * _preference(seed)
-            yield Recommendation(item, score, reason)
+            score = _preference(seed)
+            yield Recommendation(item, 1.0, reason, preference=score)
             if item.pk not in seeds and (
                 item.pk not in first_hops or first_hops[item.pk][1] < score
             ):
@@ -90,9 +92,10 @@ def _graph_candidates(seeds):
             item = edge.object if edge.subject_id == node.pk else edge.subject
             yield Recommendation(
                 item,
-                score * 0.50,
+                0.50,
                 f"Connected to {seed.item.title} through {node.title}",
                 node,
+                preference=score,
             )
 
 
@@ -119,9 +122,10 @@ def _content_candidates(seeds):
         seed = terms[tag.term_id]
         yield Recommendation(
             tag.item,
-            _preference(seed) * 1.5,
+            0.8,
             f"Shares the catalogue subject {tag.term.label} with {seed.item.title}",
             method="metadata",
+            preference=_preference(seed),
         )
 
 
@@ -140,9 +144,10 @@ def _creator_candidates(seeds):
     for seed, person in people.values():
         yield Recommendation(
             person,
-            _preference(seed) * 1.2,
+            0.6,
             f"Credited on {seed.item.title}",
             method="creator",
+            preference=_preference(seed),
         )
     credits = (
         base.filter(person_id__in=people, item__in=public_items())
@@ -154,10 +159,11 @@ def _creator_candidates(seeds):
         seed, person = people[credit.person_id]
         yield Recommendation(
             credit.item,
-            _preference(seed) * 1.8,
+            1.0,
             f"Shares the credited contributor {person.title} with {seed.item.title}",
             via=person,
             method="creator",
+            preference=_preference(seed),
         )
 
 
@@ -172,10 +178,11 @@ def _provider_candidates(seeds):
         seed = seeds[suggestion.seed_id]
         yield Recommendation(
             suggestion.target,
-            _preference(seed) * 1.25,
+            1.0,
             f"{suggestion.source.get_provider_display()} suggests this alongside {seed.item.title}",
             method="provider",
             source_url=suggestion.source.source_url,
+            preference=_preference(seed),
         )
 
 
@@ -183,7 +190,7 @@ def _exploration_candidates(seeds):
     familiar_kinds = {saved.item.kind for saved in seeds.values()}
     items = (
         public_items()
-        .filter(sources__show_credit=True)
+        .filter(sources__show_credit=True, sources__fields__contains=["title"])
         .exclude(kind__in=familiar_kinds)
         .order_by("title_key", "pk")
         .distinct()[:24]
@@ -254,14 +261,20 @@ def recommend(owner, *, kind="", category=""):
                 candidate.item, category
             ):
                 candidates[candidate.item.pk].append(candidate)
+    diversify_kinds = not kind and not category
+    if diversify_kinds and candidates:
+        for candidate in _exploration_candidates(seeds):
+            if candidate.item.pk not in candidates:
+                candidates[candidate.item.pk].append(candidate)
     owned = set(
         library.filter(item_id__in=candidates).values_list("item_id", flat=True)
     )
-    winners = [
-        max(evidence, key=lambda candidate: candidate.score)
-        for item_id, evidence in candidates.items()
-        if item_id not in owned
-    ]
-    return sorted(
-        winners, key=lambda value: (-value.score, value.item.title_key, value.item.pk)
-    )[:RESULT_LIMIT]
+    return rank_candidates(
+        {
+            item_id: evidence
+            for item_id, evidence in candidates.items()
+            if item_id not in owned
+        },
+        limit=RESULT_LIMIT,
+        diversify_kinds=diversify_kinds,
+    )

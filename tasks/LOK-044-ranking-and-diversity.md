@@ -1,6 +1,11 @@
 # LOK-044 Ranking and diversity
 
-**Status** Planned. Architecture and task authorization required before implementation.
+**Status** Complete locally.
+
+The mixed catalogue fixture verified deterministic order, creator and kind
+caps, canonical deduplication, optional exploration and owner scoping.
+See the [recommendation plan](../docs/recommendation-engine.md) for the blend
+and [progress](../docs/progress.md) for verification.
 
 ## Problem being solved
 

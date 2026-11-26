@@ -111,3 +111,17 @@ For the opt-in integration check, install pgvector on an isolated PostgreSQL
 server and create the `vector` extension in its test database or test database
 template. Point the existing `LOKAM_DB_*` settings at that instance and run
 `uv run --locked pytest -q -k lok_043` with `LOKAM_TEST_PGVECTOR=1`.
+
+## Ranked result mix
+
+Each canonical item contributes its strongest signal per component. Tags,
+creator overlap and lexical matches share the metadata component. Repeated
+tags and alternate titles cannot increase the number of results or multiply
+their weight. The ranker renormalizes the blend over the components present
+in the candidate run. Ties resolve by normalized title and catalogue ID.
+
+The unfiltered list caps an item kind at eight and can reserve one slot for
+an unfamiliar kind with publicly credited title evidence. A single author,
+director, writer, creator or composer can be credited on at most three results.
+Explicit kind and category filters preserve the requested scope and retain
+the creator cap.

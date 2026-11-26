@@ -1,5 +1,23 @@
 # Verified development progress
 
+## LOK-044 Ranking and Diversity
+
+Applied the normalized component blend, canonical deduplication, stable
+ordering, creator and kind caps, and an exploration slot for independently
+sourced public titles. Explicit filters keep their scope. The mixed fixture
+verified an eight-book cap, a three-credit cap, one film and one explorer,
+with equal scores for single and repeated tag evidence.
+
+The focused mixed-ranking, reviewed-graph and pgvector suite passed five
+tests on PostgreSQL 17.12. The graph withdrawal regression passed when the
+adaptation's only source described the relationship.
+
+The standard suite passed 88 tests and skipped 25 opt-in cases. Local
+lint, format, documentation, typing, boundary, secret, Django and migration
+drift checks passed.
+
+Resume with [LOK-045 Explanations](../tasks/LOK-045-explanations.md).
+
 ## LOK-043 Semantic Retrieval
 
 Implemented offline, checksum-pinned E5 precomputation and exact pgvector
@@ -15,8 +33,6 @@ catalogue vector and wrote zero on immediate retry.
 The standard suite passed 87 tests and skipped 25 opt-in cases. Local
 documentation, lint, format, typing, boundary, secret, Django and migration
 drift checks passed.
-
-Resume with [LOK-044 Ranking and Diversity](../tasks/LOK-044-ranking-and-diversity.md).
 
 ## LOK-042 Embedding Evaluation
 
