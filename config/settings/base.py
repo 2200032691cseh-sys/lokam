@@ -115,6 +115,7 @@ USE_I18N = True
 USE_TZ = True
 STATIC_URL = "/static/"
 LOKAM_PUBLIC_MAP_TILES = os.environ.get("LOKAM_PUBLIC_MAP_TILES", "0") == "1"
+LOKAM_SEMANTIC_ENABLED = os.environ.get("LOKAM_SEMANTIC_ENABLED", "0") == "1"
 LOKAM_TMDB_SUGGESTIONS_ENABLED = (
     os.environ.get("LOKAM_TMDB_SUGGESTIONS_ENABLED", "0") == "1"
 )

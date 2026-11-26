@@ -1,6 +1,12 @@
 # LOK-043 Semantic retrieval
 
-**Status** Planned. Architecture and task authorization required before implementation.
+**Status** Complete locally. Semantic retrieval stays off by default after the quality evaluation.
+
+The focused tests exercised exact cosine distance and cancellation on PostgreSQL
+17.12 with pgvector 0.6.2. The offline command used the checksum-verified ONNX
+artifacts to precompute a synthetic catalogue item and skipped it on retry.
+See the [recommendation plan](../docs/recommendation-engine.md) for the
+operator workflow and the quality gate.
 
 ## Problem being solved
 

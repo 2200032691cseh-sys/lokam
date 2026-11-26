@@ -1,4 +1,25 @@
+from django.contrib.postgres.fields import ArrayField
 from django.db import models
+from django.db.models.lookups import Exact
+
+
+class CatalogueEmbedding(models.Model):
+    item = models.ForeignKey("catalogue.CatalogueItem", on_delete=models.CASCADE)
+    model_revision = models.CharField(max_length=64)
+    content_hash = models.CharField(max_length=64)
+    coordinates = ArrayField(models.FloatField(), size=384)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=("item", "model_revision", "content_hash"),
+                name="discover_unique_embedding_version",
+            ),
+            models.CheckConstraint(
+                condition=Exact(models.F("coordinates__len"), 384),
+                name="discover_embedding_dimensions",
+            ),
+        ]
 
 
 class ProviderSuggestion(models.Model):

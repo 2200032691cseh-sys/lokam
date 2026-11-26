@@ -1,5 +1,23 @@
 # Verified development progress
 
+## LOK-043 Semantic Retrieval
+
+Implemented offline, checksum-pinned E5 precomputation and exact pgvector
+retrieval for current public catalogue text. Discover falls back to title
+trigrams when the semantic path yields no usable result. The experimental
+flag defaults off because the benchmark missed its multilingual quality gate.
+
+Three focused tests passed on isolated PostgreSQL 17.12 with pgvector 0.6.2,
+including stale and private catalogue exclusions and a database timeout
+that left the connection usable. The real ONNX command wrote one synthetic
+catalogue vector and wrote zero on immediate retry.
+
+The standard suite passed 87 tests and skipped 25 opt-in cases. Local
+documentation, lint, format, typing, boundary, secret, Django and migration
+drift checks passed.
+
+Resume with [LOK-044 Ranking and Diversity](../tasks/LOK-044-ranking-and-diversity.md).
+
 ## LOK-042 Embedding Evaluation
 
 Benchmarked the pinned E5-small ONNX model on a Windows CPU against a
@@ -13,8 +31,6 @@ opt-in cases were skipped. Local documentation, lint, format, typing,
 boundary, secret and whitespace checks passed. The model files were
 checksum-verified and remain outside Git. The fixture and exact repeat
 command are in the [recommendation plan](recommendation-engine.md).
-
-Resume with [LOK-043 Semantic Retrieval](../tasks/LOK-043-semantic-retrieval.md).
 
 ## LOK-041 Full Candidate Sources
 

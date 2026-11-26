@@ -30,6 +30,7 @@ The [task index](../tasks/README.md) maps all 69 tasks to the original brief. Th
 | Multilingual search (§16) | test_lok_040 covers English and Telugu matching, exact IDs, typo fallback, authorized counts and suggestions, EXPLAIN and no-script keyboard submission. |
 | Candidate sources (§8.1–§8.5) | test_lok_041 covers typed categories, creator and provider evidence, expiry, withdrawal, local feed ingestion and keyboard filtering. |
 | Embedding evaluation (§8.5, §13) | test_lok_042 covers fixture integrity, deterministic baseline and quality gates. The offline E5 runner records measured quality, latency and peak memory. |
-| Pending requirements | LOK-043–069 list the required checks and dependencies. |
+| Semantic retrieval (§8.5, §13) | test_lok_043 covers public catalogue versions, database constraints, lexical fallback, and opt-in exact pgvector retrieval and cancellation. |
+| Pending requirements | LOK-044–069 list the required checks and dependencies. |
 
 Passing these checks establishes the behaviours they exercise. The default suite skips opt-in live-provider tests.

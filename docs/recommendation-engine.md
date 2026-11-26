@@ -84,3 +84,30 @@ uv run --locked --with onnxruntime==1.32.0 --with tokenizers==0.23.3 --with nump
 ```
 
 [Pinned model artifacts and licence](https://huggingface.co/intfloat/multilingual-e5-small/tree/614241f622f53c4eeff9890bdc4f31cfecc418b3)
+
+## Experimental semantic retrieval
+
+Keep `LOKAM_SEMANTIC_ENABLED` off outside local experiments until a candidate
+passes the quality gate. With the flag on, Discover uses one current public
+seed from its bounded library sample. PostgreSQL compares vectors by exact
+cosine distance through pgvector with a 100 ms statement budget and at most
+24 results. Missing, stale or inaccessible vectors, an unavailable extension
+and a cancelled semantic query fall back to catalogue title trigrams and
+the existing graph and metadata sources.
+
+The offline operator command encodes the public canonical title, language
+and description. It verifies the pinned model files, skips current versions,
+and rechecks public status and content before committing each vector. Run
+additional batches after catalogue edits. A changed item stops matching its
+old vector immediately. PostgreSQL stores coordinates in a constrained
+array and casts them to pgvector at query time so default migrations also
+work on PostgreSQL installations without pgvector.
+
+```powershell
+uv run --locked --with onnxruntime==1.32.0 --with tokenizers==0.23.3 --with numpy==2.5.5 python manage.py precompute_catalogue_embeddings models/e5-small-614241f --limit 100
+```
+
+For the opt-in integration check, install pgvector on an isolated PostgreSQL
+server and create the `vector` extension in its test database or test database
+template. Point the existing `LOKAM_DB_*` settings at that instance and run
+`uv run --locked pytest -q -k lok_043` with `LOKAM_TEST_PGVECTOR=1`.

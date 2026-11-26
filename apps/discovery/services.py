@@ -1,6 +1,8 @@
 from collections import defaultdict
 from dataclasses import dataclass
 
+from django.conf import settings
+from django.contrib.postgres.search import TrigramSimilarity
 from django.db.models import Q
 
 from apps.catalogue.models import CatalogueItem, ItemPersonRole, ItemTag, Predicate
@@ -10,6 +12,7 @@ from apps.libraries.models import SaveState, UserItem
 
 from .categories import category_matches
 from .providers import eligible_provider_suggestions
+from .semantic import similar_items
 
 SEED_LIMIT = 40
 EDGE_LIMIT = 240
@@ -197,6 +200,33 @@ def _exploration_candidates(seeds):
             break
 
 
+def _semantic_candidates(seeds, library, kind):
+    if not seeds or not settings.LOKAM_SEMANTIC_ENABLED:
+        return
+    matches = similar_items(seeds, library, kind=kind)
+    if matches:
+        for match in matches:
+            yield Recommendation(
+                match.item,
+                1 - match.distance,
+                "Similar public catalogue descriptions",
+                method="semantic",
+            )
+        return
+    seed = next(iter(seeds.values())).item
+    fallback = public_items().exclude(pk__in=library.values("item_id"))
+    if kind:
+        fallback = fallback.filter(kind=kind)
+    for item in (
+        fallback.filter(title_key__trigram_similar=seed.title_key)
+        .annotate(similarity=TrigramSimilarity("title_key", seed.title_key))
+        .order_by("-similarity", "title_key", "pk")[:RESULT_LIMIT]
+    ):
+        yield Recommendation(
+            item, item.similarity, "Similar catalogue title", method="lexical"
+        )
+
+
 def recommend(owner, *, kind="", category=""):
     library = UserItem.objects.filter(owner=owner)
     seeds = {
@@ -216,6 +246,7 @@ def recommend(owner, *, kind="", category=""):
             _content_candidates(seeds),
             _creator_candidates(seeds),
             _provider_candidates(seeds),
+            _semantic_candidates(seeds, library, kind),
         )
     for generator in generators:
         for candidate in generator:
