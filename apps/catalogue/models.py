@@ -351,6 +351,13 @@ class Language(models.Model):
     script_sample = models.CharField(max_length=300, blank=True)
 
 
+class MythologicalEntity(models.Model):
+    item = models.OneToOneField(
+        CatalogueItem, on_delete=models.CASCADE, related_name="mythological_entity"
+    )
+    tradition_name = models.CharField(max_length=240, blank=True)
+
+
 class Person(models.Model):
     item = models.OneToOneField(
         CatalogueItem, on_delete=models.CASCADE, related_name="person"
@@ -539,6 +546,8 @@ class Predicate(models.TextChoices):
     SERIES = "part-of-series", "Part of series"
     FRANCHISE = "part-of-franchise", "Part of franchise"
     MYTHOLOGY = "associated-mythology", "Associated with mythology"
+    TRADITION_PLACE = "tradition-place", "Place associated in the tradition"
+    TRADITION_CONTEXT = "tradition-context", "Related historical context"
     INFLUENCED_BY = "influenced-by", "Influenced by"
     LOCATED_IN = "located-in", "Located in"
     CUISINE = "associated-cuisine", "Associated with cuisine"

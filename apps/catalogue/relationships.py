@@ -34,6 +34,8 @@ TARGET_KINDS = {
     Predicate.SERIES: {ItemKind.SERIES, ItemKind.SHOW},
     Predicate.FRANCHISE: {ItemKind.SERIES},
     Predicate.MYTHOLOGY: {ItemKind.MYTHOLOGY},
+    Predicate.TRADITION_PLACE: {ItemKind.PLACE},
+    Predicate.TRADITION_CONTEXT: {ItemKind.HISTORY},
     Predicate.LOCATED_IN: {ItemKind.PLACE},
     Predicate.CUISINE: {ItemKind.CUISINE},
     Predicate.SUBJECT: set(ItemKind.values),
@@ -58,6 +60,10 @@ def record_edge(
         or predicate not in Predicate.values
         or (predicate in TARGET_KINDS and target.kind not in TARGET_KINDS[predicate])
         or (predicate == Predicate.ADAPTED_FROM and subject.kind not in WORK_KINDS)
+        or (
+            predicate in {Predicate.TRADITION_PLACE, Predicate.TRADITION_CONTEXT}
+            and subject.kind != ItemKind.MYTHOLOGY
+        )
         or "relationship" not in source.fields
         or source.item_id not in {subject.pk, target.pk}
         or not statement_id
@@ -111,14 +117,17 @@ def public_relations(item):
                 default=F("subject__title_key"),
             )
         )
-    return [
-        (
-            edge.object if edge.subject_id == item.pk else edge.subject,
-            "Adaptation"
-            if edge.object_id == item.pk and edge.predicate == Predicate.ADAPTED_FROM
-            else edge.get_predicate_display()
-            if edge.subject_id == item.pk
-            else "Related work or subject",
-        )
-        for edge in edges.select_related("subject", "object").order_by(*ordering)[:12]
-    ]
+    incoming_labels = {
+        Predicate.ADAPTED_FROM: "Adaptation",
+        Predicate.MYTHOLOGY: "Related work",
+        Predicate.TRADITION_PLACE: "Related story or tradition",
+        Predicate.TRADITION_CONTEXT: "Related story or tradition",
+    }
+    relations = []
+    for edge in edges.select_related("subject", "object").order_by(*ordering)[:12]:
+        if edge.subject_id == item.pk:
+            relations.append((edge.object, edge.get_predicate_display()))
+        else:
+            label = incoming_labels.get(edge.predicate, "Related work or subject")
+            relations.append((edge.subject, label))
+    return relations

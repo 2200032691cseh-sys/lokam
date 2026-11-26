@@ -10,6 +10,7 @@ from apps.catalogue.models import (
     HistoricalEntity,
     ItemKind,
     Language,
+    MythologicalEntity,
     Place,
 )
 
@@ -25,6 +26,7 @@ from apps.catalogue.models import (
         pytest.param(ItemKind.CULTURE, "festival", "Local festival", id="lok_025"),
         pytest.param(ItemKind.PLACE, "museum", "Location", id="lok_026"),
         pytest.param(ItemKind.DISH, "", "Food details", id="lok_027"),
+        pytest.param(ItemKind.MYTHOLOGY, "folktale", "Tradition", id="lok_029"),
         pytest.param(ItemKind.LANGUAGE, "language", "తెలుగు", id="lok_028"),
     ],
 )
@@ -45,6 +47,10 @@ def test_detail_reflows_and_supports_keyboard(live_server, kind, subtype, detail
         Place.objects.create(item=item, latitude=0, longitude=0)
     elif kind == ItemKind.DISH:
         Dish.objects.create(item=item, ingredients="Rice and herbs")
+    elif kind == ItemKind.MYTHOLOGY:
+        MythologicalEntity.objects.create(
+            item=item, tradition_name="Storytelling fixture"
+        )
     else:
         Language.objects.create(item=item, script_sample=detail)
     url = live_server.url + reverse("catalogue:detail", args=[item.public_id])

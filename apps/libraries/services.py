@@ -14,6 +14,7 @@ from apps.catalogue.models import (
     HistoricalEntity,
     ItemKind,
     Language,
+    MythologicalEntity,
     Place,
     Predicate,
     normalize_name,
@@ -156,6 +157,8 @@ def save_manual_item(
         Cuisine.objects.get_or_create(item=item)
     if kind == ItemKind.LANGUAGE:
         Language.objects.get_or_create(item=item)
+    if kind == ItemKind.MYTHOLOGY:
+        MythologicalEntity.objects.get_or_create(item=item)
     return save_item(owner, item)
 
 
@@ -194,6 +197,7 @@ def filter_saved_items(
     culture_type=None,
     food_type=None,
     language_type=None,
+    mythology_type=None,
 ):
     if state:
         rows = rows.filter(state=state)
@@ -201,30 +205,24 @@ def filter_saved_items(
         rows = rows.filter(favourite=True)
     if music_kind in MUSIC_ENDPOINTS:
         rows = rows.filter(item__kind=music_kind)
-    if subtype := history_type or culture_type or language_type:
+    if subtype := history_type or culture_type or language_type or mythology_type:
         rows = rows.filter(item__subtype=subtype)
     if food_type:
         rows = rows.filter(item__kind=food_type)
     if not query:
         return rows
-    if culture_type is not None:
-        return rows.filter(
-            Q(item__title_key__contains=query)
-            | Q(item__culture__local_name__icontains=query)
-            | Q(item__aliases__title_key__contains=query)
-        ).distinct()
-    if food_type is not None:
-        return rows.filter(
-            Q(item__title_key__contains=query)
-            | Q(item__dish__ingredients__icontains=query)
-            | Q(item__aliases__title_key__contains=query)
-        ).distinct()
-    if language_type is not None:
-        return rows.filter(
-            Q(item__title_key__contains=query)
-            | Q(item__language_detail__writing_system__icontains=query)
-            | Q(item__aliases__title_key__contains=query)
-        ).distinct()
+    for filter_value, lookup in (
+        (culture_type, "item__culture__local_name__icontains"),
+        (food_type, "item__dish__ingredients__icontains"),
+        (language_type, "item__language_detail__writing_system__icontains"),
+        (mythology_type, "item__mythological_entity__tradition_name__icontains"),
+    ):
+        if filter_value is not None:
+            return rows.filter(
+                Q(item__title_key__contains=query)
+                | Q(item__aliases__title_key__contains=query)
+                | Q(**{lookup: query})
+            ).distinct()
     names = public_items().filter(title_key__contains=query)
     related = (
         supported_public_edges()

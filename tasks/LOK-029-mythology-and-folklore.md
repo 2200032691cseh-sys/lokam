@@ -1,6 +1,6 @@
 # LOK-029 Mythology and folklore
 
-**Status** Planned. Architecture and task authorization required before implementation.
+**Status** Complete locally. See [progress](../docs/progress.md) for verification.
 
 ## Problem being solved
 
@@ -32,7 +32,9 @@ See [decision register](../docs/decisions/README.md) for ADR-001 through ADR-004
 
 ## Files to create or modify
 
-apps/catalogue/, templates/libraries/mythology.html. Add task-specific verification in the closest appropriate suite when code is in scope.
+The catalogue stores tradition detail and relationship predicates. The
+library and profile reuse their scoped editor and filters. Shared tradition
+details use `templates/catalogue/mythology_details.html`.
 
 ## Database changes
 
@@ -43,6 +45,10 @@ Add or revise MythologicalEntity using the [schema contract](../docs/database.md
 1. Verify the named dependencies and identify the affected model, service, route or operator workflow.
 2. Type myths, legends, traditions, creatures and figures; connect places and media with qualified labels.
 3. Verify the workflow through its normal entry point and record the evidence.
+
+Operators use `curate_mythology` with a stable UUID and a citation. Optional
+place, history, culture and work references stage evidence for the existing
+review command. Historical links are labelled as context.
 
 ## Security considerations
 

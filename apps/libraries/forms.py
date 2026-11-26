@@ -50,6 +50,7 @@ class ManualItemForm(forms.Form):
             ("Culture and Heritage", tuple(CATALOGUE_SUBTYPES["culture"].items())),
             ("Travel", tuple(CATALOGUE_SUBTYPES["place"].items())),
             ("Languages", tuple(CATALOGUE_SUBTYPES["language"].items())),
+            ("Mythology and Folklore", tuple(CATALOGUE_SUBTYPES["mythology"].items())),
         ],
     )
     local_name = forms.CharField(
@@ -96,16 +97,20 @@ class ManualItemForm(forms.Form):
             ItemKind.CULTURE,
             ItemKind.PLACE,
             ItemKind.LANGUAGE,
+            ItemKind.MYTHOLOGY,
         }:
             subtype = data.get("subtype")
-            if (subtype or kind in {ItemKind.HISTORY, ItemKind.CULTURE}) and (
+            if (
+                subtype
+                or kind in {ItemKind.HISTORY, ItemKind.CULTURE, ItemKind.MYTHOLOGY}
+            ) and (
                 subtype not in CATALOGUE_SUBTYPES[kind] and "subtype" not in self.errors
             ):
                 self.add_error("subtype", "Choose a subject type for this category.")
         elif data.get("subtype"):
             self.add_error(
                 "subtype",
-                "This field applies to history, culture, travel and languages.",
+                "Choose a subject type supported by the selected category.",
             )
         latitude, longitude = data.get("latitude"), data.get("longitude")
         if kind != ItemKind.PLACE:
@@ -381,6 +386,17 @@ class LibraryFilterForm(forms.Form):
                 choices=[
                     ("", "All language entries"),
                     *CATALOGUE_SUBTYPES["language"].items(),
+                ],
+            )
+
+        if kind == ItemKind.MYTHOLOGY:
+            self.fields["query"].label = "Myth, folklore or tradition"
+            self.fields["mythology_type"] = forms.ChoiceField(
+                required=False,
+                label="Tradition or story type",
+                choices=[
+                    ("", "All traditions and stories"),
+                    *CATALOGUE_SUBTYPES["mythology"].items(),
                 ],
             )
 

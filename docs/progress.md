@@ -1,5 +1,20 @@
 # Verified development progress
 
+## LOK-029 Mythology & Folklore
+
+Completed typed traditions and stories, private notes, public source
+citations and qualified links to associated places, culture, works and
+documented historical context. Existing review and visibility checks govern
+link publication. Coverage depends on curated records.
+
+The full PostgreSQL and Edge suite passed 66 tests with six opt-in provider
+tests skipped. The new cases exercised invalid-link rollback, idempotent
+evidence staging, qualified labels, private notes and no-script keyboard
+reflow. Documentation, Ruff, mypy, boundary, secret, Django and migration
+drift checks passed locally.
+
+Resume with [LOK-030 Philosophy & Psychology](../tasks/LOK-030-philosophy-and-psychology.md).
+
 ## LOK-028 Languages
 
 Completed cited writing-system and script detail, known and interest states,
@@ -13,8 +28,6 @@ passed 63 tests with six opt-in legacy provider tests skipped. Edge verified
 Unicode detail rendering and keyboard reflow at 320px and 1280px without
 JavaScript. Documentation, Ruff, mypy, boundary, secret, Django and migration
 drift checks passed locally.
-
-Resume with [LOK-029 Mythology & Folklore](../tasks/LOK-029-mythology-and-folklore.md).
 
 ## LOK-027 Food & Cuisine
 

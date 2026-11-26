@@ -492,6 +492,11 @@ Support:
 
 Clearly distinguish mythology, religious traditions, folklore and documented history.
 
+LOK-029 labels stories and traditions by type. A cited tradition can link to
+an associated place, a cultural subject, a work or documented historical
+context. Factual history remains in the History catalogue. Personal notes
+use the owner-only library editor.
+
 ## 5.12 Philosophy & Psychology
 
 Support:

@@ -28,6 +28,9 @@
 {% if item.kind == "language" %}
   {% include "catalogue/language_details.html" %}
 {% endif %}
+{% if item.kind == "mythology" %}
+  {% include "catalogue/mythology_details.html" %}
+{% endif %}
 {% if item.kind == "place" and item.place.latitude is not None and item.place.longitude is not None and item.place %}
   {% include "catalogue/place_details.html" %}
 {% endif %}

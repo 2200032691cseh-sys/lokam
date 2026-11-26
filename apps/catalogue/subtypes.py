@@ -34,6 +34,17 @@ CATALOGUE_SUBTYPES: dict[str, dict[str, str]] = {
         "alphabet": "Alphabet",
         "linguistic-subject": "Linguistic subject",
     },
+    "mythology": {
+        "mythological-tradition": "Mythological tradition",
+        "folkloric-tradition": "Folkloric tradition",
+        "religious-tradition": "Religious tradition",
+        "myth": "Myth",
+        "legend": "Legend",
+        "folktale": "Folktale",
+        "mythological-figure": "Mythological figure",
+        "folkloric-figure": "Folkloric figure",
+        "creature": "Creature in myth or folklore",
+    },
     "place": {
         "country": "Country",
         "region": "Region",

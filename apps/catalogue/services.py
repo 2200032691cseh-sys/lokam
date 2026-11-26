@@ -56,6 +56,7 @@ PROVENANCE_FIELDS = {
     "regional_tradition",
     "writing_system",
     "script_sample",
+    "tradition_name",
     "aliases",
     "identifiers",
     "credits",
