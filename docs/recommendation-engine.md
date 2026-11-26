@@ -163,3 +163,20 @@ generation. “Start fresh” seeds new recommendations from saves created
 after the reset. “Use my saved items” rebuilds from the current library.
 Both options preserve saves and Rediscovery. A signed feedback form expires
 after one hour and cannot be reused by another member or after a reset.
+
+## Labelled Discover regression
+
+LOK-048 exercises the existing ranker with synthetic English and Telugu
+catalogue records, three preference profiles and a cold start. It covers
+within-domain and cross-domain results, a duplicate title with an unreviewed
+edge, a dismissal, private metadata and disabled provider and semantic inputs.
+
+The local run measured precision@3 of 0.778, recall@3 of 1.000, 3.33
+distinct kinds per nonempty result list, 4 of 6 public items reached, and
+three exploration slots. It used at most 12 SQL queries and took up to
+138.6 ms per profile on the local PostgreSQL instance. The fixture recorded
+zero private results or unsupported factual claims. These are synthetic
+regression measures. Product relevance and staging capacity still require
+representative catalogue data and operational measurements.
+
+Run `uv run --locked --env-file .env pytest -q -k lok_048` to reproduce.

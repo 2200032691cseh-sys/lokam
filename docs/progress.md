@@ -1,5 +1,14 @@
 # Verified development progress
 
+## LOK-048 Recommendation Evaluation
+
+Measured the current ranker against labelled English and Telugu fixtures.
+Precision@3 was 0.778 and recall@3 was 1.000 across three nonempty cases.
+The run found zero private results or unsupported factual explanations and
+used at most 12 database queries per profile.
+
+Resume with [LOK-049 Follows and Requests](../tasks/LOK-049-follows-and-requests.md).
+
 ## LOK-047 Feedback and Reset
 
 Added member-scoped dismissal, lower ranking for “Not interested”, and
@@ -10,8 +19,7 @@ stale forms, and preservation of saved items.
 The focused integration and Edge checks passed, including feedback and
 reset submission without JavaScript at 320px and 1280px. Migration drift,
 formatting, lint and the batched Windows secret scan passed.
-
-Resume with [LOK-048 Recommendation Evaluation](../tasks/LOK-048-recommendation-evaluation.md).
+The standard regression suite passed 91 tests with 26 opt-in cases skipped.
 
 ## LOK-046 Discover and Onboarding
 
