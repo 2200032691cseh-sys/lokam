@@ -42,6 +42,7 @@
 | LOK-036 | Complete locally | Verified all eligible aspiration types, optional fulfilment, manual order, revocation and no-script Edge reflow. |
 | LOK-037 | Complete locally | Verified authorized distinct counts, source explanations and accessible no-script tables. |
 | LOK-038 | Complete locally | Verified manual-only timeline, optional dates, linked-record revocation and no-script Edge reflow. |
+| LOK-039 | Complete locally | Verified staff review, dry runs, preserved references and annotations, conflict rollback and concurrent retries. |
 
 LOK-017 tests the architecture end to end with one user. LOK-058 is optional. LOK-067 is private beta and LOK-068 is the public launch gate.
 

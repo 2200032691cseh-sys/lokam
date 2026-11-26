@@ -1,5 +1,21 @@
 # Verified development progress
 
+## LOK-039 Entity Deduplication and Merges
+
+Completed staff-reviewed secondary matching, transactional dry runs,
+provenance-preserving merges and access-checked redirects. Stable saved IDs
+and their annotations survive when a merge can proceed. Identifier,
+annotation, active-worker and other lossless-transfer conflicts leave both
+records separate.
+
+The standard PostgreSQL suite passed 75 tests with 22 opt-in cases skipped.
+Tests exercised dry-run rollback, same-namespace conflicts, rewritten
+editions, saves and graph evidence, and two concurrent merge requests.
+Documentation, lint, format, typing, boundaries, secret scanning, Django
+and migration drift checks passed.
+
+Resume with [LOK-040 Global Multilingual Search](../tasks/LOK-040-global-multilingual-search.md).
+
 ## LOK-038 Personal Timeline
 
 Completed manually ordered chapters and milestones with optional dates.
@@ -9,8 +25,6 @@ reauthorizes each target before returning the milestone or its note.
 The standard suite passed 72 tests with 22 opt-in cases skipped. Both
 focused cases passed with Edge enabled. Local documentation, lint, format,
 typing, boundaries, secret, Django and migration drift checks passed.
-
-Resume with [LOK-039 Entity Deduplication and Merges](../tasks/LOK-039-entity-deduplication-and-merges.md).
 
 ## LOK-037 Statistics
 

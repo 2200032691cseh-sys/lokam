@@ -100,11 +100,19 @@ def resolve_exact(identifiers):
         raise IdentifierConflict(
             "These identifiers belong to different catalogue records."
         )
-    return CatalogueItem.objects.get(pk=item_ids[0]) if item_ids else None
+    if not item_ids:
+        return None
+    item = CatalogueItem.objects.select_related("merged_into").get(pk=item_ids[0])
+    return item.merged_into or item
 
 
 @transaction.atomic
 def bind_identifier(item, namespace, value):
+    item = CatalogueItem.objects.select_for_update().get(pk=item.pk)
+    if item.merged_into_id:
+        raise IdentifierConflict(
+            "This record was merged. Resolve its identifiers again."
+        )
     expected_kind = IDENTIFIER_KINDS.get(namespace)
     if item.owner_id is not None or (
         expected_kind is not None and item.kind != expected_kind
@@ -135,6 +143,11 @@ def record_source(
     show_credit=False,
     export_allowed=False,
 ):
+    item = CatalogueItem.objects.select_for_update().get(pk=item.pk)
+    if item.merged_into_id:
+        raise ValidationError(
+            "Resolve the merged catalogue record before recording its source."
+        )
     source_url = urlsplit(url)
     hosts = SOURCE_HOSTS.get(provider)
     if (
@@ -191,7 +204,23 @@ def record_source(
 
 
 def public_items():
-    return CatalogueItem.objects.filter(is_public=True, owner__isnull=True)
+    return CatalogueItem.objects.filter(
+        is_public=True, owner__isnull=True, merged_into__isnull=True
+    )
+
+
+def public_redirect_target(public_id):
+    source = (
+        CatalogueItem.objects.filter(
+            public_id=public_id,
+            owner__isnull=True,
+            is_public=True,
+            merged_into__in=public_items(),
+        )
+        .select_related("merged_into")
+        .first()
+    )
+    return source.merged_into if source else None
 
 
 def public_details():

@@ -68,7 +68,7 @@ def available_items(viewer):
     visible = Q(is_public=True, owner__isnull=True)
     if viewer.is_authenticated:
         visible |= Q(owner_id=viewer.pk)
-    return CatalogueItem.objects.filter(visible)
+    return CatalogueItem.objects.filter(visible, merged_into__isnull=True)
 
 
 def local_matches(viewer, query, kind):
@@ -102,7 +102,16 @@ def save_signed_candidate(owner, token):
     return save_item(owner, item)
 
 
+@transaction.atomic
 def save_item(owner, item):
+    current = CatalogueItem.objects.only("merged_into_id").get(pk=item.pk)
+    item = CatalogueItem.objects.select_for_update().get(
+        pk=current.merged_into_id or current.pk
+    )
+    if item.merged_into_id:
+        raise ValidationError(
+            "This catalogue record changed. Try saving the current entry."
+        )
     if item.owner_id != owner.pk and (item.owner_id is not None or not item.is_public):
         raise ValidationError("This catalogue record is unavailable.")
     saved, _ = UserItem.objects.get_or_create(owner=owner, item=item)

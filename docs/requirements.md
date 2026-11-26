@@ -928,6 +928,12 @@ Provide administrative duplicate review and merge functionality.
 
 Preserve references during merges.
 
+LOK-039 provides secondary title, creator and year matches for operator
+review. A staff-reviewed merge locks both current public records in ID
+order. It preserves compatible metadata and rewires saves, typed detail,
+provenance, reviewed evidence and references. Conflicting identifiers,
+metadata or stable save identities leave both records unchanged.
+
 ## 8.5 Recommendation candidate generation
 
 Generate candidates using multiple independent methods.

@@ -4,6 +4,7 @@ from django.core.exceptions import ValidationError
 from django.core.paginator import Paginator
 from django.core.signing import BadSignature
 from django.db import transaction
+from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import (
@@ -13,6 +14,7 @@ from django.views.decorators.http import (
 )
 
 from apps.catalogue.models import ItemKind
+from apps.catalogue.services import public_redirect_target
 from apps.integrations.adapters import MUSIC_ENDPOINTS, search_external
 from apps.integrations.http import ProviderUnavailable
 
@@ -132,8 +134,16 @@ def add(request):
 @login_required
 @require_POST
 def save_existing(request, item_id):
-    item = get_object_or_404(available_items(request.user), public_id=item_id)
-    saved = save_item(request.user, item)
+    item = available_items(request.user).filter(
+        public_id=item_id
+    ).first() or public_redirect_target(item_id)
+    if item is None:
+        raise Http404
+    try:
+        saved = save_item(request.user, item)
+    except ValidationError as error:
+        messages.error(request, error.messages[0])
+        return redirect("libraries:add")
     messages.success(request, "Saved to your library.")
     return redirect("libraries:edit", saved.public_id)
 

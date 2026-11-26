@@ -56,6 +56,8 @@ def record_edge(
     if (
         subject.owner_id
         or target.owner_id
+        or subject.merged_into_id
+        or target.merged_into_id
         or subject.pk == target.pk
         or predicate not in Predicate.values
         or (predicate in TARGET_KINDS and target.kind not in TARGET_KINDS[predicate])
@@ -102,6 +104,8 @@ def supported_public_edges():
         object__owner__isnull=True,
         subject__is_public=True,
         object__is_public=True,
+        subject__merged_into__isnull=True,
+        object__merged_into__isnull=True,
         evidence__source__show_credit=True,
     ).distinct()
 

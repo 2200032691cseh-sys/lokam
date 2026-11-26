@@ -57,6 +57,13 @@ class CatalogueItem(models.Model):
     language = models.CharField(max_length=24, blank=True)
     year = models.SmallIntegerField(null=True, blank=True)
     is_public = models.BooleanField(default=False)
+    merged_into = models.ForeignKey(
+        "self",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="merged_duplicates",
+    )
     owner = models.ForeignKey(
         settings.AUTH_USER_MODEL, on_delete=models.CASCADE, null=True, blank=True
     )
@@ -76,6 +83,11 @@ class CatalogueItem(models.Model):
             )
         ]
         constraints = [
+            models.CheckConstraint(
+                condition=Q(merged_into__isnull=True)
+                | (Q(owner__isnull=True) & ~Q(pk=models.F("merged_into_id"))),
+                name="catalogue_valid_merge_redirect",
+            ),
             models.CheckConstraint(
                 condition=models.Q(kind__in=ItemKind.values),
                 name="catalogue_valid_kind",
@@ -99,6 +111,19 @@ class CatalogueItem(models.Model):
         ):
             kwargs["update_fields"] = {*kwargs["update_fields"], "title_key"}
         super().save(*args, **kwargs)
+
+
+class CatalogueMergeAudit(models.Model):
+    source = models.OneToOneField(
+        CatalogueItem, on_delete=models.PROTECT, related_name="merge_record"
+    )
+    target = models.ForeignKey(
+        CatalogueItem, on_delete=models.PROTECT, related_name="merge_history"
+    )
+    operator = models.ForeignKey(
+        settings.AUTH_USER_MODEL, null=True, on_delete=models.SET_NULL
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
 
 
 class CatalogueAlias(models.Model):
