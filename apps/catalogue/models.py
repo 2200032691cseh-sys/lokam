@@ -7,6 +7,7 @@ from django.db import models
 from django.db.models import Q
 
 from .identifiers import Namespace, normalize_identifier
+from .subtypes import subtype_label
 
 
 def normalize_name(value):
@@ -60,6 +61,9 @@ class CatalogueItem(models.Model):
 
     def __str__(self):
         return self.title
+
+    def subtype_label(self):
+        return subtype_label(self.kind, self.subtype)
 
     class Meta:
         indexes = [
@@ -263,6 +267,24 @@ class MusicLink(models.Model):
         constraints = [
             models.UniqueConstraint(
                 fields=["item", "url"], name="catalogue_unique_music_link"
+            )
+        ]
+
+
+class HistoricalEntity(models.Model):
+    item = models.OneToOneField(
+        CatalogueItem, on_delete=models.CASCADE, related_name="historical_entity"
+    )
+    start_year = models.SmallIntegerField(null=True, blank=True)
+    end_year = models.SmallIntegerField(null=True, blank=True)
+
+    class Meta:
+        constraints = [
+            models.CheckConstraint(
+                condition=Q(start_year__isnull=True)
+                | Q(end_year__isnull=True)
+                | Q(start_year__lte=models.F("end_year")),
+                name="catalogue_historical_year_order",
             )
         ]
 

@@ -1,0 +1,43 @@
+# Verified development progress
+
+## November 26, 2026
+
+Resumed on `feat/history` at `c6a250d`. The worktree already contained an uncommitted history model and adapter plus a new subtype module. The [task index](../tasks/README.md) records earlier completion evidence through LOK-023. The resumed baseline passed 47 PostgreSQL-backed and standalone tests, with six opt-in provider checks skipped. Historical CI and provider runs in the index are prior evidence.
+
+LOK-024 connects subtype and year-range storage, library acquisition and notes, the personal History page, public catalogue details and reviewed discovery. Its migration preserves existing history years and leaves unknown subtypes unclassified. Provider coverage is limited to explicit supported classes and a human with a recorded death statement. All historical types can be added privately. Graph import links only already-known exact endpoints and requires review before publication. Full destination acquisition and maps remain in LOK-026.
+
+| Verification | Actual result |
+|---|---|
+| Full pytest suite with `LOKAM_BROWSER_TESTS=1` and Playwright | 50 passed, six live-provider tests skipped in this run. |
+| Full pytest suite with both browser and live-provider tests enabled | 54 passed, two failed. The LOK-017 Wikidata entity read timed out, and MusicBrainz requested a retry delay. The Open Library edition, Commons, film and TV live checks passed. |
+| `LOKAM_LIVE_TESTS=1` with `uv run --locked --env-file .env pytest -q -k lok_017_live --tb=short` | The corrected single-user acquisition and adaptation test passed on isolated retry. |
+| `uv run --locked --env-file .env pytest -q -k lok_024` | Two focused integration tests passed. |
+| `LOKAM_BROWSER_TESTS=1` with `uv run --locked --with playwright --env-file .env pytest -q -k lok_024` | Three passed, including Edge keyboard and reflow checks at 320px and 1280px with JavaScript disabled. |
+| `uv run --locked --env-file .env python manage.py check_catalogue_provider history` | Live Wikidata read passed after an initial DNS failure. The command verifies a read without importing metadata. |
+| `uv run --locked --env-file .env python manage.py makemigrations --check --dry-run --settings=config.settings.test` and Django check | No migration drift or system check issues. The test suite applies migrations to its test database. |
+| Ruff, mypy, import-boundary checks and repository secret scan | Passed locally. Strict typing covers three modules. The scanner uses narrow exceptions for synthetic test credentials. |
+| `uv export --locked --no-dev --no-hashes --no-emit-project` and `pip-audit --strict` | No known vulnerabilities found in the locked runtime export. |
+
+## Audit findings and proposed work
+
+| Evidence | Risk and proposed action |
+|---|---|
+| `apps/catalogue/music.py` imports integrations while integrations import catalogue models and services. Profiles also imports a media view. | The dependency cycle makes a complete import-direction gate premature. Approve moving listening-link presentation and shared media responses to explicit interfaces, then tighten the static check. Existing boundary gates cover Core and supported HTTP clients. |
+| Enrichment handlers check `active_lease().exists()` before writes. `send_account_mail` sends before updating `sent_at`. | Lease checks can become stale during writes, and delivery can repeat after a crash. Specify transaction-level fencing for database writes and delivery reconciliation where the eventual email provider supports it. Add a deterministic contested-lease test and delivery fault tests under LOK-009/060 follow-up. |
+| Graph import stages reviewed-source candidates through exact entity bindings. Existing type checks generally inspect the broad kind and some predicates accept any historical entity. | A broad kind cannot distinguish an event from a historical figure. Write down the predicate/subtype matrix, plan compatibility for existing reviewed edges and add invalid-endpoint tests before tightening rules. |
+| Catalogue import retains existing canonical fields while recording newer source revisions. | Provider revisions may differ from displayed metadata. Define refresh and editorial precedence before LOK-039, with tests for repeat import and conflicting updates. |
+| Local title matching uses substring queries and discovery uses bounded edge sets ordered by ID. | Query cost and high-degree recommendation coverage remain unmeasured. Add realistic PostgreSQL query and ranking evidence under LOK-040/048/065. |
+
+The audit was a repository review and local verification run. Pending work includes independent review and hosted CI verification, wider type coverage and higher-risk property, fuzz, mutation and failure-injection checks. Existing PostgreSQL concurrency and retry tests ran in the default suite. Staging, production deployment, operating costs, backup restoration and performance remain unverified.
+
+The first legacy live-suite run exposed a LOK-017 test setup defect. Importing the film queued enrichment before the test tried to process account mail, so the worker could claim enrichment first. The test now verifies the account before importing the film and checks the claimed job kind. The corrected workflow passed on isolated retry after a Wikidata timeout in the full run. MusicBrainz live verification remains open after upstream timeout and backoff signals.
+
+## Resume
+
+The owner approved local commits for LOK-024 and the engineering safeguards. The history changes span catalogue, integrations, library, profiles, templates and tests. The safeguards span `AGENTS.md`, documentation, quality scripts, GitHub CI and the development dependency lock. Use `git log -2 --oneline` and `git status --short` to locate the commits and check the worktree.
+
+Resume with [LOK-025 Culture and Heritage](../tasks/LOK-025-culture-and-heritage.md). Repeat the legacy live checks when providers recover. Independent review and hosted CI verification remain pending. The proposed architecture changes above require separate approval.
+
+## Commit verification
+
+The final review ran documentation, formatting, lint, type, boundary, repository secret, Django, migration drift and whitespace checks. All passed locally. The live History read passed again. A full suite with all browser and live-provider tests enabled reproduced the legacy Wikidata discovery timeout and MusicBrainz backoff, with 54 tests passing. These opt-in provider checks remain release verification gaps.

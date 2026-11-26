@@ -36,6 +36,7 @@ TARGET_KINDS = {
     Predicate.MYTHOLOGY: {ItemKind.MYTHOLOGY},
     Predicate.LOCATED_IN: {ItemKind.PLACE},
     Predicate.CUISINE: {ItemKind.CUISINE},
+    Predicate.SUBJECT: set(ItemKind.values),
 }
 
 

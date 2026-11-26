@@ -6,6 +6,7 @@ from apps.catalogue.identifiers import Namespace
 from apps.catalogue.models import (
     Book,
     CatalogueItem,
+    HistoricalEntity,
     ItemKind,
     ItemPersonRole,
     ItemTag,
@@ -72,6 +73,7 @@ def _persist(candidate):
             kind=candidate.kind,
             title=candidate.title,
             year=candidate.year,
+            subtype=candidate.subtype,
             is_public=True,
         )
         bind_identifier(item, candidate.namespace, candidate.identifier)
@@ -85,10 +87,21 @@ def _persist(candidate):
         tuple(tuple(pair) for pair in candidate.authors),
         tuple(candidate.subjects),
     )
+    if candidate.subtype or candidate.end_year is not None:
+        values += (candidate.subtype, candidate.end_year)
     revision = candidate.revision or hashlib.sha256(repr(values).encode()).hexdigest()
     fields = ["title", "identifiers"]
     if candidate.year is not None:
         fields.append("year")
+    if candidate.subtype and candidate.subtype == item.subtype:
+        fields.append("subtype")
+    if item.kind == ItemKind.HISTORY:
+        history, _ = HistoricalEntity.objects.get_or_create(
+            item=item,
+            defaults={"start_year": candidate.year, "end_year": candidate.end_year},
+        )
+        if candidate.end_year is not None and candidate.end_year == history.end_year:
+            fields.append("end_year")
     if candidate.provider == SourceProvider.OPEN_LIBRARY and item.kind == ItemKind.BOOK:
         Book.objects.get_or_create(item=item)
         for position, (name, identifier) in enumerate(candidate.authors):

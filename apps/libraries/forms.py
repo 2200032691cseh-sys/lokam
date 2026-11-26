@@ -10,6 +10,7 @@ from apps.catalogue.models import (
 )
 from apps.catalogue.relationships import supported_public_edges
 from apps.catalogue.services import public_items
+from apps.catalogue.subtypes import CATALOGUE_SUBTYPES
 from apps.core.policies import Visibility
 from apps.integrations.adapters import MUSIC_ENDPOINTS
 
@@ -38,11 +39,44 @@ class ManualItemForm(forms.Form):
     kind = forms.ChoiceField(choices=ItemKind.choices)
     title = forms.CharField(max_length=240)
     year = forms.IntegerField(required=False, min_value=-9999, max_value=9999)
+    subtype = forms.ChoiceField(
+        label="Historical type",
+        required=False,
+        choices=[
+            ("", "Choose a historical type"),
+            *CATALOGUE_SUBTYPES["history"].items(),
+        ],
+    )
+    end_year = forms.IntegerField(
+        required=False,
+        min_value=-9999,
+        max_value=9999,
+        help_text="For history only. Use negative years for BCE.",
+    )
 
     def clean_title(self):
         title = self.cleaned_data["title"]
         normalize_name(title)
         return title
+
+    def clean(self):
+        data = super().clean()
+        if data.get("kind") != ItemKind.HISTORY:
+            for name in ("subtype", "end_year"):
+                if data.get(name) not in ("", None):
+                    self.add_error(name, "This field applies to history only.")
+            return data
+        if not data.get("subtype") and "subtype" not in self.errors:
+            self.add_error("subtype", "Choose a historical type.")
+        start, end = data.get("year"), data.get("end_year")
+        for name, year in (("year", start), ("end_year", end)):
+            if year == 0:
+                self.add_error(
+                    name, "Use a negative year for BCE or a positive year for CE."
+                )
+        if start is not None and end is not None and end < start:
+            self.add_error("end_year", "Enter a year on or after the start year.")
+        return data
 
 
 class ItemSettingsForm(forms.ModelForm):
@@ -201,6 +235,16 @@ class LibraryFilterForm(forms.Form):
                         for value, name in ItemKind.choices
                         if value in MUSIC_ENDPOINTS
                     ],
+                ],
+            )
+        if kind == ItemKind.HISTORY:
+            self.fields["query"].label = "Historical title or subject"
+            self.fields["history_type"] = forms.ChoiceField(
+                required=False,
+                label="Historical type",
+                choices=[
+                    ("", "All historical types"),
+                    *CATALOGUE_SUBTYPES["history"].items(),
                 ],
             )
 

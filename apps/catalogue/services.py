@@ -46,6 +46,8 @@ PROVENANCE_FIELDS = {
     "title",
     "language",
     "year",
+    "end_year",
+    "subtype",
     "aliases",
     "identifiers",
     "credits",

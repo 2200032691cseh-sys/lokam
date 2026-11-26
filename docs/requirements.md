@@ -340,6 +340,13 @@ Support:
 
 Lokam is a personal exploration system, not a replacement for historical reference sources.
 
+LOK-024 uses a private manual entry for any listed historical type and an optional
+start and end year. Historical subjects use the same owner-only notes and
+favourite controls as other saved interests. Supported Wikidata matches retain
+source credit and exact identifiers. Reviewed edges to existing books, screen
+works and places feed detail pages and discovery. Connection coverage depends on
+existing catalogue endpoints and provider claims. See [verification](progress.md).
+
 ## 5.7 Culture & Heritage
 
 Support:

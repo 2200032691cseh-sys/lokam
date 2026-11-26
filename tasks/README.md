@@ -27,6 +27,7 @@
 | LOK-021 | Complete | Verified film credits, release metadata, watch filters and private annotations. Live Wikidata enrichment returned a director and release date. |
 | LOK-022 | Complete | Verified exact Wikidata-to-TVmaze mapping, live seasons and episodes, private multiple favourites and absence of episode-completion states. |
 | LOK-023 | Complete | Verified MusicBrainz artist search and enrichment, distinct recordings and works, typed music filters, private associations and allowlisted listening links. Memories and playlists connect in LOK-033 and LOK-034. |
+| LOK-024 | Complete locally | PostgreSQL workflow and constraints passed, including signed import, private history saves and reviewed media and museum links. Live Wikidata read and Edge accessibility checks passed. See [progress](../docs/progress.md) for verification. |
 
 LOK-017 tests the architecture end to end with one user. LOK-058 is optional. LOK-067 is private beta and LOK-068 is the public launch gate.
 

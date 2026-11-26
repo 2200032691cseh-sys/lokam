@@ -6,7 +6,13 @@ from django.core.exceptions import ValidationError
 from django.db import transaction
 from django.db.models import Q
 
-from apps.catalogue.models import CatalogueItem, ItemKind, Predicate, normalize_name
+from apps.catalogue.models import (
+    CatalogueItem,
+    HistoricalEntity,
+    ItemKind,
+    Predicate,
+    normalize_name,
+)
 from apps.catalogue.relationships import supported_public_edges
 from apps.catalogue.services import public_items
 from apps.core.policies import access_filter
@@ -38,7 +44,13 @@ PAGE_KINDS = {
     PageKey.ACTIVITIES: {ItemKind.ACTIVITY},
     PageKey.LEARNING: {ItemKind.LEARNING},
 }
-EXTERNAL_KINDS = {ItemKind.BOOK, ItemKind.MOVIE, ItemKind.SHOW, *MUSIC_ENDPOINTS}
+EXTERNAL_KINDS = {
+    ItemKind.BOOK,
+    ItemKind.MOVIE,
+    ItemKind.SHOW,
+    ItemKind.HISTORY,
+    *MUSIC_ENDPOINTS,
+}
 CANDIDATE_SALT = "lokam.catalogue-candidate"
 
 
@@ -88,20 +100,27 @@ def save_item(owner, item):
 
 
 @transaction.atomic
-def save_manual_item(owner, *, kind, title, year):
+def save_manual_item(owner, *, kind, title, year, subtype="", end_year=None):
     # Lock the owner so two submissions of the same manual entry reuse one record.
     get_user_model().objects.select_for_update().get(pk=owner.pk)
-    item = (
-        CatalogueItem.objects.filter(
-            owner=owner, kind=kind, title_key=normalize_name(title), year=year
-        )
-        .order_by("pk")
-        .first()
+    matches = CatalogueItem.objects.filter(
+        owner=owner,
+        kind=kind,
+        title_key=normalize_name(title),
+        year=year,
+        subtype=subtype,
     )
+    if kind == ItemKind.HISTORY:
+        matches = matches.filter(historical_entity__end_year=end_year)
+    item = matches.order_by("pk").first()
     if item is None:
         item = CatalogueItem.objects.create(
-            owner=owner, kind=kind, title=title, year=year
+            owner=owner, kind=kind, title=title, year=year, subtype=subtype
         )
+        if kind == ItemKind.HISTORY:
+            HistoricalEntity.objects.create(
+                item=item, start_year=year, end_year=end_year
+            )
     return save_item(owner, item)
 
 
@@ -121,13 +140,17 @@ def page_items(profile, viewer, page):
     )
 
 
-def filter_saved_items(rows, *, state, query, favourite, music_kind=""):
+def filter_saved_items(
+    rows, *, state, query, favourite, music_kind="", history_type=""
+):
     if state:
         rows = rows.filter(state=state)
     if favourite:
         rows = rows.filter(favourite=True)
     if music_kind in MUSIC_ENDPOINTS:
         rows = rows.filter(item__kind=music_kind)
+    if history_type:
+        rows = rows.filter(item__subtype=history_type)
     if not query:
         return rows
     names = public_items().filter(title_key__contains=query)

@@ -12,6 +12,16 @@ SCREEN_CLASSES = {
     ItemKind.MOVIE: {"Q11424", "Q202866", "Q93204", "Q24862"},
     ItemKind.SHOW: {"Q5398426", "Q1259759", "Q15416"},
 }
+HISTORY_CLASSES = {
+    "Q11514315": "period",
+    "Q8432": "civilization",
+    "Q417175": "kingdom",
+    "Q3024240": "historical-place",
+    "Q13418847": "event",
+    "Q178561": "event",
+    "Q839954": "archaeological-site",
+}
+DOCUMENTARY_TYPES = {"Q93204", "Q7603925"}
 MUSIC_ENDPOINTS = {
     ItemKind.MUSIC_ARTIST: ("artist", Namespace.MUSICBRAINZ_ARTIST),
     ItemKind.MUSIC_ALBUM: ("release-group", Namespace.MUSICBRAINZ_GROUP),
@@ -35,6 +45,8 @@ class Candidate:
     authors: tuple[tuple[str, str], ...] = ()
     subjects: tuple[str, ...] = ()
     qualifier: str = ""
+    subtype: str = ""
+    end_year: int | None = None
 
     @property
     def source_url(self):
@@ -148,29 +160,85 @@ def _wikidata_candidate(identifier, entity, kind, fallback_label):
         or _title(_object(labels.get("mul")).get("value"))
         or _title(fallback_label)
     )
-    if not title or not classes & SCREEN_CLASSES[kind]:
+    subtype = ""
+    if kind == ItemKind.HISTORY:
+        subtype = next(
+            (label for qid, label in HISTORY_CLASSES.items() if qid in classes), ""
+        )
+        if not subtype and "Q5" in classes and _claim_values(entity, "P570"):
+            subtype = "figure"
+    if entity.get("id", identifier) != identifier or "missing" in entity:
+        return None
+    if (
+        not title
+        or (kind == ItemKind.HISTORY and not subtype)
+        or (kind in SCREEN_CLASSES and not classes & SCREEN_CLASSES[kind])
+    ):
         return None
     years = []
-    for property_id in ("P577", "P580", "P571"):
+    properties = (
+        ("P580", "P585", "P571", "P569")
+        if kind == ItemKind.HISTORY
+        else ("P577", "P580", "P571")
+    )
+    for property_id in properties:
         for value in _claim_values(entity, property_id):
             precision = value.get("precision")
             raw = value.get("time")
             if type(precision) is int and precision >= 9 and isinstance(raw, str):
-                match = re.match(r"^\+([0-9]{4})-", raw)
-                if match and (year := _year(int(match[1]))):
+                if kind == ItemKind.HISTORY:
+                    year = _historical_year(raw)
+                else:
+                    match = re.match(r"^\+([0-9]{4})-", raw)
+                    year = _year(int(match[1])) if match else None
+                if year is not None:
                     years.append(year)
         if years:
             break
     revision = entity.get("lastrevid")
+    end_year = _historical_end(entity) if kind == ItemKind.HISTORY else None
+    year = min(years, default=None)
+    if kind in SCREEN_CLASSES and (
+        classes & DOCUMENTARY_TYPES
+        or any(
+            isinstance(value.get("id"), str) and value["id"] in DOCUMENTARY_TYPES
+            for value in _claim_values(entity, "P136")
+        )
+    ):
+        subtype = "documentary"
     return Candidate(
         SourceProvider.WIKIDATA,
         Namespace.WIKIDATA,
         identifier,
         kind,
         title,
-        min(years, default=None),
+        year,
         revision=str(revision) if type(revision) is int else "",
+        subtype=subtype,
+        end_year=end_year
+        if end_year is None or year is None or end_year >= year
+        else None,
     )
+
+
+def _historical_end(entity):
+    for prop in ("P582", "P576", "P570"):
+        for value in _claim_values(entity, prop):
+            raw = value.get("time")
+            precision = value.get("precision")
+            if type(precision) is int and precision >= 9 and isinstance(raw, str):
+                if (year := _historical_year(raw)) is not None:
+                    return year
+    return None
+
+
+def _historical_year(raw):
+    match = re.match(r"^([+-])([0-9]{4,})-", raw)
+    if match:
+        digits = match[2].lstrip("0")
+        if 1 <= len(digits) <= 4:
+            return -int(digits) if match[1] == "-" else int(digits)
+    return None
 
 
 def _search_wikidata(kind, query, fetch):
@@ -255,7 +323,7 @@ def search_external(kind, query, *, fetch=get_json):
         ]
     if kind in MUSIC_ENDPOINTS:
         return _search_musicbrainz(kind, query, fetch)
-    if kind not in {ItemKind.MOVIE, ItemKind.SHOW}:
+    if kind not in {*SCREEN_CLASSES, ItemKind.HISTORY}:
         raise ValidationError("External search is unavailable for this catalogue type.")
     return _search_wikidata(kind, query, fetch)
 

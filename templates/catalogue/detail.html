@@ -15,7 +15,10 @@
   {% csrf_token %}<button type="submit">Save to your library</button>
 </form>
 {% endif %}
-<p><small>{{ item.get_kind_display }}{% if item.year is not None %} · {{ item.year }}{% endif %}</small></p>
+<p><small>{{ item.subtype_label|default:item.get_kind_display }}{% if item.year is not None and item.kind != "history" %} · {{ item.year }}{% endif %}</small></p>
+{% if item.kind == "history" %}
+  {% include "catalogue/history_details.html" %}
+{% endif %}
 {% if item.description %}{{ item.description|linebreaks }}{% endif %}
 {% include "catalogue/book_details.html" %}
 {% include "catalogue/movie_details.html" %}
@@ -53,7 +56,7 @@
   <section aria-labelledby="related">
     <h2 id="related">Related items</h2>
     <ul>{% for relation, label in relations %}
-      <li>{{ label }} · <a href="{% url 'catalogue:detail' relation.public_id %}">{{ relation.title }}</a></li>
+      <li>{{ label }} · <a href="{% url 'catalogue:detail' relation.public_id %}">{{ relation.title }}</a>{% if relation.subtype_label %} · {{ relation.subtype_label }}{% endif %}</li>
     {% endfor %}</ul>
   </section>
 {% endif %}

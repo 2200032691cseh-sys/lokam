@@ -34,6 +34,7 @@
         <li>
           {% if owner %}<a href="{% url 'libraries:edit' saved.public_id %}">{{ saved.item.title }}</a>
           {% else %}<a href="{% url 'catalogue:detail' saved.item.public_id %}">{{ saved.item.title }}</a>{% endif %}
+          {% if page.key == "history" and saved.item.subtype_label %}<small>{{ saved.item.subtype_label }}</small>{% endif %}
           {% if saved.favourite %}<small>Favourite</small>{% endif %}
         </li>
       {% empty %}<li>There’s nothing here yet.</li>{% endfor %}

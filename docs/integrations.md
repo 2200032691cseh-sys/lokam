@@ -40,3 +40,15 @@ The adapters support Open Library work search and Wikidata film and TV search. T
 | Wikidata | QIDs, labels and targeted CC0 statements, references and qualifiers. | Individual graph assertions need evidence review. Linked images and third-party source text retain separate rights. [Licensing](https://www.wikidata.org/wiki/Wikidata:Licensing) |
 
 Only persist fields whose policy is recorded. Attach source identifiers and retrieval time. Exclude provider payloads from personal export unless redistribution is expressly permitted. Live credentials and terms acceptance must precede credentialed source enablement.
+## History coverage in LOK-024
+
+The history adapter uses the existing bounded Wikibase search and entity read.
+Direct supported classes and year-precision claims determine import eligibility.
+Provider coverage varies by subject and label, and every historical type has a
+private manual fallback. The graph importer uses main subject and location
+statements only for the supported endpoint kinds. Public display requires
+review. Wikidata structured data uses CC0, while artwork remains subject to the
+separate media rights checks. [Wikibase API](https://www.mediawiki.org/wiki/Wikibase/API)
+[Wikidata licensing](https://www.wikidata.org/wiki/Wikidata:Licensing)
+[Main subject](https://www.wikidata.org/wiki/Property:P921)
+[Location](https://www.wikidata.org/wiki/Property:P276)

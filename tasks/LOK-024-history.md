@@ -1,6 +1,6 @@
 # LOK-024 History
 
-**Status** Planned. Architecture and task authorization required before implementation.
+**Status** Complete locally. Independent review and hosted CI verification remain pending. See [progress](../docs/progress.md) for verification.
 
 ## Problem being solved
 

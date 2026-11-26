@@ -11,3 +11,5 @@
 | ADR-007 | Optional profile inference | Remains disabled until privacy, isolation, quality and cost gates pass. |
 
 The repository owner approved the architecture and backlog on November 24, 2026. Resolve data rights, hosting region, sender, backup destination, workload, release jurisdiction and staffing in the linked tasks. Optional inference retains its separate production gate.
+
+LOK-024 applies ADR-002 through a one-to-one history detail and the existing catalogue subtype and reviewed graph. It applies ADR-003 through the existing personal notes and profile policy. Discovery reuses the graph ranker under ADR-005.

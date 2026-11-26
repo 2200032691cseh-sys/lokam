@@ -27,7 +27,7 @@ from apps.libraries.services import save_item
 def create_and_verify_account(client):
     credentials = {
         "email": "reader@example.test",
-        "password": "granite-sunrise-path-978",
+        "password": "granite-sunrise-path-978",  # pragma: allowlist secret
     }
     assert (
         client.post(
@@ -41,6 +41,7 @@ def create_and_verify_account(client):
         == 200
     )
     job = claim()
+    assert job is not None and job.kind == "account-mail"
     call_command("execute_job", str(job.pk), str(job.lease_token))
     assert finish(job)
     link = urlsplit(mail.outbox[-1].body.splitlines()[-1]).path
@@ -103,13 +104,13 @@ def test_lok_017_one_user_gets_graph_and_content_evidence(client):
     os.environ.get("LOKAM_LIVE_TESTS") != "1", reason="Requires live public providers"
 )
 def test_lok_017_live_single_user_acquisition_and_adaptation(client):
+    create_and_verify_account(client)
     film = next(
         item
         for item in search_external(ItemKind.MOVIE, "Pride & Prejudice")
         if item.identifier == "Q270385"
     )
     movie = import_candidate(film)
-    create_and_verify_account(client)
     add_url = reverse("libraries:add")
     response = client.get(
         add_url,

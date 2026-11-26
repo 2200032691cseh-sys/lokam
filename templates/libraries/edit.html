@@ -2,6 +2,10 @@
 {% block title %}{{ saved.item.title }} | Lokam{% endblock %}
 {% block content %}
 <h1>{{ saved.item.title }}</h1>
+{% if saved.item.kind == "history" %}
+  {% if saved.item.subtype_label %}<p>{{ saved.item.subtype_label }}</p>{% endif %}
+  {% include "catalogue/history_details.html" with history=saved.item.historical_entity %}
+{% endif %}
 <p><a href="{% url 'libraries:index' %}">Saved items</a></p>
 <p><a href="{% url 'discovery:discover' %}">Discover related interests</a></p>
 {% if saved.item.is_public %}<p><a href="{% url 'catalogue:detail' saved.item.public_id %}">Catalogue details</a></p>{% endif %}
