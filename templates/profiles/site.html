@@ -4,6 +4,7 @@
 {% block content %}
 {% if preview %}<p>Public preview</p>{% endif %}
 {% if not page.enabled %}<p>This page is hidden from visitors.</p>{% endif %}
+{% if public_link %}<p><a href="{{ public_link }}">Public link to this page</a></p>{% endif %}
 {% if page.key == "home" %}
   {% if profile.introduction %}<p>{{ profile.introduction|linebreaksbr }}</p>{% endif %}
   {% if request.user.is_authenticated and not owner and not preview %}

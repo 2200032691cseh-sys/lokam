@@ -14,7 +14,7 @@ from django.views.decorators.http import (
 
 from apps.catalogue.models import ItemKind
 from apps.collections.services import visible_bucket_list, visible_collections
-from apps.core.policies import viewer_owns
+from apps.core.policies import Visibility, viewer_owns
 from apps.discovery.statistics import interest_statistics
 from apps.libraries.forms import FavouritesFilterForm, LibraryFilterForm
 from apps.libraries.services import (
@@ -133,6 +133,11 @@ def website(request, username, page=PageKey.HOME):
             "pages": visible_pages(profile, viewer),
             "owner": viewer_owns(viewer, profile.user_id),
             "preview": preview,
+            "public_link": request.build_absolute_uri(request.path)
+            if current.enabled
+            and profile.visibility == Visibility.PUBLIC
+            and current.visibility == Visibility.PUBLIC
+            else "",
             "item_page": item_page,
             "library_filter": library_filter,
             "memory_page": memory_page,

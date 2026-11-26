@@ -1,5 +1,17 @@
 # Verified development progress
 
+## LOK-050 Public Discovery and Sharing
+
+Public profile results and suggestions now require an enabled public Home.
+Public collection search checks anonymous eligibility. Eligible detail
+pages expose absolute links governed by the same publication policy.
+Five focused sharing and search checks passed, including the opt-in Edge
+search check. The first full run passed all existing cases and found a
+new test fixture using travel scope. The corrected fixture passed the
+focused rerun with general collection scope.
+
+Resume with [LOK-051 Shared Interests](../tasks/LOK-051-shared-interests.md).
+
 ## LOK-049 Follows and Requests
 
 Added owner-only Connections lists with request, approval, rejection,
@@ -10,8 +22,6 @@ The standard regression run passed 93 tests with 26 opt-in cases skipped.
 The focused Edge check passed keyboard submission and reflow at 320px and
 1280px without JavaScript. Lint, formatting, Django and migration drift
 checks passed.
-
-Resume with [LOK-050 Public Discovery and Sharing](../tasks/LOK-050-public-discovery-and-sharing.md).
 
 ## LOK-048 Recommendation Evaluation
 

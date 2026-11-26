@@ -194,6 +194,9 @@ def detail(request, collection_id):
         {
             "collection": collection,
             "preview": preview,
+            "public_link": request.build_absolute_uri(request.path)
+            if shared_collections(AnonymousUser()).filter(pk=collection.pk).exists()
+            else "",
             "owner": viewer.is_authenticated and viewer.pk == collection.owner_id,
             "can_bookmark": viewer.is_authenticated
             and viewer.pk != collection.owner_id,

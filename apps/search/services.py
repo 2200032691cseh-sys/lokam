@@ -1,3 +1,4 @@
+from django.contrib.auth.models import AnonymousUser
 from django.contrib.postgres.search import SearchQuery, SearchVector
 from django.core.exceptions import ValidationError
 from django.db.models import Case, IntegerField, OuterRef, Q, Subquery, Value, When
@@ -12,9 +13,8 @@ from apps.catalogue.models import (
 )
 from apps.catalogue.services import public_items
 from apps.collections.services import shared_collections
-from apps.core.policies import Visibility
 from apps.libraries.services import available_items
-from apps.profiles.services import visible_profiles
+from apps.profiles.services import public_home_profiles
 
 
 def _key_matches(field, key):
@@ -98,16 +98,13 @@ def _catalogue_matches(rows, query):
 def search_rows(viewer, *, scope, query, kind=""):
     if scope == "profiles":
         return (
-            visible_profiles(viewer)
-            .filter(
-                visibility=Visibility.PUBLIC,
-                user__username__icontains=normalize_name(query),
-            )
+            public_home_profiles()
+            .filter(user__username__icontains=normalize_name(query))
             .order_by("user__username", "pk")
         )
     if scope == "collections":
         return (
-            shared_collections(viewer)
+            shared_collections(AnonymousUser())
             .filter(title__icontains=query)
             .select_related("owner")
             .order_by("title", "pk")

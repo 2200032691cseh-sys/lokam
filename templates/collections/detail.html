@@ -2,6 +2,7 @@
 {% block title %}{{ collection.title }} | Lokam{% endblock %}
 {% block content %}
 <h1>{{ collection.title }}</h1>
+{% if public_link %}<p><a href="{{ public_link }}">Public link to this collection</a></p>{% endif %}
 <p><a href="{% url 'profiles:page' collection.owner.username 'collections' %}{% if preview %}?preview=public{% endif %}">{{ collection.owner.username }}’s collections</a></p>
 {% if owner %}
   <p><a href="{% url 'collections:edit' collection.public_id %}">Edit collection</a>

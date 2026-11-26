@@ -73,6 +73,7 @@ def test_lok_040_authorizes_results_counts_and_suggestions_before_ranking(client
     create_profile(stranger)
     profile.visibility = Visibility.PUBLIC
     profile.save(update_fields=["visibility"])
+    update_page(owner, PageKey.HOME, enabled=True, visibility=Visibility.PUBLIC)
     update_page(owner, PageKey.COLLECTIONS, enabled=True, visibility=Visibility.PUBLIC)
     Collection.objects.create(
         owner=owner,
