@@ -1,0 +1,17 @@
+# Requirements-to-tests traceability
+
+The [task index](../tasks/README.md) maps all 69 tasks to the original brief. The following selectors map implemented requirements to executable coverage.
+
+| Requirement area | Pytest selector or evidence |
+|---|---|
+| Product, architecture, schema, providers and setup | LOK-001–005 planning and setup evidence in the task index |
+| Platform, identity and background jobs | test_lok_006 through test_lok_010 |
+| Private personal sites and sharing | test_lok_011, test_lok_015_published_relationship, test_lok_019 |
+| Catalogue, exact IDs, bounded provider calls and fallback | test_lok_012 through test_lok_015 |
+| Source-backed relationships and single-user discovery | test_lok_016, test_lok_017, test_lok_024_provider |
+| Authorized media and home photographs | test_lok_018, test_lok_019 |
+| Books, movies, television and music | test_lok_020 through test_lok_023 |
+| History (§5.6) | test_lok_024 covers signed acquisition, owner-only notes, favourites, filtering, chronological constraints and reviewed relationships. The live smoke command is separate. |
+| Pending requirements | LOK-025–069 list the required checks and dependencies. |
+
+Passing these checks establishes the behaviours they exercise. The default suite skips opt-in live-provider tests.

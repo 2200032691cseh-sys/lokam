@@ -59,5 +59,9 @@ jobs:
       - run: uv sync --locked
       - run: uv run ruff check .
       - run: uv run ruff format --check .
+      - run: uv run python scripts/check_boundaries.py
+      - run: uv run mypy
+      - run: uv run python scripts/check_secrets.py
       - run: uv run python manage.py check --settings=config.settings.test
+      - run: uv run python manage.py makemigrations --check --dry-run --settings=config.settings.test
       - run: uv run pytest

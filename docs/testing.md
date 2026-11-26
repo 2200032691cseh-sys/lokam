@@ -5,3 +5,22 @@ Use pytest/pytest-django for rules, PostgreSQL constraints, migrations and trans
 Test cross-user and indirect leaks, block/visibility transitions, private media, sessions, unsafe imports/uploads, scoped admin and optional inference. Validate recommendation quality, provenance, diversity, feedback and sparse/multilingual profiles. Test provider migration, restore and rollback drills.
 
 Measure on target staging with a documented dataset and workload. Initial acceptance targets are p75 LCP ≤2.5s, INP ≤200ms, CLS ≤0.1 and indexed search p95 ≤500ms; compare warm and cold runs separately and report mix. Proposed bounded recommendation API baseline p95 ≤750ms warm on a capped candidate set; record worker backlog and refresh latency separately. Record query counts and missing indexes. Backup daily; drill RPO ≤24h and RTO ≤4h. Record evidence and gaps before release.
+
+## Quality gates
+
+Run `uv run ruff check .`, `uv run ruff format --check .`, `uv run mypy` and
+the scripts `check_docs.py`, `check_boundaries.py` and `check_secrets.py` under
+`scripts/`. Run Django system checks, `makemigrations --check --dry-run` and
+pytest against PostgreSQL. Use the test settings and local environment file.
+CI runs the same checks and audits the exported runtime lock.
+
+Ruff enforces class, function and argument naming. Strict typing starts with
+the subtype contract and quality scripts. The secret scan checks tracked and
+non-ignored new files and reports finding locations only. CI scans the
+checked-out commit.
+
+Use property-based tests for state invariants, concurrency tests for contested
+writes, fuzzing for untrusted parsers, and fault injection for partial external
+failures. Use targeted mutation checks to challenge critical assertions when
+the risk warrants it. Track evidence and gaps in the
+[traceability matrix](traceability.md) and [progress](progress.md).

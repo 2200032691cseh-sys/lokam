@@ -6,6 +6,8 @@ Lokam is a planned personal website and discovery tool for interests spread acro
 
 The local application supports registration and recovery with console email, private-by-default personal websites, a public catalogue, saved items, and related discoveries from verified links and shared subjects. Open Library and Wikidata supply book and screen metadata. See the [task index](tasks/README.md) for verified implementation progress.
 
+The [development progress log](docs/progress.md) records the current branch, verification and next task.
+
 ## Architecture
 
 The architecture uses Django 5.2 LTS, Python 3.13, PostgreSQL 17, Django templates and plain CSS. A shared catalogue holds canonical information. User-owned records hold saves, annotations and sharing preferences. PostgreSQL also supports search, graph relationships and bounded background work. See the [architecture](docs/architecture.md), [decision register](docs/decisions/README.md) and [database design](docs/database.md).

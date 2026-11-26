@@ -12,6 +12,8 @@ dependencies = [
 
 [dependency-groups]
 dev = [
+    "detect-secrets>=1.5.0",
+    "mypy>=2.4.1",
     "pytest>=8,<10",
     "pytest-django>=4.11,<5",
     "ruff>=0.11,<1",
@@ -24,8 +26,12 @@ package = false
 target-version = "py313"
 
 [tool.ruff.lint]
-select = ["E4", "E7", "E9", "F", "I"]
+select = ["E4", "E7", "E9", "F", "I", "N801", "N802", "N803"]
 
 [tool.pytest.ini_options]
 DJANGO_SETTINGS_MODULE = "config.settings.test"
 testpaths = ["tests"]
+
+[tool.mypy]
+strict = true
+files = ["apps/catalogue/subtypes.py", "scripts/check_boundaries.py", "scripts/check_secrets.py"]
