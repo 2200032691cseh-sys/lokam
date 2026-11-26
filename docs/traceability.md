@@ -17,6 +17,7 @@ The [task index](../tasks/README.md) maps all 69 tasks to the original brief. Th
 | Food & Cuisine (§5.9) | test_lok_027 and its browser case cover reviewed regional links, private recipes and food notes, restaurant filtering and reflow without JavaScript. |
 | Languages (§5.10) | test_lok_028 and its browser case cover Unicode entries, private resource links, known state, citation and no-script reflow. |
 | Mythology & Folklore (§5.11) | test_lok_029 and its browser case cover typed private entries, qualified reviewed links and no-script reflow. |
-| Pending requirements | LOK-030–069 list the required checks and dependencies. |
+| Philosophy & Psychology (§5.12) | test_lok_030 and its browser case cover cited concepts, reviewed work recommendations, private reflections and no-script reflow. |
+| Pending requirements | LOK-031–069 list the required checks and dependencies. |
 
 Passing these checks establishes the behaviours they exercise. The default suite skips opt-in live-provider tests.

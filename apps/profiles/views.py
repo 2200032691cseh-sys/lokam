@@ -39,6 +39,7 @@ FILTERABLE_PAGES = {
     PageKey.FOOD: ItemKind.DISH,
     PageKey.LANGUAGES: ItemKind.LANGUAGE,
     PageKey.MYTHOLOGY: ItemKind.MYTHOLOGY,
+    PageKey.PHILOSOPHY: ItemKind.CONCEPT,
 }
 
 

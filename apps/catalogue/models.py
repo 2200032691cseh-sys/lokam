@@ -358,6 +358,13 @@ class MythologicalEntity(models.Model):
     tradition_name = models.CharField(max_length=240, blank=True)
 
 
+class Concept(models.Model):
+    item = models.OneToOneField(
+        CatalogueItem, on_delete=models.CASCADE, related_name="concept"
+    )
+    scope_note = models.CharField(max_length=500, blank=True)
+
+
 class Person(models.Model):
     item = models.OneToOneField(
         CatalogueItem, on_delete=models.CASCADE, related_name="person"

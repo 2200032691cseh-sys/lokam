@@ -31,6 +31,12 @@
 {% if item.kind == "mythology" %}
   {% include "catalogue/mythology_details.html" %}
 {% endif %}
+{% if item.kind == "concept" and item.concept.scope_note %}
+  <section aria-labelledby="concept-context">
+    <h2 id="concept-context">Context</h2>
+    <p>{{ item.concept.scope_note }}</p>
+  </section>
+{% endif %}
 {% if item.kind == "place" and item.place.latitude is not None and item.place.longitude is not None and item.place %}
   {% include "catalogue/place_details.html" %}
 {% endif %}

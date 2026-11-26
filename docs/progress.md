@@ -1,5 +1,18 @@
 # Verified development progress
 
+## LOK-030 Philosophy & Psychology
+
+Completed concept and thinker types, private reflections, cited public
+context and review-gated resource links. Discovery recommends related works
+from existing graph evidence and explicit saves. Reflections remain private.
+
+The standard PostgreSQL suite passed 60 tests with 14 opt-in cases skipped.
+Two focused cases passed with Edge enabled, including keyboard and no-script
+reflow at 320px and 1280px. Local documentation, Ruff, typing, boundary,
+secrets, Django and migration drift checks passed.
+
+Resume with [LOK-031 Activities and Experiences](../tasks/LOK-031-activities-and-experiences.md).
+
 ## LOK-029 Mythology & Folklore
 
 Completed typed traditions and stories, private notes, public source
@@ -12,8 +25,6 @@ tests skipped. The new cases exercised invalid-link rollback, idempotent
 evidence staging, qualified labels, private notes and no-script keyboard
 reflow. Documentation, Ruff, mypy, boundary, secret, Django and migration
 drift checks passed locally.
-
-Resume with [LOK-030 Philosophy & Psychology](../tasks/LOK-030-philosophy-and-psychology.md).
 
 ## LOK-028 Languages
 

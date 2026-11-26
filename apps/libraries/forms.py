@@ -51,6 +51,7 @@ class ManualItemForm(forms.Form):
             ("Travel", tuple(CATALOGUE_SUBTYPES["place"].items())),
             ("Languages", tuple(CATALOGUE_SUBTYPES["language"].items())),
             ("Mythology and Folklore", tuple(CATALOGUE_SUBTYPES["mythology"].items())),
+            ("Philosophy and Psychology", tuple(CATALOGUE_SUBTYPES["concept"].items())),
         ],
     )
     local_name = forms.CharField(
@@ -98,11 +99,18 @@ class ManualItemForm(forms.Form):
             ItemKind.PLACE,
             ItemKind.LANGUAGE,
             ItemKind.MYTHOLOGY,
+            ItemKind.CONCEPT,
         }:
             subtype = data.get("subtype")
             if (
                 subtype
-                or kind in {ItemKind.HISTORY, ItemKind.CULTURE, ItemKind.MYTHOLOGY}
+                or kind
+                in {
+                    ItemKind.HISTORY,
+                    ItemKind.CULTURE,
+                    ItemKind.MYTHOLOGY,
+                    ItemKind.CONCEPT,
+                }
             ) and (
                 subtype not in CATALOGUE_SUBTYPES[kind] and "subtype" not in self.errors
             ):
@@ -166,7 +174,11 @@ class ItemSettingsForm(forms.ModelForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        if self.instance.item.kind in {ItemKind.CULTURE, ItemKind.LANGUAGE}:
+        if self.instance.item.kind in {
+            ItemKind.CULTURE,
+            ItemKind.LANGUAGE,
+            ItemKind.CONCEPT,
+        }:
             self.fields.pop("rating")
         states = [
             SaveState.SAVED,
@@ -397,6 +409,17 @@ class LibraryFilterForm(forms.Form):
                 choices=[
                     ("", "All traditions and stories"),
                     *CATALOGUE_SUBTYPES["mythology"].items(),
+                ],
+            )
+
+        if kind == ItemKind.CONCEPT:
+            self.fields["query"].label = "Concept, thinker or question"
+            self.fields["concept_type"] = forms.ChoiceField(
+                required=False,
+                label="Concept type",
+                choices=[
+                    ("", "All concepts and questions"),
+                    *CATALOGUE_SUBTYPES["concept"].items(),
                 ],
             )
 

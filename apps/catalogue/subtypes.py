@@ -45,6 +45,16 @@ CATALOGUE_SUBTYPES: dict[str, dict[str, str]] = {
         "folkloric-figure": "Folkloric figure",
         "creature": "Creature in myth or folklore",
     },
+    "concept": {
+        "philosophical-concept": "Philosophical concept",
+        "psychological-concept": "Psychological concept",
+        "thinker": "Thinker",
+        "philosopher": "Philosopher",
+        "psychologist": "Psychologist",
+        "school": "Philosophical school",
+        "intellectual-tradition": "Intellectual tradition",
+        "question": "Question of interest",
+    },
     "place": {
         "country": "Country",
         "region": "Region",

@@ -5,6 +5,7 @@ from django.urls import reverse
 
 from apps.catalogue.models import (
     CatalogueItem,
+    Concept,
     Culture,
     Dish,
     HistoricalEntity,
@@ -27,6 +28,7 @@ from apps.catalogue.models import (
         pytest.param(ItemKind.PLACE, "museum", "Location", id="lok_026"),
         pytest.param(ItemKind.DISH, "", "Food details", id="lok_027"),
         pytest.param(ItemKind.MYTHOLOGY, "folktale", "Tradition", id="lok_029"),
+        pytest.param(ItemKind.CONCEPT, "school", "Context", id="lok_030"),
         pytest.param(ItemKind.LANGUAGE, "language", "తెలుగు", id="lok_028"),
     ],
 )
@@ -51,6 +53,8 @@ def test_detail_reflows_and_supports_keyboard(live_server, kind, subtype, detail
         MythologicalEntity.objects.create(
             item=item, tradition_name="Storytelling fixture"
         )
+    elif kind == ItemKind.CONCEPT:
+        Concept.objects.create(item=item, scope_note="An introduction to a school.")
     else:
         Language.objects.create(item=item, script_sample=detail)
     url = live_server.url + reverse("catalogue:detail", args=[item.public_id])

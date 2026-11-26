@@ -520,6 +520,11 @@ Support:
 
 Do not infer psychological diagnoses or personality assessments.
 
+LOK-030 provides typed concepts, thinkers, schools and questions. Shared
+context and related books, films, historical subjects and learning resources
+use reviewed source links. Private reflections stay in the personal library
+and supply no input to discovery.
+
 ## 5.13 Activities & Experiences
 
 Support:

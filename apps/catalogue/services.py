@@ -57,6 +57,7 @@ PROVENANCE_FIELDS = {
     "writing_system",
     "script_sample",
     "tradition_name",
+    "scope_note",
     "aliases",
     "identifiers",
     "credits",

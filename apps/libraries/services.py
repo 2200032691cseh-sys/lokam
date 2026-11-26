@@ -8,6 +8,7 @@ from django.db.models import Q
 
 from apps.catalogue.models import (
     CatalogueItem,
+    Concept,
     Cuisine,
     Culture,
     Dish,
@@ -159,6 +160,8 @@ def save_manual_item(
         Language.objects.get_or_create(item=item)
     if kind == ItemKind.MYTHOLOGY:
         MythologicalEntity.objects.get_or_create(item=item)
+    if kind == ItemKind.CONCEPT:
+        Concept.objects.get_or_create(item=item)
     return save_item(owner, item)
 
 
@@ -198,6 +201,7 @@ def filter_saved_items(
     food_type=None,
     language_type=None,
     mythology_type=None,
+    concept_type=None,
 ):
     if state:
         rows = rows.filter(state=state)
@@ -205,7 +209,13 @@ def filter_saved_items(
         rows = rows.filter(favourite=True)
     if music_kind in MUSIC_ENDPOINTS:
         rows = rows.filter(item__kind=music_kind)
-    if subtype := history_type or culture_type or language_type or mythology_type:
+    if (
+        subtype := history_type
+        or culture_type
+        or language_type
+        or mythology_type
+        or concept_type
+    ):
         rows = rows.filter(item__subtype=subtype)
     if food_type:
         rows = rows.filter(item__kind=food_type)
@@ -216,6 +226,7 @@ def filter_saved_items(
         (food_type, "item__dish__ingredients__icontains"),
         (language_type, "item__language_detail__writing_system__icontains"),
         (mythology_type, "item__mythological_entity__tradition_name__icontains"),
+        (concept_type, "item__concept__scope_note__icontains"),
     ):
         if filter_value is not None:
             return rows.filter(
