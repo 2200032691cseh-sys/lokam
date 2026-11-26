@@ -39,6 +39,7 @@ The [task index](../tasks/README.md) maps all 69 tasks to the original brief. Th
 | Follows and requests (§6, §11) | test_lok_049 verifies pair transitions, approved follower access, mutual states, owner lists and revocation. |
 | Public search and sharing (§6, §11) | test_lok_050 covers eligible links, results, suggestions and revocation when profile or page visibility changes. |
 | Shared interests (§5.1, §11) | test_lok_051 covers the Home setting, public overlap, private exclusion and origin-page revocation. |
-| Pending requirements | LOK-052–069 list the required checks and dependencies. |
+| Blocking and reporting (§6, §11, §18–19) | test_lok_052 covers bilateral direct and indirect suppression, relationship cancellation, and report throttling and retries. |
+| Pending requirements | LOK-053–069 list the required checks and dependencies. |
 
 Passing these checks establishes the behaviours they exercise. The default suite skips opt-in live-provider tests.

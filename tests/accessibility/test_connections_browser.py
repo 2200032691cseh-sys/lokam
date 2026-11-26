@@ -11,7 +11,7 @@ from apps.accounts.middleware import SESSION_GENERATION_KEY
     os.environ.get("LOKAM_BROWSER_TESTS") != "1", reason="Requires Playwright and Edge"
 )
 @pytest.mark.django_db(transaction=True)
-def test_lok_049_lok_051_connections_and_shared_interest_controls(client, live_server):
+def test_lok_049_lok_051_lok_052_connection_controls(client, live_server):
     from playwright.sync_api import sync_playwright
 
     users = get_user_model()
@@ -44,6 +44,12 @@ def test_lok_049_lok_051_connections_and_shared_interest_controls(client, live_s
             page.get_by_label("Username").fill(reader.username)
             page.get_by_role("button", name="Follow or request access").press("Enter")
             page.get_by_role("button", name="Cancel request").wait_for()
+            page.get_by_label("Username").fill(reader.username)
+            page.get_by_role("button", name="Block", exact=True).press("Enter")
+            page.get_by_role("button", name="Unblock").wait_for()
+            assert not page.get_by_role("button", name="Cancel request").is_visible()
+            page.get_by_role("button", name="Unblock").press("Enter")
+            page.get_by_text("No blocked accounts.").wait_for()
             assert page.locator("body").evaluate("body => body.scrollWidth") <= width
             assert page.goto(live_server.url + reverse("profiles:settings")).ok
             toggle = page.get_by_role(

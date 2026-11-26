@@ -1,0 +1,10 @@
+{% extends "platform/base.html" %}
+{% block title %}Report content | Lokam{% endblock %}
+{% block content %}
+<h1>Report {{ target }}</h1>
+<form method="post">
+  {% csrf_token %}
+  {% include "components/form_fields.html" %}
+  <button type="submit">Submit report</button>
+</form>
+{% endblock %}

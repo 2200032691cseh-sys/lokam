@@ -36,3 +36,25 @@ class Follow(models.Model):
         indexes = [
             models.Index(fields=("target", "state"), name="social_follow_incoming_idx")
         ]
+
+
+class Block(models.Model):
+    blocker = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="blocks_made"
+    )
+    target = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="blocks_received",
+    )
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=("blocker", "target"), name="social_unique_block"
+            ),
+            models.CheckConstraint(
+                condition=~models.Q(blocker=models.F("target")),
+                name="social_block_distinct_members",
+            ),
+        ]

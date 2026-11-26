@@ -13,6 +13,7 @@ from apps.catalogue.models import (
 )
 from apps.catalogue.services import public_items
 from apps.collections.services import shared_collections
+from apps.core.policies import unblocked_filter
 from apps.libraries.services import available_items
 from apps.profiles.services import public_home_profiles
 
@@ -99,13 +100,16 @@ def search_rows(viewer, *, scope, query, kind=""):
     if scope == "profiles":
         return (
             public_home_profiles()
-            .filter(user__username__icontains=normalize_name(query))
+            .filter(
+                unblocked_filter(viewer, "user_id"),
+                user__username__icontains=normalize_name(query),
+            )
             .order_by("user__username", "pk")
         )
     if scope == "collections":
         return (
             shared_collections(AnonymousUser())
-            .filter(title__icontains=query)
+            .filter(unblocked_filter(viewer, "owner_id"), title__icontains=query)
             .select_related("owner")
             .order_by("title", "pk")
         )

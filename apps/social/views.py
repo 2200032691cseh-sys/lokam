@@ -4,8 +4,8 @@ from django.shortcuts import redirect, render
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods
 
-from .models import Follow
-from .services import change_follow
+from .models import Block, Follow
+from .services import change_block, change_follow
 
 
 class FollowForm(forms.Form):
@@ -13,7 +13,15 @@ class FollowForm(forms.Form):
     action = forms.ChoiceField(
         choices=[
             (action, action)
-            for action in ("follow", "unfollow", "approve", "reject", "remove")
+            for action in (
+                "follow",
+                "unfollow",
+                "approve",
+                "reject",
+                "remove",
+                "block",
+                "unblock",
+            )
         ]
     )
 
@@ -28,7 +36,12 @@ def connections(request):
         initial={"username": request.GET.get("username", "")},
     )
     if form.is_valid():
-        change_follow(owner, form.cleaned_data["username"], form.cleaned_data["action"])
+        action = form.cleaned_data["action"]
+        username = form.cleaned_data["username"]
+        if action in {"block", "unblock"}:
+            change_block(owner, username, blocked=action == "block")
+        else:
+            change_follow(owner, username, action)
         return redirect("social:connections")
     incoming = Follow.objects.filter(
         target=owner, follower__is_active=True
@@ -55,6 +68,9 @@ def connections(request):
             "followers": followers,
             "following": following,
             "mutual": mutual,
+            "blocked": Block.objects.filter(blocker=owner)
+            .select_related("target")
+            .order_by("target__username"),
             "requests": incoming.filter(state=Follow.State.PENDING).order_by(
                 "follower__username"
             ),

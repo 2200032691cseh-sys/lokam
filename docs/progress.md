@@ -1,5 +1,19 @@
 # Verified development progress
 
+## LOK-052 Blocking and Reporting
+
+Added bilateral access suppression for signed-in members and transactional
+cancellation of follows and requests. Members can block and unblock in
+Connections, or file a scoped report for an accessible profile or
+collection. Identical report retries reuse confirmation and distinct
+reports are limited to five per member in 24 hours.
+The standard suite passed 96 tests with 27 opt-in cases skipped. Focused
+integration and Edge checks passed, including keyboard block and unblock
+with JavaScript disabled at 320px and 1280px. Lint, formatting,
+documentation, boundary and migration drift checks passed.
+
+Resume with [LOK-053 Moderator and Administrator Tools](../tasks/LOK-053-moderator-and-administrator-tools.md).
+
 ## LOK-051 Shared Interests
 
 Added an opt-in Home setting and a bounded intersection of public saves
@@ -9,8 +23,6 @@ The PostgreSQL regression passed 95 tests with 27 opt-in cases skipped.
 Focused integration and Edge checks passed, including keyboard-only setup
 and reflow at 320px and 1280px. Documentation, lint, formatting, boundary
 and migration drift checks passed.
-
-Resume with [LOK-052 Blocking and Reporting](../tasks/LOK-052-blocking-and-reporting.md).
 
 ## LOK-050 Public Discovery and Sharing
 

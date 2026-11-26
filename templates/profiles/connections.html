@@ -7,7 +7,18 @@
   {{ form.username.as_field_group }}
   {{ form.action.errors }}
   <button type="submit" name="action" value="follow">Follow or request access</button>
+  <button type="submit" name="action" value="block">Block</button>
 </form>
+<h2>Blocked accounts</h2>
+<ul>{% for row in blocked %}
+  <li>{{ row.target.username }}
+    <form method="post" aria-label="Blocked account {{ row.target.username }}">
+      {% csrf_token %}
+      <input type="hidden" name="username" value="{{ row.target.username }}">
+      <button type="submit" name="action" value="unblock">Unblock</button>
+    </form>
+  </li>
+{% empty %}<li>No blocked accounts.</li>{% endfor %}</ul>
 <h2>Incoming requests</h2>
 <ul>{% for row in requests %}
   <li>{{ row.follower.username }}

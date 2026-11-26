@@ -9,6 +9,7 @@
   {% if profile.introduction %}<p>{{ profile.introduction|linebreaksbr }}</p>{% endif %}
   {% if request.user.is_authenticated and not owner and not preview %}
     <p><a href="{% url 'social:connections' %}?username={{ profile.user.username|urlencode }}">Follow {{ profile.user.username }}</a></p>
+    <p><a href="{% url 'social:report-profile' profile.user.username %}">Report this profile</a></p>
   {% endif %}
 {% else %}
   <h1>{{ page.get_key_display }}</h1>

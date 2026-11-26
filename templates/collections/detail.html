@@ -15,6 +15,7 @@
 {% endif %}
 {% if collection.description %}{{ collection.description|linebreaks }}{% endif %}
 {% if can_bookmark %}
+  <p><a href="{% url 'social:report-collection' collection.public_id %}">Report this collection</a></p>
   <form method="post" action="{% url 'collections:bookmark' collection.public_id %}">
     {% csrf_token %}
     {% if bookmarked %}<button name="action" value="remove">Remove bookmark</button>{% else %}<button name="action" value="add">Bookmark collection</button>{% endif %}

@@ -55,6 +55,7 @@
 | LOK-049 | Complete locally | Verified follow requests, mutual state, scoped connections, no public counts and immediate revocation. |
 | LOK-050 | Complete locally | Verified public profile and collection URLs, search eligibility and revocation. |
 | LOK-051 | Complete locally | Verified opt-in, public saved-item overlap and private-origin exclusion. |
+| LOK-052 | Complete locally | Verified bilateral blocking, follow and request cancellation, private reporting and retry-safe throttling. |
 
 LOK-017 tests the architecture end to end with one user. LOK-058 is optional. LOK-067 is private beta and LOK-068 is the public launch gate.
 

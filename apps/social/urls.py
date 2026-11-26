@@ -1,6 +1,12 @@
 from django.urls import path
 
+from apps.moderation.views import report
+
 from .views import connections
 
 app_name = "social"
-urlpatterns = [path("", connections, name="connections")]
+urlpatterns = [
+    path("", connections, name="connections"),
+    path("report/profile/<str:username>/", report, name="report-profile"),
+    path("report/collection/<uuid:collection_id>/", report, name="report-collection"),
+]

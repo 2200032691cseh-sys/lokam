@@ -13,6 +13,16 @@ def viewer_owns(viewer, owner_id):
     return viewer.is_authenticated and viewer.pk == owner_id
 
 
+def unblocked_filter(viewer, owner_field):
+    if not viewer.is_authenticated:
+        return Q()
+    block = apps.get_model("social", "Block")
+    outgoing = block.objects.filter(blocker=viewer).values("target_id")
+    incoming = block.objects.filter(target=viewer).values("blocker_id")
+    lookup = f"{owner_field}__in"
+    return ~Q(**{lookup: outgoing}) & ~Q(**{lookup: incoming})
+
+
 def access_filter(viewer, *, owner_field, visibility_field="visibility"):
     public = Q(**{visibility_field: Visibility.PUBLIC})
     if not viewer.is_authenticated:
@@ -24,4 +34,6 @@ def access_filter(viewer, *, owner_field, visibility_field="visibility"):
     followers = Q(
         **{f"{owner_field}__in": approved, visibility_field: Visibility.FOLLOWERS}
     )
-    return public | Q(**{owner_field: viewer.pk}) | followers
+    return (public | Q(**{owner_field: viewer.pk}) | followers) & unblocked_filter(
+        viewer, owner_field
+    )

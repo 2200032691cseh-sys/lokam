@@ -40,6 +40,7 @@ INSTALLED_APPS = [
     "apps.timeline",
     "apps.discovery",
     "apps.social",
+    "apps.moderation",
     "apps.media",
 ]
 LOKAM_JOB_HANDLERS = {
