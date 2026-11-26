@@ -38,6 +38,7 @@ INSTALLED_APPS = [
     "apps.collections",
     "apps.memories",
     "apps.timeline",
+    "apps.discovery",
     "apps.media",
 ]
 LOKAM_JOB_HANDLERS = {
@@ -114,6 +115,9 @@ USE_I18N = True
 USE_TZ = True
 STATIC_URL = "/static/"
 LOKAM_PUBLIC_MAP_TILES = os.environ.get("LOKAM_PUBLIC_MAP_TILES", "0") == "1"
+LOKAM_TMDB_SUGGESTIONS_ENABLED = (
+    os.environ.get("LOKAM_TMDB_SUGGESTIONS_ENABLED", "0") == "1"
+)
 STATIC_ROOT = BASE_DIR / "staticfiles"
 STATICFILES_DIRS = [BASE_DIR / "static"]
 STORAGES = {

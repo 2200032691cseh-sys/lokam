@@ -28,6 +28,7 @@ The [task index](../tasks/README.md) maps all 69 tasks to the original brief. Th
 | Personal Timeline (§5.20) | test_lok_038 covers manual-only chapters, optional dates, target constraints, linked-record revocation, previews and no-script reflow. |
 | Entity resolution (§8.4) | test_lok_039 covers secondary suggestions, dry-run rollback, reviewed redirects, preserved references, collision refusal and concurrent retries. |
 | Multilingual search (§16) | test_lok_040 covers English and Telugu matching, exact IDs, typo fallback, authorized counts and suggestions, EXPLAIN and no-script keyboard submission. |
-| Pending requirements | LOK-041–069 list the required checks and dependencies. |
+| Candidate sources (§8.1–§8.5) | test_lok_041 covers typed categories, creator and provider evidence, expiry, withdrawal, local feed ingestion and keyboard filtering. |
+| Pending requirements | LOK-042–069 list the required checks and dependencies. |
 
 Passing these checks establishes the behaviours they exercise. The default suite skips opt-in live-provider tests.

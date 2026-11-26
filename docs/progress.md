@@ -1,5 +1,19 @@
 # Verified development progress
 
+## LOK-041 Full Candidate Sources
+
+Completed typed discovery categories, credited-creator evidence, bounded
+exploration, reviewed feed import and expiring provider suggestion storage.
+Provider suggestions are displayed separately from reviewed graph facts.
+TMDB display defaults off pending live data and attribution approval.
+
+The standard suite passed 80 tests with 24 opt-in cases skipped. Three
+focused cases passed with Edge enabled. Local documentation, lint, format,
+typing, boundary, secrets, Django and migration drift checks passed. TMDB
+and feed verification used fixtures.
+
+Resume with [LOK-042 Embedding Evaluation](../tasks/LOK-042-embedding-evaluation.md).
+
 ## LOK-040 Global Multilingual Search
 
 Completed exact identifier and title search, prefix ordering, trigrams,
@@ -13,8 +27,6 @@ title indexes on an analyzed 20,001-item fixture with flushed pending
 index entries. Staging latency remains unverified. Local documentation,
 lint, formatting, typing, boundaries, secrets, Django and migration
 drift checks passed.
-
-Resume with [LOK-041 Full Candidate Sources](../tasks/LOK-041-full-candidate-sources.md).
 
 ## LOK-039 Entity Deduplication and Merges
 

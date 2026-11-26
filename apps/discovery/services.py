@@ -3,10 +3,13 @@ from dataclasses import dataclass
 
 from django.db.models import Q
 
-from apps.catalogue.models import CatalogueItem, ItemTag, Predicate
+from apps.catalogue.models import CatalogueItem, ItemPersonRole, ItemTag, Predicate
 from apps.catalogue.relationships import supported_public_edges
 from apps.catalogue.services import public_items
 from apps.libraries.models import SaveState, UserItem
+
+from .categories import category_matches
+from .providers import eligible_provider_suggestions
 
 SEED_LIMIT = 40
 EDGE_LIMIT = 240
@@ -26,6 +29,8 @@ class Recommendation:
     score: float
     reason: str
     via: CatalogueItem | None = None
+    method: str = "relationship"
+    source_url: str = ""
 
 
 def _preference(saved):
@@ -113,10 +118,86 @@ def _content_candidates(seeds):
             tag.item,
             _preference(seed) * 1.5,
             f"Shares the catalogue subject {tag.term.label} with {seed.item.title}",
+            method="metadata",
         )
 
 
-def recommend(owner, *, kind=""):
+def _creator_candidates(seeds):
+    people = {}
+    base = ItemPersonRole.objects.filter(person__item__in=public_items())
+    for credit in (
+        base.filter(item_id__in=seeds)
+        .select_related("person__item")
+        .order_by("pk")[:TAG_LIMIT]
+    ):
+        seed = seeds[credit.item_id]
+        current = people.get(credit.person_id)
+        if current is None or _preference(seed) > _preference(current[0]):
+            people[credit.person_id] = (seed, credit.person.item)
+    for seed, person in people.values():
+        yield Recommendation(
+            person,
+            _preference(seed) * 1.2,
+            f"Credited on {seed.item.title}",
+            method="creator",
+        )
+    credits = (
+        base.filter(person_id__in=people, item__in=public_items())
+        .exclude(item_id__in=seeds)
+        .select_related("item", "person__item")
+        .order_by("pk")[:TAG_LIMIT]
+    )
+    for credit in credits:
+        seed, person = people[credit.person_id]
+        yield Recommendation(
+            credit.item,
+            _preference(seed) * 1.8,
+            f"Shares the credited contributor {person.title} with {seed.item.title}",
+            via=person,
+            method="creator",
+        )
+
+
+def _provider_candidates(seeds):
+    suggestions = (
+        eligible_provider_suggestions()
+        .filter(seed_id__in=seeds)
+        .select_related("target", "source")
+        .order_by("-expires_at", "pk")[:TAG_LIMIT]
+    )
+    for suggestion in suggestions:
+        seed = seeds[suggestion.seed_id]
+        yield Recommendation(
+            suggestion.target,
+            _preference(seed) * 1.25,
+            f"{suggestion.source.get_provider_display()} suggests this alongside {seed.item.title}",
+            method="provider",
+            source_url=suggestion.source.source_url,
+        )
+
+
+def _exploration_candidates(seeds):
+    familiar_kinds = {saved.item.kind for saved in seeds.values()}
+    items = (
+        public_items()
+        .filter(sources__show_credit=True)
+        .exclude(kind__in=familiar_kinds)
+        .order_by("title_key", "pk")
+        .distinct()[:24]
+    )
+    used_kinds = set()
+    for item in items:
+        if item.kind in used_kinds:
+            continue
+        used_kinds.add(item.kind)
+        yield Recommendation(
+            item, 0.3, "Explore a different catalogue subject", method="exploration"
+        )
+        if len(used_kinds) == 4:
+            break
+
+
+def recommend(owner, *, kind="", category=""):
     library = UserItem.objects.filter(owner=owner)
     seeds = {
         saved.item_id: saved
@@ -124,12 +205,23 @@ def recommend(owner, *, kind=""):
         .select_related("item")
         .order_by("-favourite", "item__title_key", "pk")[:SEED_LIMIT]
     }
-    if not seeds:
+    if category == "collections":
         return []
     candidates = defaultdict(list)
-    for generator in (_graph_candidates(seeds), _content_candidates(seeds)):
+    if category == "unexpected":
+        generators = (_exploration_candidates(seeds),)
+    else:
+        generators = (
+            _graph_candidates(seeds),
+            _content_candidates(seeds),
+            _creator_candidates(seeds),
+            _provider_candidates(seeds),
+        )
+    for generator in generators:
         for candidate in generator:
-            if not kind or candidate.item.kind == kind:
+            if (not kind or candidate.item.kind == kind) and category_matches(
+                candidate.item, category
+            ):
                 candidates[candidate.item.pk].append(candidate)
     owned = set(
         library.filter(item_id__in=candidates).values_list("item_id", flat=True)

@@ -27,3 +27,21 @@ both the title full-text index and title trigram index. Smaller data can
 produce a sequential plan. Staging latency and dataset coverage remain
 separate verification tasks. [PostgreSQL trigram indexes](https://www.postgresql.org/docs/17/pgtrgm.html)
 [Django full-text search](https://docs.djangoproject.com/en/5.2/ref/contrib/postgres/search/)
+
+## Candidate sources
+
+Discover maps all 21 categories to catalogue kinds and scoped subtypes, public
+collections or a separate exploration pool. Candidate sources track reviewed
+graph edges, shared tags, credited contributors, provider suggestions and
+exploration separately. The operator imports only titles and links from
+reviewed UTF-8 RSS 2.0 and Atom files, with 512 KiB and 48-entry limits.
+
+TMDB recommendations can be staged against exact, already-known film or
+series IDs. Suggestions expire after at most 30 days and are distinct from
+verified graph facts. The display flag defaults off. Activation needs
+permitted provider data and official attribution, including approved
+branding. Local verification uses fixtures. [TMDB attribution requirements](https://developer.themoviedb.org/docs/faq)
+[Movie recommendations](https://developer.themoviedb.org/reference/movie-recommendations)
+[TV recommendations](https://developer.themoviedb.org/reference/tv-series-recommendations)
+[RSS 2.0 specification](https://www.rssboard.org/rss-specification)
+[Atom specification](https://www.rfc-editor.org/rfc/rfc4287)

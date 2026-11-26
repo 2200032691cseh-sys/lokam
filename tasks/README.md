@@ -44,6 +44,7 @@
 | LOK-038 | Complete locally | Verified manual-only timeline, optional dates, linked-record revocation and no-script Edge reflow. |
 | LOK-039 | Complete locally | Verified staff review, dry runs, preserved references and annotations, conflict rollback and concurrent retries. |
 | LOK-040 | Complete locally | Verified English and Telugu search, exact IDs, typo tolerance, scoped suggestions and PostgreSQL index plans. |
+| LOK-041 | Complete locally | Verified typed categories, candidate provenance, provider expiry and withdrawal, reviewed feed import and Edge reflow. |
 
 LOK-017 tests the architecture end to end with one user. LOK-058 is optional. LOK-067 is private beta and LOK-068 is the public launch gate.
 

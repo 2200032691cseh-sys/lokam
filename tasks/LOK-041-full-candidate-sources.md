@@ -1,6 +1,6 @@
 # LOK-041 Full candidate sources
 
-**Status** Planned. Architecture and task authorization required before implementation.
+**Status** Complete locally. Provider activation and live verification remain deployment checks.
 
 ## Problem being solved
 
@@ -43,6 +43,12 @@ Add or revise ProviderSuggestion using the [schema contract](../docs/database.md
 1. Verify the named dependencies and identify the affected model, service, route or operator workflow.
 2. Add shared creator/subject, provider suggestions, typed domain coverage and discovery of public collections.
 3. Verify the workflow through its normal entry point and record the evidence.
+
+Use `record_provider_suggestion` for permitted, already obtained TMDB
+recommendations with exact mapped IDs and reviewed reuse rights. Runtime
+display is gated by `LOKAM_TMDB_SUGGESTIONS_ENABLED`. Live collection and
+attribution approval remain deployment checks. `import_learning_feed`
+imports reviewed local RSS or Atom title/link metadata without fetching URLs.
 
 ## Security considerations
 

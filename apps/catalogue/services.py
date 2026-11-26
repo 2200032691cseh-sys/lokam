@@ -62,6 +62,7 @@ PROVENANCE_FIELDS = {
     "summary",
     "resource_url",
     "feed_url",
+    "suggestion",
     "aliases",
     "identifiers",
     "credits",
