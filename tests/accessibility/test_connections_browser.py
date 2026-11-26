@@ -11,7 +11,7 @@ from apps.accounts.middleware import SESSION_GENERATION_KEY
     os.environ.get("LOKAM_BROWSER_TESTS") != "1", reason="Requires Playwright and Edge"
 )
 @pytest.mark.django_db(transaction=True)
-def test_lok_049_connections_request_by_keyboard(client, live_server):
+def test_lok_049_lok_051_connections_and_shared_interest_controls(client, live_server):
     from playwright.sync_api import sync_playwright
 
     users = get_user_model()
@@ -44,6 +44,16 @@ def test_lok_049_connections_request_by_keyboard(client, live_server):
             page.get_by_label("Username").fill(reader.username)
             page.get_by_role("button", name="Follow or request access").press("Enter")
             page.get_by_role("button", name="Cancel request").wait_for()
+            assert page.locator("body").evaluate("body => body.scrollWidth") <= width
+            assert page.goto(live_server.url + reverse("profiles:settings")).ok
+            toggle = page.get_by_role(
+                "checkbox", name="Show visitors public interests you have in common"
+            )
+            if not toggle.is_checked():
+                toggle.press("Space")
+            page.get_by_role("button", name="Save profile").press("Enter")
+            page.get_by_text("Profile settings saved.").wait_for()
+            assert toggle.is_checked()
             assert page.locator("body").evaluate("body => body.scrollWidth") <= width
             page.close()
         browser.close()

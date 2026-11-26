@@ -13,9 +13,18 @@ class ProfileForm(forms.ModelForm):
 
     class Meta:
         model = Profile
-        fields = ["introduction", "visibility", "avatar", "share_avatar"]
+        fields = [
+            "introduction",
+            "visibility",
+            "avatar",
+            "share_avatar",
+            "show_shared_interests",
+        ]
         widgets = {"introduction": forms.Textarea(attrs={"rows": 5})}
-        labels = {"share_avatar": "Show the photograph to visitors who can see Home"}
+        labels = {
+            "share_avatar": "Show the photograph to visitors who can see Home",
+            "show_shared_interests": "Show visitors public interests you have in common",
+        }
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)

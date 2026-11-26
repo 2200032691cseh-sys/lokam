@@ -36,6 +36,7 @@ class Profile(models.Model):
         "media.MediaAsset", on_delete=models.SET_NULL, null=True, blank=True
     )
     share_avatar = models.BooleanField(default=False)
+    show_shared_interests = models.BooleanField(default=False)
     visibility = models.CharField(
         max_length=9, choices=Visibility.choices, default=Visibility.PRIVATE
     )

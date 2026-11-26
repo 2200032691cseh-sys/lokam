@@ -25,6 +25,7 @@ from apps.libraries.services import (
 )
 from apps.media.views import image_response
 from apps.memories.services import visible_memories
+from apps.social.interests import shared_interests
 from apps.timeline.services import visible_chapters
 
 from .forms import PageForm, ProfileForm
@@ -145,6 +146,9 @@ def website(request, username, page=PageKey.HOME):
             "bucket_page": bucket_page,
             "statistics": statistics,
             "timeline_page": timeline_page,
+            "shared_interests": shared_interests(profile, viewer)
+            if current.key == PageKey.HOME
+            else (),
             **(home_features(profile, viewer) if current.key == PageKey.HOME else {}),
         },
     )
@@ -178,7 +182,7 @@ def configure(request):
         form.save()
         messages.success(request, "Profile settings saved.")
         return redirect("profiles:settings")
-    return render(
+    response = render(
         request,
         "profiles/settings.html",
         {
@@ -187,6 +191,8 @@ def configure(request):
             "visibility_options": PageForm.base_fields["visibility"].choices,
         },
     )
+    response.headers["Referrer-Policy"] = "same-origin"
+    return response
 
 
 @never_cache

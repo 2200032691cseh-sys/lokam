@@ -13,6 +13,12 @@ enabled public Home page. Public collection search applies the same
 anonymous eligibility as the share link. Hiding the governing profile or
 page removes affected links from subsequent search results and suggestions.
 
+Shared interests on Home default off. With the host's setting enabled,
+signed-in visitors with their own public Home can see up to eight exact
+catalogue overlaps. Each save and originating page must independently be
+public on both sides. Private or follower-only overlap contributes no
+count, hint or label.
+
 External search is explicit. The result confirmation is signed for the current member and expires after ten minutes. Manual catalogue entries and their relationships stay owner-only. A visitor sees a shared saved title only when the profile, origin page, relationship and catalogue record all allow access. Notes remain owner-only.
 
 Home photographs require an explicit share setting. Their file endpoint checks profile and Home visibility on every read. Selected favourites and derived connections are limited to visible originating pages, relationships and public related catalogue items. Private recommendations never feed a visitor’s Home view.

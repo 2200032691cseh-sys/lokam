@@ -1,5 +1,17 @@
 # Verified development progress
 
+## LOK-051 Shared Interests
+
+Added an opt-in Home setting and a bounded intersection of public saves
+with public originating pages. The integration test verified that private
+overlap never appears and that hiding an origin removes the section.
+The PostgreSQL regression passed 95 tests with 27 opt-in cases skipped.
+Focused integration and Edge checks passed, including keyboard-only setup
+and reflow at 320px and 1280px. Documentation, lint, formatting, boundary
+and migration drift checks passed.
+
+Resume with [LOK-052 Blocking and Reporting](../tasks/LOK-052-blocking-and-reporting.md).
+
 ## LOK-050 Public Discovery and Sharing
 
 Public profile results and suggestions now require an enabled public Home.
@@ -9,8 +21,6 @@ Five focused sharing and search checks passed, including the opt-in Edge
 search check. The first full run passed all existing cases and found a
 new test fixture using travel scope. The corrected fixture passed the
 focused rerun with general collection scope.
-
-Resume with [LOK-051 Shared Interests](../tasks/LOK-051-shared-interests.md).
 
 ## LOK-049 Follows and Requests
 

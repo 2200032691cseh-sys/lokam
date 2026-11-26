@@ -95,6 +95,14 @@
     <img class="profile-avatar" src="{% url 'profiles:avatar' profile.user.username %}" alt="{{ avatar.description }}"
          width="{{ avatar.variants.small.width }}" height="{{ avatar.variants.small.height }}">
   {% endif %}
+  {% if shared_interests %}
+    <section aria-labelledby="shared-interests">
+      <h2 id="shared-interests">Public interests you share</h2>
+      <ul>{% for item in shared_interests %}
+        <li><a href="{% url 'catalogue:detail' item.public_id %}">{{ item.title }}</a></li>
+      {% endfor %}</ul>
+    </section>
+  {% endif %}
   {% if featured_favourites %}
     <section aria-labelledby="featured-favourites">
       <h2 id="featured-favourites">Selected favourites</h2>
