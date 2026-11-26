@@ -34,6 +34,7 @@ INSTALLED_APPS = [
     "apps.catalogue",
     "apps.integrations",
     "apps.libraries",
+    "apps.collections",
     "apps.media",
 ]
 LOKAM_JOB_HANDLERS = {
@@ -109,6 +110,7 @@ TIME_ZONE = "UTC"
 USE_I18N = True
 USE_TZ = True
 STATIC_URL = "/static/"
+LOKAM_PUBLIC_MAP_TILES = os.environ.get("LOKAM_PUBLIC_MAP_TILES", "0") == "1"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 STATICFILES_DIRS = [BASE_DIR / "static"]
 STORAGES = {

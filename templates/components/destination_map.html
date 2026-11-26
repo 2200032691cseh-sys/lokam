@@ -1,0 +1,12 @@
+{% load static %}
+<div data-destination-map>
+  <button type="button" data-show-map hidden>Show map</button>
+  <div class="destination-map" aria-label="Destination map" data-map-canvas hidden></div>
+  {% if public_map_tiles %}
+    <button type="button" data-show-tiles hidden>Load OpenStreetMap background</button>
+  {% endif %}
+  <p role="status" data-map-status></p>
+</div>
+<link rel="stylesheet" href="{% static 'vendor/leaflet/leaflet.css' %}">
+<script defer src="{% static 'vendor/leaflet/leaflet.js' %}"></script>
+<script defer src="{% static 'js/destination-map.js' %}"></script>

@@ -1,0 +1,13 @@
+{% extends "platform/base.html" %}
+{% block title %}Travel collections | Lokam{% endblock %}
+{% block content %}
+<h1>Travel collections</h1>
+<p><a href="{% url 'collections:travel-new' %}">Create a travel collection</a></p>
+<ul>
+{% for collection in collections %}
+  <li><a href="{% url 'collections:travel-edit' collection.public_id %}">{{ collection.title }}</a></li>
+{% empty %}
+  <li>You have no travel collections yet.</li>
+{% endfor %}
+</ul>
+{% endblock %}

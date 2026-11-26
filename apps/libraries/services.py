@@ -11,6 +11,7 @@ from apps.catalogue.models import (
     Culture,
     HistoricalEntity,
     ItemKind,
+    Place,
     Predicate,
     normalize_name,
 )
@@ -50,6 +51,7 @@ EXTERNAL_KINDS = {
     ItemKind.MOVIE,
     ItemKind.SHOW,
     ItemKind.HISTORY,
+    ItemKind.PLACE,
     *MUSIC_ENDPOINTS,
 }
 CANDIDATE_SALT = "lokam.catalogue-candidate"
@@ -102,7 +104,16 @@ def save_item(owner, item):
 
 @transaction.atomic
 def save_manual_item(
-    owner, *, kind, title, year, subtype="", end_year=None, local_name=""
+    owner,
+    *,
+    kind,
+    title,
+    year,
+    subtype="",
+    end_year=None,
+    local_name="",
+    latitude=None,
+    longitude=None,
 ):
     # Lock the owner so two submissions of the same manual entry reuse one record.
     get_user_model().objects.select_for_update().get(pk=owner.pk)
@@ -117,6 +128,10 @@ def save_manual_item(
         matches = matches.filter(historical_entity__end_year=end_year)
     if kind == ItemKind.CULTURE:
         matches = matches.filter(culture__local_name=local_name)
+    if kind == ItemKind.PLACE and latitude is not None:
+        matches = matches.filter(place__latitude=latitude, place__longitude=longitude)
+    elif kind == ItemKind.PLACE:
+        matches = matches.filter(place__latitude__isnull=True)
     item = matches.order_by("pk").first()
     if item is None:
         item = CatalogueItem.objects.create(
@@ -128,12 +143,17 @@ def save_manual_item(
             )
         if kind == ItemKind.CULTURE:
             Culture.objects.create(item=item, local_name=local_name)
+    if kind == ItemKind.PLACE:
+        Place.objects.get_or_create(
+            item=item, defaults={"latitude": latitude, "longitude": longitude}
+        )
     return save_item(owner, item)
 
 
 def page_items(profile, viewer, page):
+    relations = ("item", "item__place") if page.key == PageKey.TRAVEL else ("item",)
     return (
-        UserItem.objects.select_related("item")
+        UserItem.objects.select_related(*relations)
         .filter(
             access_filter(viewer, owner_field="owner_id"),
             owner_id=profile.user_id,

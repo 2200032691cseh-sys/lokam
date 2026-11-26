@@ -12,6 +12,7 @@ from apps.catalogue.models import (
     ItemTag,
     Movie,
     Person,
+    Place,
     SourceProvider,
     TVShow,
     VocabularyTerm,
@@ -89,6 +90,8 @@ def _persist(candidate):
     )
     if candidate.subtype or candidate.end_year is not None:
         values += (candidate.subtype, candidate.end_year)
+    if item.kind == ItemKind.PLACE:
+        values += (candidate.latitude, candidate.longitude)
     revision = candidate.revision or hashlib.sha256(repr(values).encode()).hexdigest()
     fields = ["title", "identifiers"]
     if candidate.year is not None:
@@ -102,6 +105,17 @@ def _persist(candidate):
         )
         if candidate.end_year is not None and candidate.end_year == history.end_year:
             fields.append("end_year")
+    if item.kind == ItemKind.PLACE:
+        place, _ = Place.objects.get_or_create(
+            item=item,
+            defaults={"latitude": candidate.latitude, "longitude": candidate.longitude},
+        )
+        if (
+            place.latitude is not None
+            and float(place.latitude) == candidate.latitude
+            and float(place.longitude) == candidate.longitude
+        ):
+            fields.append("coordinates")
     if candidate.provider == SourceProvider.OPEN_LIBRARY and item.kind == ItemKind.BOOK:
         Book.objects.get_or_create(item=item)
         for position, (name, identifier) in enumerate(candidate.authors):

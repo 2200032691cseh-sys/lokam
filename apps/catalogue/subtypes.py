@@ -27,7 +27,18 @@ CATALOGUE_SUBTYPES: dict[str, dict[str, str]] = {
         "experience": "Cultural experience",
     },
     "tv-show": {"documentary": "Documentary"},
-    "place": {"museum": "Museum"},
+    "place": {
+        "country": "Country",
+        "region": "Region",
+        "city": "City",
+        "town": "Town",
+        "landmark": "Landmark",
+        "museum": "Museum",
+        "historical-site": "Historical site",
+        "archaeological-site": "Archaeological site",
+        "natural-destination": "Natural destination",
+        "restaurant": "Restaurant",
+    },
 }
 
 

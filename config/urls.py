@@ -8,6 +8,7 @@ urlpatterns = [
     path("account/", include("apps.accounts.urls")),
     path("catalogue/", include("apps.catalogue.urls")),
     path("saved/", include("apps.libraries.urls")),
+    path("collections/", include("apps.collections.urls")),
     path("discover/", include("apps.discovery.urls")),
     path("images/", include("apps.media.urls")),
     path(

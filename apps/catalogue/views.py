@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.core.paginator import Paginator
 from django.shortcuts import get_object_or_404, render
 from django.views.decorators.cache import never_cache
@@ -68,6 +69,7 @@ def detail(request, public_id):
             "item": item,
             "relations": public_relations(item),
             "catalogue_image": image,
+            "public_map_tiles": settings.LOKAM_PUBLIC_MAP_TILES,
             "book_editions": book_editions,
             "edition": edition,
             "isbns": isbns,

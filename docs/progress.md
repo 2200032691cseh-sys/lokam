@@ -1,5 +1,23 @@
 # Verified development progress
 
+## LOK-026 Travel and Map
+
+Completed the destination list, optional validated coordinates, typed Wikidata
+acquisition, visit states and private travel collections. The list is the
+primary interface without JavaScript. Leaflet is served locally. A deployment
+setting and visitor opt-in govern external tiles on public canonical pages.
+Personal map markers come from the current authorized page and stay local.
+
+Four focused checks passed with Edge enabled. The full PostgreSQL and Edge
+suite passed 57 tests with six opt-in legacy provider tests skipped. A live
+Wikidata destination lookup passed after class coverage and retry checks.
+The browser intercepted tile requests to verify opt-in, attribution and the
+fallback without depending on provider availability. Live tile capacity
+remains unverified. Django, migration drift, lint, format, mypy, boundary,
+secret and documentation checks passed locally.
+
+Resume with [LOK-027 Food & Cuisine](../tasks/LOK-027-food-and-cuisine.md).
+
 ## LOK-025 Culture & Heritage
 
 Completed on `feat/history` after the LOK-024 and engineering safeguards
@@ -15,8 +33,6 @@ provider tests skipped. The browser check verified public culture detail at
 320px and 1280px with JavaScript disabled. Documentation, Ruff, mypy, import
 boundaries, secret scanning, Django checks and migration drift passed locally.
 Independent review and hosted CI remain pending.
-
-Resume with [LOK-026 Travel and Map](../tasks/LOK-026-travel-and-map.md).
 
 ## November 26, 2026
 

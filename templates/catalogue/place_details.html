@@ -1,0 +1,6 @@
+{% load l10n %}
+<section aria-labelledby="destination-location">
+  <h2 id="destination-location">Location</h2>
+  <p data-place-name="{{ item.title }}" data-latitude="{{ item.place.latitude|unlocalize }}" data-longitude="{{ item.place.longitude|unlocalize }}">Latitude {{ item.place.latitude }}, longitude {{ item.place.longitude }}</p>
+  {% include "components/destination_map.html" with public_map_tiles=public_map_tiles %}
+</section>

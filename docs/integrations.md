@@ -52,3 +52,16 @@ separate media rights checks. [Wikibase API](https://www.mediawiki.org/wiki/Wiki
 [Wikidata licensing](https://www.wikidata.org/wiki/Wikidata:Licensing)
 [Main subject](https://www.wikidata.org/wiki/Property:P921)
 [Location](https://www.wikidata.org/wiki/Property:P276)
+
+## Destination metadata and maps
+
+Wikidata destination import uses a bounded set of direct classes and accepts
+Earth coordinates from P625. Manual entry works for every destination type.
+Leaflet 1.9.4 is served locally from the published npm package with its BSD
+licence. Public catalogue tile loading is disabled by default. When an operator
+enables `LOKAM_PUBLIC_MAP_TILES=1`, the visitor can opt in per map. Requests go
+to the standard HTTPS OpenStreetMap tile endpoint with origin-only cross-site
+referrers, visible attribution and browser caching. Personal maps stay local.
+Public-use capacity remains a staging check. [Coordinate location](https://www.wikidata.org/wiki/Property:P625)
+[Leaflet release](https://github.com/Leaflet/Leaflet/releases/tag/v1.9.4)
+[Tile usage policy](https://operations.osmfoundation.org/policies/tiles/)

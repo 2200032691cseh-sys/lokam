@@ -46,6 +46,7 @@ class ManualItemForm(forms.Form):
             ("", "Choose a subject type"),
             ("History", tuple(CATALOGUE_SUBTYPES["history"].items())),
             ("Culture and Heritage", tuple(CATALOGUE_SUBTYPES["culture"].items())),
+            ("Travel", tuple(CATALOGUE_SUBTYPES["place"].items())),
         ],
     )
     local_name = forms.CharField(
@@ -60,6 +61,22 @@ class ManualItemForm(forms.Form):
         max_value=9999,
         help_text="For history only. Use negative years for BCE.",
     )
+    latitude = forms.DecimalField(
+        required=False,
+        min_value=-90,
+        max_value=90,
+        max_digits=8,
+        decimal_places=5,
+        help_text="Optional for destinations.",
+    )
+    longitude = forms.DecimalField(
+        required=False,
+        min_value=-180,
+        max_value=180,
+        max_digits=8,
+        decimal_places=5,
+        help_text="Optional for destinations.",
+    )
 
     def clean_title(self):
         title = self.cleaned_data["title"]
@@ -71,14 +88,28 @@ class ManualItemForm(forms.Form):
         kind = data.get("kind")
         if kind != ItemKind.CULTURE and data.get("local_name"):
             self.add_error("local_name", "This field applies to culture only.")
-        if kind in {ItemKind.HISTORY, ItemKind.CULTURE}:
-            if (
-                data.get("subtype") not in CATALOGUE_SUBTYPES[kind]
-                and "subtype" not in self.errors
+        if kind in {ItemKind.HISTORY, ItemKind.CULTURE, ItemKind.PLACE}:
+            subtype = data.get("subtype")
+            if (subtype or kind != ItemKind.PLACE) and (
+                subtype not in CATALOGUE_SUBTYPES[kind] and "subtype" not in self.errors
             ):
                 self.add_error("subtype", "Choose a subject type for this category.")
         elif data.get("subtype"):
-            self.add_error("subtype", "This field applies to history and culture only.")
+            self.add_error(
+                "subtype", "This field applies to history, culture and travel only."
+            )
+        latitude, longitude = data.get("latitude"), data.get("longitude")
+        if kind != ItemKind.PLACE:
+            for name, value in (("latitude", latitude), ("longitude", longitude)):
+                if value is not None:
+                    self.add_error(name, "This field applies to destinations only.")
+        elif not self.errors.keys() & {"latitude", "longitude"} and (
+            (latitude is None) != (longitude is None)
+        ):
+            self.add_error(
+                "latitude" if latitude is None else "longitude",
+                "Enter both coordinates or leave both blank.",
+            )
         if kind != ItemKind.HISTORY:
             if data.get("end_year") is not None:
                 self.add_error("end_year", "This field applies to history only.")

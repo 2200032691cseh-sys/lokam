@@ -409,6 +409,14 @@ Support:
 
 Do not implement travel competitions, completion percentages or compulsory travel dates.
 
+LOK-026 provides destination types, optional coordinates, visit states,
+favourites, private travel collections and a server-rendered location list.
+Maps use locally served Leaflet. Personal travel maps display only the current
+page of authorized locations and make no external tile requests. Public
+catalogue locations can offer OpenStreetMap tiles when the deployment enables
+them and the visitor requests them. Memories and photo associations connect
+through LOK-033.
+
 ## 5.9 Food & Cuisine
 
 Support:

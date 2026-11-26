@@ -22,6 +22,14 @@ HISTORY_CLASSES = {
     "Q839954": "archaeological-site",
 }
 DOCUMENTARY_TYPES = {"Q93204", "Q7603925"}
+PLACE_CLASSES = {
+    "Q6256": "country",
+    "Q33506": "museum",
+    "Q839954": "archaeological-site",
+    "Q515": "city",
+    "Q5119": "city",
+    "Q3957": "town",
+}
 MUSIC_ENDPOINTS = {
     ItemKind.MUSIC_ARTIST: ("artist", Namespace.MUSICBRAINZ_ARTIST),
     ItemKind.MUSIC_ALBUM: ("release-group", Namespace.MUSICBRAINZ_GROUP),
@@ -47,6 +55,8 @@ class Candidate:
     qualifier: str = ""
     subtype: str = ""
     end_year: int | None = None
+    latitude: float | None = None
+    longitude: float | None = None
 
     @property
     def source_url(self):
@@ -169,6 +179,26 @@ def _wikidata_candidate(identifier, entity, kind, fallback_label):
             subtype = "figure"
     if entity.get("id", identifier) != identifier or "missing" in entity:
         return None
+    if kind == ItemKind.PLACE:
+        subtype = next(
+            (label for qid, label in PLACE_CLASSES.items() if qid in classes), ""
+        )
+        if not title or not subtype:
+            return None
+        latitude, longitude = _place_coordinates(entity)
+        revision = entity.get("lastrevid")
+        return Candidate(
+            SourceProvider.WIKIDATA,
+            Namespace.WIKIDATA,
+            identifier,
+            kind,
+            title,
+            None,
+            revision=str(revision) if type(revision) is int else "",
+            subtype=subtype,
+            latitude=latitude,
+            longitude=longitude,
+        )
     if (
         not title
         or (kind == ItemKind.HISTORY and not subtype)
@@ -239,6 +269,24 @@ def _historical_year(raw):
         if 1 <= len(digits) <= 4:
             return -int(digits) if match[1] == "-" else int(digits)
     return None
+
+
+def _place_coordinates(entity):
+    for value in _claim_values(entity, "P625"):
+        latitude, longitude = value.get("latitude"), value.get("longitude")
+        if (
+            value.get("globe")
+            in (
+                "http://www.wikidata.org/entity/Q2",
+                "https://www.wikidata.org/entity/Q2",
+            )
+            and type(latitude) in (float, int)
+            and type(longitude) in (float, int)
+            and -90 <= latitude <= 90
+            and -180 <= longitude <= 180
+        ):
+            return round(float(latitude), 5), round(float(longitude), 5)
+    return None, None
 
 
 def _search_wikidata(kind, query, fetch):
@@ -323,7 +371,7 @@ def search_external(kind, query, *, fetch=get_json):
         ]
     if kind in MUSIC_ENDPOINTS:
         return _search_musicbrainz(kind, query, fetch)
-    if kind not in {*SCREEN_CLASSES, ItemKind.HISTORY}:
+    if kind not in {*SCREEN_CLASSES, ItemKind.HISTORY, ItemKind.PLACE}:
         raise ValidationError("External search is unavailable for this catalogue type.")
     return _search_wikidata(kind, query, fetch)
 

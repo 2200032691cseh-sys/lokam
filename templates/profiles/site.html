@@ -1,4 +1,5 @@
 {% extends "platform/base.html" %}
+{% load l10n %}
 {% block title %}{{ page.get_key_display }} · {{ profile.user.username }} | Lokam{% endblock %}
 {% block content %}
 {% if preview %}<p>Public preview</p>{% endif %}
@@ -24,6 +25,10 @@
     {% if owner and page.key == "culture-heritage" %}
       <p><a href="{% url 'libraries:manual' %}?kind=culture">Add a cultural subject</a></p>
     {% endif %}
+    {% if owner and page.key == "travel" %}
+      <p><a href="{% url 'libraries:manual' %}?kind=place">Add a destination</a></p>
+      <p><a href="{% url 'collections:travel' %}">Travel collections</a></p>
+    {% endif %}
     {% if library_filter %}
       <form method="get">
         {% include "components/form_fields.html" with form=library_filter %}
@@ -34,16 +39,20 @@
     {% if item_page is not None %}
       <ul>
       {% for saved in item_page %}
-        <li>
+        <li{% if page.key == "travel" and saved.item.place and saved.item.place.latitude is not None %} data-place-name="{{ saved.item.title }}" data-latitude="{{ saved.item.place.latitude|unlocalize }}" data-longitude="{{ saved.item.place.longitude|unlocalize }}"{% endif %}>
           {% if owner %}<a href="{% url 'libraries:edit' saved.public_id %}">{{ saved.item.title }}</a>
           {% else %}<a href="{% url 'catalogue:detail' saved.item.public_id %}">{{ saved.item.title }}</a>{% endif %}
-          {% if page.key == "history" or page.key == "culture-heritage" %}
+          {% if page.key == "history" or page.key == "culture-heritage" or page.key == "travel" %}
             {% if saved.item.subtype_label %}<small>{{ saved.item.subtype_label }}</small>{% endif %}
           {% endif %}
+          {% if page.key == "travel" %}<small>{{ saved.get_state_display }}</small>{% endif %}
           {% if saved.favourite %}<small>Favourite</small>{% endif %}
         </li>
       {% empty %}<li>There’s nothing here yet.</li>{% endfor %}
       </ul>
+      {% if page.key == "travel" and item_page.object_list %}
+        {% include "components/destination_map.html" with public_map_tiles=False %}
+      {% endif %}
       {% include "components/pagination.html" with page_obj=item_page %}
     {% else %}<p>There’s nothing here yet.</p>{% endif %}
   {% endblock %}

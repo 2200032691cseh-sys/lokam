@@ -3,7 +3,13 @@ import os
 import pytest
 from django.urls import reverse
 
-from apps.catalogue.models import CatalogueItem, Culture, HistoricalEntity, ItemKind
+from apps.catalogue.models import (
+    CatalogueItem,
+    Culture,
+    HistoricalEntity,
+    ItemKind,
+    Place,
+)
 
 
 @pytest.mark.skipif(
@@ -15,6 +21,7 @@ from apps.catalogue.models import CatalogueItem, Culture, HistoricalEntity, Item
     [
         pytest.param(ItemKind.HISTORY, "event", "490 BCE", id="lok_024"),
         pytest.param(ItemKind.CULTURE, "festival", "Local festival", id="lok_025"),
+        pytest.param(ItemKind.PLACE, "museum", "Location", id="lok_026"),
     ],
 )
 def test_detail_reflows_and_supports_keyboard(live_server, kind, subtype, detail):
@@ -28,8 +35,10 @@ def test_detail_reflows_and_supports_keyboard(live_server, kind, subtype, detail
     )
     if kind == ItemKind.HISTORY:
         HistoricalEntity.objects.create(item=item, start_year=-490, end_year=-489)
-    else:
+    elif kind == ItemKind.CULTURE:
         Culture.objects.create(item=item, local_name=detail)
+    else:
+        Place.objects.create(item=item, latitude=0, longitude=0)
     url = live_server.url + reverse("catalogue:detail", args=[item.public_id])
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(channel="msedge")
@@ -47,4 +56,40 @@ def test_detail_reflows_and_supports_keyboard(live_server, kind, subtype, detail
             page.keyboard.press("Enter")
             assert page.locator(":focus").get_attribute("id") == "main"
             page.close()
+        browser.close()
+
+
+@pytest.mark.skipif(
+    os.environ.get("LOKAM_BROWSER_TESTS") != "1", reason="Requires Playwright and Edge"
+)
+@pytest.mark.django_db(transaction=True)
+def test_lok_026_leaflet_map_and_tile_failure_fallback(live_server, settings):
+    from playwright.sync_api import sync_playwright
+
+    settings.LOKAM_PUBLIC_MAP_TILES = True
+    item = CatalogueItem.objects.create(
+        kind=ItemKind.PLACE, title="Museum fixture", is_public=True
+    )
+    Place.objects.create(item=item, latitude=5, longitude=10)
+    url = live_server.url + reverse("catalogue:detail", args=[item.public_id])
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch(channel="msedge")
+        page = browser.new_page(viewport={"width": 320, "height": 720})
+        attempted = []
+
+        def block_tile(route):
+            attempted.append(route.request.url)
+            route.abort()
+
+        page.route("https://tile.openstreetmap.org/**", block_tile)
+        assert page.goto(url).ok
+        page.get_by_role("button", name="Show map").click()
+        page.get_by_role("button", name=item.title).click()
+        assert page.locator(".leaflet-popup-content").inner_text() == item.title
+        assert not attempted
+        page.get_by_role("button", name="Load OpenStreetMap background").click()
+        page.get_by_text("The map background is unavailable.", exact=False).wait_for()
+        assert attempted
+        assert page.get_by_role("link", name="OpenStreetMap").is_visible()
+        assert page.get_by_text("Latitude", exact=False).is_visible()
         browser.close()
