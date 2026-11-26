@@ -62,6 +62,8 @@
       {% include "profiles/bucket.html" %}
     {% elif statistics is not None %}
       {% include "profiles/statistics.html" %}
+    {% elif timeline_page is not None %}
+      {% include "profiles/timeline.html" %}
     {% elif page.key == "favourites" %}
       {% include "profiles/favourites.html" %}
     {% elif item_page is not None %}

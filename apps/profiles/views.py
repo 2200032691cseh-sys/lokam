@@ -25,6 +25,7 @@ from apps.libraries.services import (
 )
 from apps.media.views import image_response
 from apps.memories.services import visible_memories
+from apps.timeline.services import visible_chapters
 
 from .forms import PageForm, ProfileForm
 from .home import home_favourites, home_features, visible_avatar
@@ -77,6 +78,7 @@ def website(request, username, page=PageKey.HOME):
     collection_page = None
     bucket_page = None
     statistics = None
+    timeline_page = None
     if current.key in PAGE_KINDS:
         rows = page_items(profile, viewer, current)
         if kind := FILTERABLE_PAGES.get(current.key):
@@ -118,6 +120,10 @@ def website(request, username, page=PageKey.HOME):
         )
     if current.key == PageKey.STATISTICS:
         statistics = interest_statistics(profile, viewer)
+    if current.key == PageKey.TIMELINE:
+        timeline_page = Paginator(visible_chapters(profile, viewer), 24).get_page(
+            request.GET.get("page")
+        )
     return render(
         request,
         "profiles/site.html",
@@ -133,6 +139,7 @@ def website(request, username, page=PageKey.HOME):
             "collection_page": collection_page,
             "bucket_page": bucket_page,
             "statistics": statistics,
+            "timeline_page": timeline_page,
             **(home_features(profile, viewer) if current.key == PageKey.HOME else {}),
         },
     )

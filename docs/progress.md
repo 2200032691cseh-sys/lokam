@@ -1,5 +1,17 @@
 # Verified development progress
 
+## LOK-038 Personal Timeline
+
+Completed manually ordered chapters and milestones with optional dates.
+Milestones can link to a saved interest or memory, and the visitor view
+reauthorizes each target before returning the milestone or its note.
+
+The standard suite passed 72 tests with 22 opt-in cases skipped. Both
+focused cases passed with Edge enabled. Local documentation, lint, format,
+typing, boundaries, secret, Django and migration drift checks passed.
+
+Resume with [LOK-039 Entity Deduplication and Merges](../tasks/LOK-039-entity-deduplication-and-merges.md).
+
 ## LOK-037 Statistics
 
 Completed descriptive, authorization-scoped interest tables. Each table
@@ -10,8 +22,6 @@ The standard suite passed 71 tests with 21 opt-in cases skipped. Both
 focused cases passed with Edge enabled, including accessible counts and
 reflow. Documentation, Ruff, mypy, boundary, secrets, Django and migration
 drift checks passed locally.
-
-Resume with [LOK-038 Personal Timeline](../tasks/LOK-038-personal-timeline.md).
 
 ## LOK-036 Lifetime Bucket List
 

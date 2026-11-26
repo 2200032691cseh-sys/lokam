@@ -709,6 +709,11 @@ Support:
 
 Do not generate an automatic chronological activity history.
 
+LOK-038 uses explicitly created chapters and milestones with optional dates
+and manual positions. A milestone can use a custom title or link to a saved
+interest or memory. Visitor views recheck the linked record and its
+originating page before showing either the milestone or its note.
+
 ---
 
 # 6. Platform-level pages

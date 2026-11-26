@@ -36,6 +36,7 @@ INSTALLED_APPS = [
     "apps.libraries",
     "apps.collections",
     "apps.memories",
+    "apps.timeline",
     "apps.media",
 ]
 LOKAM_JOB_HANDLERS = {

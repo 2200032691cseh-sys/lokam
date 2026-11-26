@@ -1,0 +1,25 @@
+{% extends "platform/base.html" %}
+{% block title %}{{ chapter.title }} | Lokam{% endblock %}
+{% block content %}
+<h1>{{ chapter.title }}</h1>
+<p><a href="{% url 'profiles:page' username 'timeline' %}{% if preview %}?preview=public{% endif %}">Personal Timeline</a></p>
+{% if chapter.start_date %}<p>From <time datetime="{{ chapter.start_date|date:'Y-m-d' }}">{{ chapter.start_date }}</time></p>{% endif %}
+{% if chapter.end_date %}<p>To <time datetime="{{ chapter.end_date|date:'Y-m-d' }}">{{ chapter.end_date }}</time></p>{% endif %}
+{% if chapter.summary %}{{ chapter.summary|linebreaks }}{% endif %}
+{% if owner %}<p><a href="{% url 'timeline:chapter-edit' chapter.public_id %}">Edit chapter</a></p>{% endif %}
+<ol>
+  {% for entry in page_obj %}
+    <li>
+      {% if entry.memory_id %}
+        <a href="{% url 'memories:detail' username entry.memory.public_id %}{% if preview %}?preview=public{% endif %}">{{ entry.display_title }}</a>
+      {% elif entry.saved_item_id %}
+        {% if owner %}<a href="{% url 'libraries:edit' entry.saved_item.public_id %}">{{ entry.display_title }}</a>
+        {% else %}<a href="{% url 'catalogue:detail' entry.saved_item.item.public_id %}">{{ entry.display_title }}</a>{% endif %}
+      {% else %}{{ entry.display_title }}{% endif %}
+      <small>{{ entry.get_kind_display }}{% if entry.occurred_on %} · <time datetime="{{ entry.occurred_on|date:'Y-m-d' }}">{{ entry.occurred_on }}</time>{% endif %}</small>
+      {% if entry.note %}{{ entry.note|linebreaks }}{% endif %}
+    </li>
+  {% empty %}<li>No visible milestones.</li>{% endfor %}
+</ol>
+{% include "components/pagination.html" %}
+{% endblock %}

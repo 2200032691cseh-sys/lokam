@@ -25,6 +25,7 @@ The [task index](../tasks/README.md) maps all 69 tasks to the original brief. Th
 | Favourites (§5.17) | test_lok_035 covers cross-domain filtering, privacy of originating pages, public preview, Home and keyboard reflow. |
 | Lifetime Bucket List (§5.18) | test_lok_036 covers supported target kinds, optional fulfillment, ordering, visibility revocation and no-script reflow. |
 | Statistics (§5.19) | test_lok_037 covers distinct counts, vocabulary, creator and reviewed-edge derivation, origin revocation, public preview and accessible tables. |
-| Pending requirements | LOK-038–069 list the required checks and dependencies. |
+| Personal Timeline (§5.20) | test_lok_038 covers manual-only chapters, optional dates, target constraints, linked-record revocation, previews and no-script reflow. |
+| Pending requirements | LOK-039–069 list the required checks and dependencies. |
 
 Passing these checks establishes the behaviours they exercise. The default suite skips opt-in live-provider tests.

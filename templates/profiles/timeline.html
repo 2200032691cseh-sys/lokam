@@ -1,0 +1,7 @@
+{% if owner %}<p><a href="{% url 'timeline:index' %}">Manage timeline chapters</a></p>{% endif %}
+<ol>
+  {% for chapter in timeline_page %}
+    <li><a href="{% url 'timeline:chapter' profile.user.username chapter.public_id %}{% if preview %}?preview=public{% endif %}">{{ chapter.title }}</a></li>
+  {% empty %}<li>No chapters to show.</li>{% endfor %}
+</ol>
+{% include "components/pagination.html" with page_obj=timeline_page %}
