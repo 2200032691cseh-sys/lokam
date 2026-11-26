@@ -76,7 +76,9 @@ def test_lok_041_discovery_category_is_keyboard_operable_without_script(
     os.environ.get("LOKAM_BROWSER_TESTS") != "1", reason="Requires Playwright and Edge"
 )
 @pytest.mark.django_db(transaction=True)
-def test_lok_046_interest_form_with_keyboard_and_no_script(client, live_server):
+def test_lok_046_lok_047_discovery_forms_with_keyboard_and_no_script(
+    client, live_server
+):
     from playwright.sync_api import sync_playwright
 
     member = get_user_model().objects.create_user(
@@ -115,5 +117,10 @@ def test_lok_046_interest_form_with_keyboard_and_no_script(client, live_server):
             page.get_by_role("button", name="Save interests").press("Enter")
             assert page.get_by_role("link", name=film.title).is_visible()
             assert page.locator("body").evaluate("body => body.scrollWidth") <= width
+            page.get_by_role("button", name="Dismiss", exact=True).press("Enter")
+            assert not page.get_by_role("link", name=film.title).is_visible()
+            page.get_by_role("link", name="Reset recommendations").press("Enter")
+            page.get_by_role("button", name="Reset recommendations").press("Enter")
+            assert page.get_by_text("Recommendations reset.").is_visible()
             page.close()
         browser.close()

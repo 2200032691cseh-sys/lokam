@@ -17,13 +17,22 @@ def main() -> int:
         for name in sorted(set(indexed.decode().split("\0")))
         if name and (root / name).is_file()
     ]
-    result = subprocess.run(
-        [sys.executable, "-m", "detect_secrets", "scan", "--", *paths],
-        cwd=root,
-        capture_output=True,
-        check=True,
-    )
-    findings = json.loads(result.stdout)["results"]
+    findings = {}
+    for start in range(0, len(paths), 100):
+        result = subprocess.run(
+            [
+                sys.executable,
+                "-m",
+                "detect_secrets",
+                "scan",
+                "--",
+                *paths[start : start + 100],
+            ],
+            cwd=root,
+            capture_output=True,
+            check=True,
+        )
+        findings.update(json.loads(result.stdout)["results"])
     for path, matches in sorted(findings.items()):
         for match in matches:
             print(f"{path}:{match['line_number']}: {match['type']}")

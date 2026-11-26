@@ -18,6 +18,8 @@ from apps.core.links import web_link
 from apps.libraries.models import SaveState, UserItem
 
 from .categories import category_matches
+from .feedback import configuration
+from .models import RecommendationFeedback
 from .preferences import theme_preferences
 from .providers import eligible_provider_suggestions
 from .ranking import rank_candidates
@@ -318,11 +320,12 @@ def _semantic_candidates(seeds, library, kind):
         )
 
 
-def recommend(owner, *, kind="", category=""):
+def recommend(owner, *, kind="", category="", config=None):
+    config = config if config is not None else configuration(owner)
     library = UserItem.objects.filter(owner=owner)
     seeds = {
         saved.item_id: saved
-        for saved in library.filter(item__in=public_items())
+        for saved in library.filter(item__in=public_items(), pk__gt=config.saved_cutoff)
         .select_related("item")
         .order_by("-favourite", "item__title_key", "pk")[:SEED_LIMIT]
     }
@@ -354,12 +357,23 @@ def recommend(owner, *, kind="", category=""):
     owned = set(
         library.filter(item_id__in=candidates).values_list("item_id", flat=True)
     )
+    feedback = dict(
+        RecommendationFeedback.objects.filter(
+            user=owner, candidate_id__in=candidates
+        ).values_list("candidate_id", "action")
+    )
     return rank_candidates(
         {
             item_id: evidence
             for item_id, evidence in candidates.items()
             if item_id not in owned
+            and feedback.get(item_id) != RecommendationFeedback.Action.DISMISS
         },
         limit=RESULT_LIMIT,
         diversify_kinds=diversify_kinds,
+        uninterested={
+            item_id
+            for item_id, action in feedback.items()
+            if action == RecommendationFeedback.Action.UNINTERESTED
+        },
     )

@@ -1,5 +1,18 @@
 # Verified development progress
 
+## LOK-047 Feedback and Reset
+
+Added member-scoped dismissal, lower ranking for “Not interested”, and
+reset with a choice of starting fresh or rebuilding from existing saves.
+The focused suite verified idempotent feedback, unrelated-member denial,
+stale forms, and preservation of saved items.
+
+The focused integration and Edge checks passed, including feedback and
+reset submission without JavaScript at 320px and 1280px. Migration drift,
+formatting, lint and the batched Windows secret scan passed.
+
+Resume with [LOK-048 Recommendation Evaluation](../tasks/LOK-048-recommendation-evaluation.md).
+
 ## LOK-046 Discover and Onboarding
 
 Added optional theme selection and profile setup links, starter titles from
@@ -14,8 +27,6 @@ policy so Chromium sends an Origin header on keyboard form submission
 and Django can apply its normal CSRF checks. The focused integration and
 Edge tests passed after that correction, including keyboard-only submission
 with JavaScript disabled at 320px and 1280px.
-
-Resume with [LOK-047 Feedback and Reset](../tasks/LOK-047-feedback-and-reset.md).
 
 ## LOK-045 Explanations
 

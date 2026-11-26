@@ -2,7 +2,7 @@
 {% block title %}Discover | Lokam{% endblock %}
 {% block content %}
 <h1>Discover</h1>
-<p><a href="{% url 'discovery:interests' %}">Choose interests</a> · <a href="{% url 'libraries:add' %}">Find something to save</a></p>
+<p><a href="{% url 'discovery:interests' %}">Choose interests</a> · <a href="{% url 'libraries:add' %}">Find something to save</a> · <a href="{% url 'discovery:reset' %}">Reset recommendations</a></p>
 <nav aria-label="Discovery groups">
   <a href="{% url 'discovery:discover' %}"{% if not rediscover %} aria-current="page"{% endif %}>Recommendations</a>
   <a href="{% url 'discovery:discover' %}?group=rediscovery"{% if rediscover %} aria-current="page"{% endif %}>Rediscover saved items</a>
@@ -26,7 +26,7 @@
 </form>
 {% if recommendations %}
   <ul>
-    {% for result in recommendations %}
+    {% for result,token in recommendation_cards %}
       <li>
         <a href="{% url 'catalogue:detail' result.item.public_id %}">{{ result.item.title }}</a>
         <small>{{ result.item.get_kind_display }}</small>
@@ -43,6 +43,12 @@
         {% endif %}
         {% if result.via %}<p><a href="{% url 'catalogue:detail' result.via.public_id %}">View {{ result.via.title }}</a></p>{% endif %}
         {% if result.source_url %}<p><a href="{{ result.source_url }}" rel="noreferrer">Provider source for {{ result.item.title }}</a></p>{% endif %}
+        <form method="post" action="{% url 'discovery:feedback' %}" aria-label="Feedback for {{ result.item.title }}">
+          {% csrf_token %}
+          <input type="hidden" name="token" value="{{ token }}">
+          <button type="submit" name="action" value="dismiss">Dismiss</button>
+          <button type="submit" name="action" value="uninterested">Not interested</button>
+        </form>
       </li>
     {% endfor %}
   </ul>

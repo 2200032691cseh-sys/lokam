@@ -68,9 +68,12 @@ def _blend(evidence_by_item):
         yield replace(representative, score=score / weight)
 
 
-def rank_candidates(evidence_by_item, *, limit, diversify_kinds):
+def rank_candidates(evidence_by_item, *, limit, diversify_kinds, uninterested=()):
     ranked = sorted(
-        _blend(evidence_by_item),
+        (
+            replace(row, score=row.score * 0.25) if row.item.pk in uninterested else row
+            for row in _blend(evidence_by_item)
+        ),
         key=lambda row: (-row.score, row.item.title_key, row.item.pk),
     )
     if not ranked:
@@ -86,7 +89,14 @@ def rank_candidates(evidence_by_item, *, limit, diversify_kinds):
     kinds = Counter()
     credits = Counter()
     chosen = []
-    explorer = next((row for row in ranked if row.method == "exploration"), None)
+    explorer = next(
+        (
+            row
+            for row in ranked
+            if row.method == "exploration" and row.item.pk not in uninterested
+        ),
+        None,
+    )
     if diversify_kinds and explorer:
         kinds[explorer.item.kind] += 1
         credits.update(creators[explorer.item.pk])

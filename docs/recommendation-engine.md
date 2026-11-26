@@ -150,3 +150,16 @@ Rediscovery has a separate view with up to six of the member's own
 currently accessible saves, with favourites first. Item type and category
 filters bound recommendation views. A title already saved remains excluded
 from the recommendation stream.
+
+## Feedback and reset
+
+Dismissal excludes an item from Discover recommendations and curated
+starters. “Not interested” reduces its blended score to one quarter and
+removes priority for the exploration slot. Feedback applies across Discover
+filters. Repeated submissions keep one record per member and item.
+
+Reset clears selected themes and feedback and advances the recommendation
+generation. “Start fresh” seeds new recommendations from saves created
+after the reset. “Use my saved items” rebuilds from the current library.
+Both options preserve saves and Rediscovery. A signed feedback form expires
+after one hour and cannot be reused by another member or after a reset.

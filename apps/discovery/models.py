@@ -4,6 +4,33 @@ from django.db import models
 from django.db.models.lookups import Exact
 
 
+class DiscoveryConfiguration(models.Model):
+    user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
+    generation = models.PositiveBigIntegerField(default=0)
+    saved_cutoff = models.PositiveBigIntegerField(default=0)
+
+
+class RecommendationFeedback(models.Model):
+    class Action(models.TextChoices):
+        DISMISS = "dismiss", "Dismiss"
+        UNINTERESTED = "uninterested", "Not interested"
+
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
+    candidate = models.ForeignKey("catalogue.CatalogueItem", on_delete=models.CASCADE)
+    action = models.CharField(max_length=12, choices=Action.choices)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=("user", "candidate"), name="discover_unique_feedback"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(action__in=["dismiss", "uninterested"]),
+                name="discover_valid_feedback",
+            ),
+        ]
+
+
 class ExplicitPreference(models.Model):
     class Type(models.TextChoices):
         THEME = "theme", "Theme"
