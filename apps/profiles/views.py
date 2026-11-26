@@ -34,6 +34,7 @@ FILTERABLE_PAGES = {
     PageKey.TV: ItemKind.SHOW,
     PageKey.MUSIC: ItemKind.MUSIC_RECORDING,
     PageKey.HISTORY: ItemKind.HISTORY,
+    PageKey.CULTURE: ItemKind.CULTURE,
 }
 
 

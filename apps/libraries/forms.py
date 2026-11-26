@@ -40,12 +40,19 @@ class ManualItemForm(forms.Form):
     title = forms.CharField(max_length=240)
     year = forms.IntegerField(required=False, min_value=-9999, max_value=9999)
     subtype = forms.ChoiceField(
-        label="Historical type",
+        label="Subject type",
         required=False,
         choices=[
-            ("", "Choose a historical type"),
-            *CATALOGUE_SUBTYPES["history"].items(),
+            ("", "Choose a subject type"),
+            ("History", tuple(CATALOGUE_SUBTYPES["history"].items())),
+            ("Culture and Heritage", tuple(CATALOGUE_SUBTYPES["culture"].items())),
         ],
+    )
+    local_name = forms.CharField(
+        label="Name in the local language",
+        max_length=240,
+        required=False,
+        help_text="Optional for Culture and Heritage.",
     )
     end_year = forms.IntegerField(
         required=False,
@@ -61,13 +68,21 @@ class ManualItemForm(forms.Form):
 
     def clean(self):
         data = super().clean()
-        if data.get("kind") != ItemKind.HISTORY:
-            for name in ("subtype", "end_year"):
-                if data.get(name) not in ("", None):
-                    self.add_error(name, "This field applies to history only.")
+        kind = data.get("kind")
+        if kind != ItemKind.CULTURE and data.get("local_name"):
+            self.add_error("local_name", "This field applies to culture only.")
+        if kind in {ItemKind.HISTORY, ItemKind.CULTURE}:
+            if (
+                data.get("subtype") not in CATALOGUE_SUBTYPES[kind]
+                and "subtype" not in self.errors
+            ):
+                self.add_error("subtype", "Choose a subject type for this category.")
+        elif data.get("subtype"):
+            self.add_error("subtype", "This field applies to history and culture only.")
+        if kind != ItemKind.HISTORY:
+            if data.get("end_year") is not None:
+                self.add_error("end_year", "This field applies to history only.")
             return data
-        if not data.get("subtype") and "subtype" not in self.errors:
-            self.add_error("subtype", "Choose a historical type.")
         start, end = data.get("year"), data.get("end_year")
         for name, year in (("year", start), ("end_year", end)):
             if year == 0:
@@ -106,6 +121,8 @@ class ItemSettingsForm(forms.ModelForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+        if self.instance.item.kind == ItemKind.CULTURE:
+            self.fields.pop("rating")
         states = [
             SaveState.SAVED,
             *STATE_OPTIONS.get(self.instance.item.kind, [SaveState.INTEREST]),
@@ -245,6 +262,16 @@ class LibraryFilterForm(forms.Form):
                 choices=[
                     ("", "All historical types"),
                     *CATALOGUE_SUBTYPES["history"].items(),
+                ],
+            )
+        if kind == ItemKind.CULTURE:
+            self.fields["query"].label = "Cultural subject or local name"
+            self.fields["culture_type"] = forms.ChoiceField(
+                required=False,
+                label="Cultural type",
+                choices=[
+                    ("", "All cultural types"),
+                    *CATALOGUE_SUBTYPES["culture"].items(),
                 ],
             )
 

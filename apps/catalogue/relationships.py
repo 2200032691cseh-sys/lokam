@@ -1,6 +1,6 @@
 from django.core.exceptions import ValidationError
 from django.db import transaction
-from django.db.models import Q
+from django.db.models import Case, F, Q, When
 from django.utils import timezone
 
 from .models import CatalogueRelationship, ItemKind, Predicate, RelationshipEvidence
@@ -102,6 +102,15 @@ def supported_public_edges():
 
 def public_relations(item):
     edges = supported_public_edges().filter(Q(subject=item) | Q(object=item))
+    ordering = ("id",)
+    if item.kind == ItemKind.CULTURE:
+        ordering = ("related_title", "id")
+        edges = edges.annotate(
+            related_title=Case(
+                When(subject=item, then=F("object__title_key")),
+                default=F("subject__title_key"),
+            )
+        )
     return [
         (
             edge.object if edge.subject_id == item.pk else edge.subject,
@@ -111,5 +120,5 @@ def public_relations(item):
             if edge.subject_id == item.pk
             else "Related work or subject",
         )
-        for edge in edges.select_related("subject", "object").order_by("id")[:12]
+        for edge in edges.select_related("subject", "object").order_by(*ordering)[:12]
     ]

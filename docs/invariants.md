@@ -9,5 +9,6 @@
 | Job completion requires the current lease. | Conditional update and LOK-009 PostgreSQL race tests. Handler-side risks are tracked in [progress](progress.md). |
 | Provider egress uses the approved gateway. Core has no business-app imports. | Static import check and LOK-014 provider contract tests. Dynamic calls and other network libraries require review. |
 | Historical date ranges are chronological when both bounds exist. | History form, database constraint and LOK-024 tests. |
+| Personal heritage records require an owner and cannot enter the public catalogue. | PostgreSQL ownership and publication checks, scoped library reads and LOK-025 tests. |
 
 See the [schema review](database.md#schema-review-invariants) for concurrency rules governing later features.

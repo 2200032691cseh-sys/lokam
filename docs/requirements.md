@@ -373,6 +373,12 @@ Support:
 
 Avoid cultural superiority rankings and unsupported cultural generalizations.
 
+LOK-025 uses typed cultural records and an optional name in the local language.
+Personal heritage entries belong to one account. They support private notes and
+can be filtered on the Culture & Heritage page. Shared cultural subjects and
+links require source citations. Public detail pages show reviewed related items
+alphabetically. Coverage depends on which subjects and links have been curated.
+
 ## 5.8 Travel
 
 Support:

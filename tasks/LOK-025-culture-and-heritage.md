@@ -1,6 +1,6 @@
 # LOK-025 Culture and heritage
 
-**Status** Planned. Architecture and task authorization required before implementation.
+**Status** Complete locally. See [progress](../docs/progress.md) for verification.
 
 ## Problem being solved
 
@@ -32,17 +32,28 @@ See [decision register](../docs/decisions/README.md) for ADR-001 through ADR-004
 
 ## Files to create or modify
 
-apps/catalogue/, apps/libraries/, templates/libraries/culture.html. Add task-specific verification in the closest appropriate suite when code is in scope.
+The catalogue stores cultural detail and reviewed graph links. The library and
+profile page reuse shared entry, filter and visibility paths. Cultural detail
+uses `templates/catalogue/culture_details.html`.
 
 ## Database changes
 
 Add or revise Culture using the [schema contract](../docs/database.md). Verify constraints against PostgreSQL.
+
+The migration adds the optional local name and enforces ownership for personal
+heritage subtypes. Existing unclassified culture records remain readable.
 
 ## Implementation instructions
 
 1. Verify the named dependencies and identify the affected model, service, route or operator workflow.
 2. Model traditions, communities, festivals, crafts, expressions and personal heritage.
 3. Verify the workflow through its normal entry point and record the evidence.
+
+Use `curate_culture` with a stable catalogue UUID and citation to create shared
+cultural subjects. Use `record_culture_link` to stage an association to an
+existing public item, then `verify_catalogue_edge --reviewed` after inspecting
+the citation and endpoints. The database stores references only. These commands
+do not fetch or reproduce cited content.
 
 ## Security considerations
 

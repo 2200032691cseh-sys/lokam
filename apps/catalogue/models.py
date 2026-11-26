@@ -82,6 +82,11 @@ class CatalogueItem(models.Model):
                 condition=models.Q(owner__isnull=True) | models.Q(is_public=False),
                 name="catalogue_custom_never_public",
             ),
+            models.CheckConstraint(
+                condition=~Q(kind=ItemKind.CULTURE, subtype="personal-heritage")
+                | Q(owner__isnull=False),
+                name="catalogue_heritage_requires_owner",
+            ),
         ]
 
     def save(self, *args, **kwargs):
@@ -287,6 +292,13 @@ class HistoricalEntity(models.Model):
                 name="catalogue_historical_year_order",
             )
         ]
+
+
+class Culture(models.Model):
+    item = models.OneToOneField(
+        CatalogueItem, on_delete=models.CASCADE, related_name="culture"
+    )
+    local_name = models.CharField(max_length=240, blank=True)
 
 
 class Person(models.Model):

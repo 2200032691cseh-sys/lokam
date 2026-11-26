@@ -1,5 +1,23 @@
 # Verified development progress
 
+## LOK-025 Culture & Heritage
+
+Completed on `feat/history` after the LOK-024 and engineering safeguards
+commits. Culture uses a typed catalogue detail, the existing private library
+and reviewed evidence links. Related items on public cultural detail pages are
+alphabetical. Operators curate shared records and links through Django
+commands. Personal heritage records require an owner at the database level.
+Linked subject coverage depends on catalogue holdings and reviewed citations.
+
+The focused PostgreSQL run passed two integration tests. The full suite with
+`LOKAM_BROWSER_TESTS=1`, Playwright and Edge passed 53 tests with six opt-in
+provider tests skipped. The browser check verified public culture detail at
+320px and 1280px with JavaScript disabled. Documentation, Ruff, mypy, import
+boundaries, secret scanning, Django checks and migration drift passed locally.
+Independent review and hosted CI remain pending.
+
+Resume with [LOK-026 Travel and Map](../tasks/LOK-026-travel-and-map.md).
+
 ## November 26, 2026
 
 Resumed on `feat/history` at `c6a250d`. The worktree already contained an uncommitted history model and adapter plus a new subtype module. The [task index](../tasks/README.md) records earlier completion evidence through LOK-023. The resumed baseline passed 47 PostgreSQL-backed and standalone tests, with six opt-in provider checks skipped. Historical CI and provider runs in the index are prior evidence.
@@ -36,7 +54,7 @@ The first legacy live-suite run exposed a LOK-017 test setup defect. Importing t
 
 The owner approved local commits for LOK-024 and the engineering safeguards. The history changes span catalogue, integrations, library, profiles, templates and tests. The safeguards span `AGENTS.md`, documentation, quality scripts, GitHub CI and the development dependency lock. Use `git log -2 --oneline` and `git status --short` to locate the commits and check the worktree.
 
-Resume with [LOK-025 Culture and Heritage](../tasks/LOK-025-culture-and-heritage.md). Repeat the legacy live checks when providers recover. Independent review and hosted CI verification remain pending. The proposed architecture changes above require separate approval.
+Repeat the legacy live checks when providers recover. Independent review and hosted CI verification remain pending. The proposed architecture changes above require separate approval.
 
 ## Commit verification
 

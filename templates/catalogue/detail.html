@@ -19,6 +19,9 @@
 {% if item.kind == "history" %}
   {% include "catalogue/history_details.html" %}
 {% endif %}
+{% if item.kind == "culture" %}
+  {% include "catalogue/culture_details.html" with culture=item.culture %}
+{% endif %}
 {% if item.description %}{{ item.description|linebreaks }}{% endif %}
 {% include "catalogue/book_details.html" %}
 {% include "catalogue/movie_details.html" %}

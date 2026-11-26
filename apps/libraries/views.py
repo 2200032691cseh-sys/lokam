@@ -138,7 +138,11 @@ def save_external(request):
 @login_required
 @require_http_methods(["GET", "POST"])
 def manual(request):
-    form = ManualItemForm(request.POST if request.method == "POST" else None)
+    kind = request.GET.get("kind")
+    form = ManualItemForm(
+        request.POST if request.method == "POST" else None,
+        initial={"kind": kind} if kind in ItemKind.values else None,
+    )
     if form.is_valid():
         saved = save_manual_item(request.user, **form.cleaned_data)
         messages.success(request, "Saved to your library.")

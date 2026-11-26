@@ -12,6 +12,7 @@ The [task index](../tasks/README.md) maps all 69 tasks to the original brief. Th
 | Authorized media and home photographs | test_lok_018, test_lok_019 |
 | Books, movies, television and music | test_lok_020 through test_lok_023 |
 | History (§5.6) | test_lok_024 covers signed acquisition, owner-only notes, favourites, filtering, chronological constraints and reviewed relationships. The live smoke command is separate. |
-| Pending requirements | LOK-025–069 list the required checks and dependencies. |
+| Culture & Heritage (§5.7) | test_lok_025 integration coverage and the lok_025 browser case cover private saves, local-name search, reviewed links, alphabetical display and keyboard reflow. |
+| Pending requirements | LOK-026–069 list the required checks and dependencies. |
 
 Passing these checks establishes the behaviours they exercise. The default suite skips opt-in live-provider tests.

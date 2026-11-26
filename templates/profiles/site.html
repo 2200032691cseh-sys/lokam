@@ -21,6 +21,9 @@
 {% endif %}
 {% if page.key != "home" %}
   {% block page_content %}
+    {% if owner and page.key == "culture-heritage" %}
+      <p><a href="{% url 'libraries:manual' %}?kind=culture">Add a cultural subject</a></p>
+    {% endif %}
     {% if library_filter %}
       <form method="get">
         {% include "components/form_fields.html" with form=library_filter %}
@@ -34,7 +37,9 @@
         <li>
           {% if owner %}<a href="{% url 'libraries:edit' saved.public_id %}">{{ saved.item.title }}</a>
           {% else %}<a href="{% url 'catalogue:detail' saved.item.public_id %}">{{ saved.item.title }}</a>{% endif %}
-          {% if page.key == "history" and saved.item.subtype_label %}<small>{{ saved.item.subtype_label }}</small>{% endif %}
+          {% if page.key == "history" or page.key == "culture-heritage" %}
+            {% if saved.item.subtype_label %}<small>{{ saved.item.subtype_label }}</small>{% endif %}
+          {% endif %}
           {% if saved.favourite %}<small>Favourite</small>{% endif %}
         </li>
       {% empty %}<li>There’s nothing here yet.</li>{% endfor %}

@@ -8,6 +8,7 @@ from django.db.models import Q
 
 from apps.catalogue.models import (
     CatalogueItem,
+    Culture,
     HistoricalEntity,
     ItemKind,
     Predicate,
@@ -100,7 +101,9 @@ def save_item(owner, item):
 
 
 @transaction.atomic
-def save_manual_item(owner, *, kind, title, year, subtype="", end_year=None):
+def save_manual_item(
+    owner, *, kind, title, year, subtype="", end_year=None, local_name=""
+):
     # Lock the owner so two submissions of the same manual entry reuse one record.
     get_user_model().objects.select_for_update().get(pk=owner.pk)
     matches = CatalogueItem.objects.filter(
@@ -112,6 +115,8 @@ def save_manual_item(owner, *, kind, title, year, subtype="", end_year=None):
     )
     if kind == ItemKind.HISTORY:
         matches = matches.filter(historical_entity__end_year=end_year)
+    if kind == ItemKind.CULTURE:
+        matches = matches.filter(culture__local_name=local_name)
     item = matches.order_by("pk").first()
     if item is None:
         item = CatalogueItem.objects.create(
@@ -121,6 +126,8 @@ def save_manual_item(owner, *, kind, title, year, subtype="", end_year=None):
             HistoricalEntity.objects.create(
                 item=item, start_year=year, end_year=end_year
             )
+        if kind == ItemKind.CULTURE:
+            Culture.objects.create(item=item, local_name=local_name)
     return save_item(owner, item)
 
 
@@ -141,7 +148,7 @@ def page_items(profile, viewer, page):
 
 
 def filter_saved_items(
-    rows, *, state, query, favourite, music_kind="", history_type=""
+    rows, *, state, query, favourite, music_kind="", history_type="", culture_type=None
 ):
     if state:
         rows = rows.filter(state=state)
@@ -149,10 +156,16 @@ def filter_saved_items(
         rows = rows.filter(favourite=True)
     if music_kind in MUSIC_ENDPOINTS:
         rows = rows.filter(item__kind=music_kind)
-    if history_type:
-        rows = rows.filter(item__subtype=history_type)
+    if subtype := history_type or culture_type:
+        rows = rows.filter(item__subtype=subtype)
     if not query:
         return rows
+    if culture_type is not None:
+        return rows.filter(
+            Q(item__title_key__contains=query)
+            | Q(item__culture__local_name__icontains=query)
+            | Q(item__aliases__title_key__contains=query)
+        ).distinct()
     names = public_items().filter(title_key__contains=query)
     related = (
         supported_public_edges()
