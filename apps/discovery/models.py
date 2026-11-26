@@ -1,6 +1,34 @@
+from django.conf import settings
 from django.contrib.postgres.fields import ArrayField
 from django.db import models
 from django.db.models.lookups import Exact
+
+
+class ExplicitPreference(models.Model):
+    class Type(models.TextChoices):
+        THEME = "theme", "Theme"
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="discovery_preferences",
+    )
+    subject = models.ForeignKey("catalogue.VocabularyTerm", on_delete=models.CASCADE)
+    preference_type = models.CharField(
+        max_length=12, choices=Type.choices, default=Type.THEME
+    )
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=("user", "subject", "preference_type"),
+                name="discover_unique_explicit_preference",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(preference_type="theme"),
+                name="discover_valid_preference_type",
+            ),
+        ]
 
 
 class CatalogueEmbedding(models.Model):

@@ -1,5 +1,22 @@
 # Verified development progress
 
+## LOK-046 Discover and Onboarding
+
+Added optional theme selection and profile setup links, starter titles from
+the credited public catalogue, type and category filters, and a separate
+owner-only Rediscovery view. Theme replacement checks current public
+eligibility and preserves a single preference on repeat submission.
+
+The standard suite passed 90 tests with 26 opt-in cases skipped. Local
+documentation, lint, format, typing, boundary, secret, Django and migration
+drift checks passed. The onboarding form uses a same-origin referrer
+policy so Chromium sends an Origin header on keyboard form submission
+and Django can apply its normal CSRF checks. The focused integration and
+Edge tests passed after that correction, including keyboard-only submission
+with JavaScript disabled at 320px and 1280px.
+
+Resume with [LOK-047 Feedback and Reset](../tasks/LOK-047-feedback-and-reset.md).
+
 ## LOK-045 Explanations
 
 Discover labels reviewed relationships, catalogue credits and subjects,
@@ -14,8 +31,6 @@ tests and skipped 25 opt-in cases. The existing Discover keyboard and
 reflow check passed in Edge without JavaScript at 320px and 1280px.
 Lint, format, documentation, typing, boundary, secret, Django and
 migration drift checks passed.
-
-Resume with [LOK-046 Discover and Onboarding](../tasks/LOK-046-discover-and-onboarding.md).
 
 ## LOK-044 Ranking and Diversity
 

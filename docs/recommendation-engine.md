@@ -135,3 +135,18 @@ covers the relationship. Each hop shows its directional catalogue predicate
 and a source link when the URL is usable. The provider link uses its own
 label. Revoking an edge or its eligible source removes the corresponding
 explanation from subsequent requests.
+
+## Onboarding and rediscovery
+
+The signed-in landing page and Discover link to optional theme selection,
+profile settings and item search. Members may continue without choosing
+themes or modifying their profile. The theme picker offers up to 36
+public-catalogue themes plus any still-eligible selections and accepts up to
+eight choices. Selected themes can recommend public titles before the first
+save. Without evidence, Discover offers up to six independently credited
+public starter titles when available.
+
+Rediscovery has a separate view with up to six of the member's own
+currently accessible saves, with favourites first. Item type and category
+filters bound recommendation views. A title already saved remains excluded
+from the recommendation stream.

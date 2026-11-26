@@ -15,6 +15,7 @@ WEIGHTS = {
 COMPONENTS = {
     "relationship": "factual",
     "metadata": "metadata",
+    "selected-theme": "metadata",
     "creator": "metadata",
     "lexical": "metadata",
     "semantic": "semantic",

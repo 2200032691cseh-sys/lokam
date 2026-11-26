@@ -18,6 +18,7 @@ from apps.core.links import web_link
 from apps.libraries.models import SaveState, UserItem
 
 from .categories import category_matches
+from .preferences import theme_preferences
 from .providers import eligible_provider_suggestions
 from .ranking import rank_candidates
 from .semantic import similar_items
@@ -37,6 +38,7 @@ TENTATIVE = {
 EVIDENCE_LABELS = {
     "relationship": "Reviewed catalogue relationship",
     "metadata": "Catalogue subject match",
+    "selected-theme": "Selected theme",
     "creator": "Catalogue credit",
     "provider": "Provider suggestion",
     "semantic": "Computed description similarity",
@@ -189,6 +191,25 @@ def _content_candidates(seeds):
         )
 
 
+def _theme_candidates(owner):
+    selected = theme_preferences(owner).values("subject_id")
+    tags = (
+        ItemTag.objects.filter(
+            term_id__in=selected, item__in=public_items(), term__kind="theme"
+        )
+        .select_related("item", "term")
+        .order_by("term__key", "item__title_key", "pk")[:TAG_LIMIT]
+    )
+    for tag in tags:
+        yield Recommendation(
+            tag.item,
+            1.0,
+            f"Matches your selected theme {tag.term.label}",
+            method="selected-theme",
+            preference=1.0,
+        )
+
+
 def _creator_candidates(seeds):
     people = {}
     base = ItemPersonRole.objects.filter(person__item__in=public_items())
@@ -314,6 +335,7 @@ def recommend(owner, *, kind="", category=""):
         generators = (
             _graph_candidates(seeds),
             _content_candidates(seeds),
+            _theme_candidates(owner),
             _creator_candidates(seeds),
             _provider_candidates(seeds),
             _semantic_candidates(seeds, library, kind),

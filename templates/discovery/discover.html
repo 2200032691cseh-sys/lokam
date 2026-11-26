@@ -2,11 +2,25 @@
 {% block title %}Discover | Lokam{% endblock %}
 {% block content %}
 <h1>Discover</h1>
+<p><a href="{% url 'discovery:interests' %}">Choose interests</a> · <a href="{% url 'libraries:add' %}">Find something to save</a></p>
+<nav aria-label="Discovery groups">
+  <a href="{% url 'discovery:discover' %}"{% if not rediscover %} aria-current="page"{% endif %}>Recommendations</a>
+  <a href="{% url 'discovery:discover' %}?group=rediscovery"{% if rediscover %} aria-current="page"{% endif %}>Rediscover saved items</a>
+</nav>
 <form method="get">
+  {% if rediscover %}
+  <input type="hidden" name="group" value="rediscovery">
+  {% else %}
   <label for="discover-category">Category</label>
   <select id="discover-category" name="category">
     <option value="">All categories</option>
     {% for value,label in categories %}<option value="{{ value }}"{% if value == category %} selected{% endif %}>{{ label }}</option>{% endfor %}
+  </select>
+  {% endif %}
+  <label for="discover-kind">Item type</label>
+  <select id="discover-kind" name="kind">
+    <option value="">All item types</option>
+    {% for value,label in kinds %}<option value="{{ value }}"{% if value == kind %} selected{% endif %}>{{ label }}</option>{% endfor %}
   </select>
   <button type="submit">Filter</button>
 </form>
@@ -32,8 +46,20 @@
       </li>
     {% endfor %}
   </ul>
-{% elif not related_collections %}
+{% elif not related_collections and not curated and not rediscover %}
   <p>No related discoveries are available yet. <a href="{% url 'libraries:add' %}">Find something to save</a> or <a href="{% url 'catalogue:browse' %}">browse the catalogue</a>.</p>
+{% endif %}
+{% if curated %}
+  <h2>Explore the catalogue</h2>
+  <ul>{% for item in curated %}<li><a href="{% url 'catalogue:detail' item.public_id %}">{{ item.title }}</a></li>{% endfor %}</ul>
+{% endif %}
+{% if rediscover %}
+  <h2>Rediscover your saved items</h2>
+  {% if rediscovery %}
+    <ul>{% for saved in rediscovery %}<li><a href="{% url 'libraries:edit' saved.public_id %}">{{ saved.item.title }}</a></li>{% endfor %}</ul>
+  {% else %}
+    <p>No saved items match this filter.</p>
+  {% endif %}
 {% endif %}
 {% if related_collections %}
   <h2>{% if category == "collections" %}Public collections{% else %}Related collections{% endif %}</h2>

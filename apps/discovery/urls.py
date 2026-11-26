@@ -3,4 +3,7 @@ from django.urls import path
 from . import views
 
 app_name = "discovery"
-urlpatterns = [path("", views.discover, name="discover")]
+urlpatterns = [
+    path("", views.discover, name="discover"),
+    path("interests/", views.interests, name="interests"),
+]

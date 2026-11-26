@@ -3,6 +3,9 @@
 {% block content %}
 <h1>A world of your own.</h1>
 <p>Lokam is a personal website for the things you find interesting, from books and films to local history, music and places.</p>
+{% if request.user.is_authenticated %}
+  <p><a href="{% url 'discovery:interests' %}">Choose interests</a> or <a href="{% url 'libraries:add' %}">find something to save</a>.</p>
+{% endif %}
 
 <section id="how-it-works" aria-labelledby="discovery-title">
   <h2 id="discovery-title">Follow an interest across subjects</h2>

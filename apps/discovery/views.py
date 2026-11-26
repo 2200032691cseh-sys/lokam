@@ -1,20 +1,47 @@
 from django.contrib.auth.decorators import login_required
-from django.shortcuts import render
+from django.core.exceptions import ValidationError
+from django.shortcuts import redirect, render
 from django.views.decorators.cache import never_cache
-from django.views.decorators.http import require_safe
+from django.views.decorators.http import require_http_methods, require_safe
 
 from apps.catalogue.models import ItemKind
 from apps.catalogue.services import public_items
 from apps.collections.services import related_collections, shared_collections
+from apps.libraries.services import available_items
 
 from .categories import CATEGORIES
+from .preferences import InterestForm, replace_themes, theme_preferences
 from .services import recommend
+
+
+@never_cache
+@login_required
+@require_http_methods(["GET", "POST"])
+def interests(request):
+    selected = theme_preferences(request.user).values_list("subject_id", flat=True)
+    form = InterestForm(
+        request.POST if request.method == "POST" else None,
+        selected=selected,
+        initial={"themes": list(selected)},
+    )
+    if form.is_valid():
+        try:
+            replace_themes(request.user, form.cleaned_data["themes"])
+        except ValidationError as exc:
+            form.add_error("themes", exc)
+        else:
+            return redirect("discovery:discover")
+    response = render(request, "discovery/interests.html", {"form": form})
+    # Preserve the same-origin POST Origin header for browser CSRF checks.
+    response.headers["Referrer-Policy"] = "same-origin"
+    return response
 
 
 @never_cache
 @login_required
 @require_safe
 def discover(request):
+    rediscover = request.GET.get("group") == "rediscovery"
     kind = request.GET.get("kind", "")
     if kind not in ItemKind.values:
         kind = ""
@@ -35,15 +62,40 @@ def discover(request):
             .exclude(owner=request.user)
             .order_by("title", "pk")
         )
+    recommendations = (
+        [] if rediscover else recommend(request.user, kind=kind, category=category)
+    )
+    rediscovery = curated = ()
+    saved = request.user.saved_items.filter(item__in=available_items(request.user))
+    if kind:
+        saved = saved.filter(item__kind=kind)
+    if rediscover:
+        rediscovery = list(
+            saved.select_related("item").order_by(
+                "-favourite", "item__title_key", "pk"
+            )[:6]
+        )
+    elif not category and not recommendations and not saved.exists():
+        starters = public_items().filter(
+            sources__show_credit=True, sources__fields__contains=["title"]
+        )
+        if kind:
+            starters = starters.filter(kind=kind)
+        curated = starters.order_by("title_key", "pk").distinct()[:6]
     return render(
         request,
         "discovery/discover.html",
         {
-            "recommendations": recommend(request.user, kind=kind, category=category),
+            "recommendations": recommendations,
+            "rediscover": rediscover,
+            "rediscovery": rediscovery,
+            "curated": curated,
             "category": category,
+            "kind": kind,
+            "kinds": ItemKind.choices,
             "categories": [(key, value[0]) for key, value in CATEGORIES.items()],
             "related_collections": collections[:8]
-            if category in {"", "collections"}
+            if not rediscover and category in {"", "collections"}
             else (),
         },
     )

@@ -33,6 +33,7 @@ The [task index](../tasks/README.md) maps all 69 tasks to the original brief. Th
 | Semantic retrieval (§8.5, §13) | test_lok_043 covers public catalogue versions, database constraints, lexical fallback, and opt-in exact pgvector retrieval and cancellation. |
 | Ranking and diversity (§8.6) | test_lok_044 covers stable and bounded mixed results, creator and kind caps, scoped filters, aliases, exploration and preference isolation. |
 | Recommendation explanations (§8.7, §18) | test_lok_045 verifies two directional catalogue citations and loss of both paths upon withdrawal. |
-| Pending requirements | LOK-046–069 list the required checks and dependencies. |
+| Onboarding and Discover (§6–8) | test_lok_046 covers optional themes, public eligibility, duplicate prevention, scoped filters, owner-only rediscovery and keyboard submission without JavaScript. |
+| Pending requirements | LOK-047–069 list the required checks and dependencies. |
 
 Passing these checks establishes the behaviours they exercise. The default suite skips opt-in live-provider tests.

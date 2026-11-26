@@ -49,6 +49,7 @@
 | LOK-043 | Complete locally | Verified offline ONNX precomputation, version constraints, exact pgvector, timeout and lexical fallback. The flag defaults off. |
 | LOK-044 | Complete locally | Verified normalized ranking, repeated evidence, creator and kind caps, and a sourced exploration slot. |
 | LOK-045 | Complete locally | Verified distinct labels, direct and two-hop source explanations, and withdrawal of factual paths. |
+| LOK-046 | Complete locally | Verified optional themes, public cold-start titles, filtered recommendations and owner-only Rediscovery. |
 
 LOK-017 tests the architecture end to end with one user. LOK-058 is optional. LOK-067 is private beta and LOK-068 is the public launch gate.
 
