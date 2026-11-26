@@ -1,0 +1,19 @@
+{% if statistics %}
+  <p>Detailed tables show up to 12 labels each.</p>
+  {% for section in statistics %}
+    <table class="interest-statistics">
+      <caption>
+        <strong>{{ section.title }}</strong>
+        <span>{{ section.description }}</span>
+      </caption>
+      <thead><tr><th scope="col">Interest</th><th scope="col">Count</th></tr></thead>
+      <tbody>
+        {% for label, count in section.rows %}
+          <tr><th scope="row">{{ label }}</th><td>{{ count }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% endfor %}
+{% else %}
+  <p>There are no visible saves to summarize yet.</p>
+{% endif %}

@@ -15,6 +15,7 @@ from django.views.decorators.http import (
 from apps.catalogue.models import ItemKind
 from apps.collections.services import visible_bucket_list, visible_collections
 from apps.core.policies import viewer_owns
+from apps.discovery.statistics import interest_statistics
 from apps.libraries.forms import FavouritesFilterForm, LibraryFilterForm
 from apps.libraries.services import (
     PAGE_KINDS,
@@ -75,6 +76,7 @@ def website(request, username, page=PageKey.HOME):
     memory_page = None
     collection_page = None
     bucket_page = None
+    statistics = None
     if current.key in PAGE_KINDS:
         rows = page_items(profile, viewer, current)
         if kind := FILTERABLE_PAGES.get(current.key):
@@ -114,6 +116,8 @@ def website(request, username, page=PageKey.HOME):
         bucket_page = Paginator(visible_bucket_list(profile, viewer), 24).get_page(
             request.GET.get("page")
         )
+    if current.key == PageKey.STATISTICS:
+        statistics = interest_statistics(profile, viewer)
     return render(
         request,
         "profiles/site.html",
@@ -128,6 +132,7 @@ def website(request, username, page=PageKey.HOME):
             "memory_page": memory_page,
             "collection_page": collection_page,
             "bucket_page": bucket_page,
+            "statistics": statistics,
             **(home_features(profile, viewer) if current.key == PageKey.HOME else {}),
         },
     )

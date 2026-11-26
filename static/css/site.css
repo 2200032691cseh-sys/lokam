@@ -71,3 +71,22 @@ button { cursor: pointer; }
   background: #e7e9e5;
   margin-block: 0.75rem;
 }
+.interest-statistics {
+  inline-size: 100%;
+  border-collapse: collapse;
+  margin-block: 1.5rem;
+}
+
+.interest-statistics caption {
+  text-align: start;
+}
+
+.interest-statistics caption span {
+  display: block;
+}
+
+.interest-statistics :is(th, td) {
+  text-align: start;
+  padding: 0.375rem;
+  border-block-end: 1px solid currentColor;
+}

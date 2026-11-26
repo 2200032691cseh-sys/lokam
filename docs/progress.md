@@ -1,5 +1,18 @@
 # Verified development progress
 
+## LOK-037 Statistics
+
+Completed descriptive, authorization-scoped interest tables. Each table
+explains its source. Creator and relationship counts deduplicate multiple
+credits or evidence for the same visible record.
+
+The standard suite passed 71 tests with 21 opt-in cases skipped. Both
+focused cases passed with Edge enabled, including accessible counts and
+reflow. Documentation, Ruff, mypy, boundary, secrets, Django and migration
+drift checks passed locally.
+
+Resume with [LOK-038 Personal Timeline](../tasks/LOK-038-personal-timeline.md).
+
 ## LOK-036 Lifetime Bucket List
 
 Completed ordered custom and catalogue aspirations, optional fulfilment, and
@@ -9,8 +22,6 @@ and withdrawn canonical targets disappear on the next request.
 The standard suite passed 70 tests with 20 opt-in cases skipped. Two focused
 cases passed with Edge enabled. Local documentation, Ruff, typing,
 boundaries, secret scanning, Django and migration drift checks passed.
-
-Resume with [LOK-037 Statistics](../tasks/LOK-037-statistics.md).
 
 ## LOK-035 Favourites
 

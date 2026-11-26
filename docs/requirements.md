@@ -687,6 +687,10 @@ Explain how each insight was derived.
 
 Do not infer intelligence, personality, productivity, social status or personal worth.
 
+LOK-037 provides descriptive tables of eligible saves, catalogue tags,
+credited creators and reviewed links. Each table states how its counts were
+derived. Visitor counts use current item and originating-page visibility.
+
 ## 5.20 Personal Timeline
 
 A manually curated representation of life chapters and interests.
