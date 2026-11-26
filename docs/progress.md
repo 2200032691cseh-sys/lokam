@@ -1,5 +1,21 @@
 # Verified development progress
 
+## LOK-040 Global Multilingual Search
+
+Completed exact identifier and title search, prefix ordering, trigrams,
+full-text and Telugu substring search. Results and suggestions apply
+current catalogue, library, profile or collection access. Provider
+fallback requires an explicit action.
+
+The standard suite passed 78 tests with 23 opt-in cases skipped. Four
+focused cases passed with Edge enabled. PostgreSQL EXPLAIN showed both
+title indexes on an analyzed 20,001-item fixture with flushed pending
+index entries. Staging latency remains unverified. Local documentation,
+lint, formatting, typing, boundaries, secrets, Django and migration
+drift checks passed.
+
+Resume with [LOK-041 Full Candidate Sources](../tasks/LOK-041-full-candidate-sources.md).
+
 ## LOK-039 Entity Deduplication and Merges
 
 Completed staff-reviewed secondary matching, transactional dry runs,
@@ -13,8 +29,6 @@ Tests exercised dry-run rollback, same-namespace conflicts, rewritten
 editions, saves and graph evidence, and two concurrent merge requests.
 Documentation, lint, format, typing, boundaries, secret scanning, Django
 and migration drift checks passed.
-
-Resume with [LOK-040 Global Multilingual Search](../tasks/LOK-040-global-multilingual-search.md).
 
 ## LOK-038 Personal Timeline
 

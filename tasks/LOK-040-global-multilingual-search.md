@@ -1,6 +1,6 @@
 # LOK-040 Global multilingual search
 
-**Status** Planned. Architecture and task authorization required before implementation.
+**Status** Complete locally. See [progress](../docs/progress.md) for verification.
 
 ## Problem being solved
 
@@ -37,6 +37,10 @@ apps/search/, templates/platform/search.html. Add task-specific verification in 
 ## Database changes
 
 Add or revise pg_trgm and normalized search keys/indexes using the [schema contract](../docs/database.md). Verify constraints against PostgreSQL.
+
+The migration installs trusted pg_trgm before adding indexes. The migration
+role needs CREATE privilege on the database if the extension is absent.
+Runtime queries use the existing Unicode-normalized keys.
 
 ## Implementation instructions
 

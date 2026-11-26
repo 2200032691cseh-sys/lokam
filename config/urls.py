@@ -12,6 +12,7 @@ urlpatterns = [
     path("memories/", include("apps.memories.urls")),
     path("timeline/", include("apps.timeline.urls")),
     path("discover/", include("apps.discovery.urls")),
+    path("search/", include("apps.search.urls")),
     path("images/", include("apps.media.urls")),
     path(
         "", TemplateView.as_view(template_name="platform/landing.html"), name="landing"

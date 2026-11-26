@@ -9,3 +9,21 @@ Generate bounded pools from verified graph paths (two hops initially), metadata 
 Authorize before candidate selection and again before reading evidence. Explain via the strongest eligible reason, with verified predicates for facts and qualified language for similarity. Reset clears selections, feedback and snapshots, with a choice to start fresh or rebuild from current saves. Group Discover by domain, subject, history, culture, geography and exploratory themes with finite pages and filters.
 
 Compare multilingual-e5-small on CPU against graph/lexical baseline. Precompute canonical embeddings once per model/content version outside requests; use exact pgvector first and ANN only after measurement. Never embed private notes. Measure precision, cross-domain recall, diversity, coverage, attribution correctness, RAM and latency with English/Telugu, sparse, ambiguous, conflicting, missing data and outage fixtures. Require zero leaked evidence and zero falsely factual explanations. Keep collaborative filtering out of the initial architecture.
+
+## Multilingual lexical search
+
+The global search uses normalized Unicode keys, exact provider identifiers,
+prefix rank, substring fallback, PostgreSQL simple full-text search and
+trigrams. Aliases, public creators and controlled tags contribute separate
+candidate queries. Telugu substring fixtures remain searchable when word
+tokenization is incomplete. Catalogue, personal library, public profile
+and shared collection scopes apply their current access rules before
+ranking, pagination and suggestions. Provider fallback requires a separate
+user action.
+
+The local PostgreSQL EXPLAIN test uses 20,001 catalogue titles, populated
+indexes and refreshed table statistics. At that scale the search query uses
+both the title full-text index and title trigram index. Smaller data can
+produce a sequential plan. Staging latency and dataset coverage remain
+separate verification tasks. [PostgreSQL trigram indexes](https://www.postgresql.org/docs/17/pgtrgm.html)
+[Django full-text search](https://docs.djangoproject.com/en/5.2/ref/contrib/postgres/search/)

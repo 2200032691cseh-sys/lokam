@@ -2,6 +2,8 @@ import unicodedata
 import uuid
 
 from django.conf import settings
+from django.contrib.postgres.indexes import GinIndex
+from django.contrib.postgres.search import SearchVector
 from django.core.exceptions import ValidationError
 from django.db import models
 from django.db.models import Q
@@ -76,11 +78,20 @@ class CatalogueItem(models.Model):
 
     class Meta:
         indexes = [
+            GinIndex(
+                fields=["title_key"],
+                opclasses=["gin_trgm_ops"],
+                name="catalogue_title_trgm_idx",
+            ),
+            GinIndex(
+                SearchVector("title_key", config="simple"),
+                name="catalogue_title_fts_idx",
+            ),
             models.Index(
                 fields=["title_key", "id"],
                 name="catalogue_public_title_idx",
                 condition=models.Q(is_public=True, owner__isnull=True),
-            )
+            ),
         ]
         constraints = [
             models.CheckConstraint(
@@ -135,6 +146,13 @@ class CatalogueAlias(models.Model):
     language = models.CharField(max_length=24, blank=True)
 
     class Meta:
+        indexes = [
+            GinIndex(
+                fields=["title_key"],
+                opclasses=["gin_trgm_ops"],
+                name="catalogue_alias_trgm_idx",
+            )
+        ]
         constraints = [
             models.UniqueConstraint(
                 fields=["item", "language", "title_key"], name="catalogue_unique_alias"
@@ -492,6 +510,13 @@ class VocabularyTerm(models.Model):
     key = models.CharField(max_length=480, editable=False)
 
     class Meta:
+        indexes = [
+            GinIndex(
+                fields=["key"],
+                opclasses=["gin_trgm_ops"],
+                name="catalogue_term_trgm_idx",
+            )
+        ]
         ordering = ["kind", "label", "pk"]
         constraints = [
             models.UniqueConstraint(
