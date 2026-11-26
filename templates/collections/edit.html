@@ -1,0 +1,54 @@
+{% extends "platform/base.html" %}
+{% block title %}{% if collection.pk %}{{ collection.title }}{% else %}New collection{% endif %} | Lokam{% endblock %}
+{% block content %}
+<h1>{% if collection.pk %}Edit collection{% else %}New collection{% endif %}</h1>
+<p><a href="{% url 'collections:index' %}">Collections and bookmarks</a></p>
+{% if collection.pk %}<p><a href="{% url 'collections:detail' collection.public_id %}">View collection</a></p>{% endif %}
+<form method="post" {% if collection.pk %}action="{% url 'collections:edit' collection.public_id %}"{% endif %}>
+  {% csrf_token %}{% include "components/form_fields.html" %}
+  <button>Save collection</button>
+</form>
+{% if collection.pk %}
+  <h2>Add public catalogue items</h2>
+  <form method="get" action="{% url 'collections:edit' collection.public_id %}">
+    {% include "components/form_fields.html" with form=search_form %}
+    <button>Search catalogue</button>
+  </form>
+  {% if search_form.is_bound and not search_form.errors %}
+    <ul>
+    {% for item in matches %}
+      <li>
+        <form method="post" action="{% url 'collections:add-entry' collection.public_id %}">
+          {% csrf_token %}
+          <input type="hidden" name="catalogue_id" value="{{ item.public_id }}">
+          <button>Add {{ item.title }}</button> <small>{{ item.get_kind_display }}</small>
+        </form>
+      </li>
+    {% empty %}<li>No public items found.</li>{% endfor %}
+    </ul>
+  {% endif %}
+  <h2>Add private saved items</h2>
+  <p>Only you can see saved-item entries. To share an item, add it from the public catalogue.</p>
+  <form method="post" action="{% url 'collections:add-entry' collection.public_id %}">
+    {% csrf_token %}{% include "components/form_fields.html" with form=entry_form %}
+    <button>Add saved item</button>
+  </form>
+  <h2>Organize items</h2>
+  <ol>
+    {% for entry in entries %}
+      <li>
+        <p>{% if entry.catalogue_item %}{{ entry.catalogue_item.title }}{% else %}{{ entry.saved_item.item.title }} · Private saved item{% endif %}</p>
+        <form method="post" action="{% url 'collections:change-entry' collection.public_id entry.pk %}">
+          {% csrf_token %}
+          {% if not forloop.first %}<button name="action" value="up">Move up</button>{% endif %}
+          {% if not forloop.last %}<button name="action" value="down">Move down</button>{% endif %}
+          <button name="action" value="delete">Remove item</button>
+        </form>
+      </li>
+    {% empty %}<li>No items yet.</li>{% endfor %}
+  </ol>
+  <form method="post" action="{% url 'collections:edit' collection.public_id %}">
+    {% csrf_token %}<button name="action" value="delete">Delete collection</button>
+  </form>
+{% endif %}
+{% endblock %}

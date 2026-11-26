@@ -1,5 +1,20 @@
 # Verified development progress
 
+## LOK-034 Cross-domain Collections
+
+Completed ordered collection editing, covers, public preview, bookmarks and
+related discovery. Public pages show explicitly selected canonical entries.
+Personal save references remain owner-only. Existing travel collections
+retain their private workflow.
+
+The standard suite passed 68 tests with 18 opt-in cases skipped. Three
+focused cases passed with Edge enabled, including reauthorization for
+bookmarks, discovery and covers, ordered display and no-script keyboard
+reflow. Local documentation, Ruff, typing, boundaries, secrets, Django and
+migration drift checks passed.
+
+Resume with [LOK-035 Favourites](../tasks/LOK-035-favourites.md).
+
 ## LOK-033 Photography & Memories
 
 Completed private albums, editable photo captions and descriptions, manual
@@ -13,8 +28,6 @@ focused cases passed with Edge enabled, covering media processing and
 download, edits, deletion, revocation and no-script reflow. Local
 documentation, lint, format, type, boundary, secret, Django and migration
 drift checks passed.
-
-Resume with [LOK-034 Cross-domain Collections](../tasks/LOK-034-cross-domain-collections.md).
 
 ## LOK-032 Learning & Exploration
 

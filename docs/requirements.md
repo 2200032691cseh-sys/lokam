@@ -623,6 +623,12 @@ Support:
 
 Example collection: Renaissance Florence, containing books, television shows, historical figures, cultural subjects and travel destinations.
 
+LOK-034 adds an ordered cross-domain editor, cover images, explicit
+visibility, a public preview and reauthorized bookmarks. A personal saved
+entry remains owner-only. Public visitors see selected public catalogue
+entries, and cover images require a separate sharing choice. Related
+collections share public catalogue items.
+
 ## 5.17 Favourites
 
 Provide a unified view of explicitly favourited content across all domains.

@@ -1,6 +1,6 @@
 # LOK-034 Cross-domain collections
 
-**Status** Planned. Architecture and task authorization required before implementation.
+**Status** Complete locally. See [progress](../docs/progress.md) for verification.
 
 ## Problem being solved
 
@@ -37,6 +37,10 @@ apps/collections/, templates/profiles/collections.html. Add task-specific verifi
 ## Database changes
 
 Add or revise Collection, ordered entries and Bookmark using the [schema contract](../docs/database.md). Verify constraints against PostgreSQL.
+
+Existing travel collections remain private. General collections accept
+either an owner-scoped save or a public catalogue item per position. Entry
+position is unique within a collection and moves lock the collection row.
 
 ## Implementation instructions
 

@@ -1,8 +1,10 @@
 from django import forms
 
-from apps.catalogue.models import ItemKind
+from apps.catalogue.models import ItemKind, normalize_name
+from apps.catalogue.services import public_items
 from apps.libraries.models import UserItem
 from apps.libraries.services import available_items
+from apps.media.models import AssetState, MediaAsset
 
 from .models import Collection
 
@@ -10,6 +12,73 @@ from .models import Collection
 class DestinationChoices(forms.ModelMultipleChoiceField):
     def label_from_instance(self, saved):
         return saved.item.title
+
+
+class SavedItemChoice(forms.ModelChoiceField):
+    def label_from_instance(self, saved):
+        return saved.item.title
+
+
+class CollectionForm(forms.ModelForm):
+    class Meta:
+        model = Collection
+        fields = ["title", "description", "visibility", "cover", "share_cover"]
+        help_texts = {
+            "visibility": "Visitors also need access to your profile and Collections page.",
+            "share_cover": "Show the cover to people who can see the collection.",
+        }
+
+    def __init__(self, *args, owner, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["cover"].queryset = MediaAsset.objects.filter(
+            owner=owner, state=AssetState.READY
+        ).order_by("description", "pk")
+
+    def clean(self):
+        data = super().clean()
+        if (
+            data.get("share_cover")
+            and not data.get("cover")
+            and "cover" not in self.errors
+        ):
+            self.add_error("cover", "Choose a cover photo to share.")
+        return data
+
+
+class CollectionEntryForm(forms.Form):
+    saved_item = SavedItemChoice(
+        queryset=UserItem.objects.none(), required=False, label="Private saved item"
+    )
+    catalogue_id = forms.UUIDField(required=False, widget=forms.HiddenInput)
+
+    def __init__(self, *args, owner, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["saved_item"].queryset = (
+            UserItem.objects.filter(owner=owner, item__in=available_items(owner))
+            .select_related("item")
+            .order_by("item__title_key", "pk")
+        )
+
+    def clean(self):
+        data = super().clean()
+        if self.errors:
+            return data
+        saved, identifier = data.get("saved_item"), data.get("catalogue_id")
+        if bool(saved) == bool(identifier):
+            self.add_error("saved_item", "Select one saved or public catalogue item.")
+        elif identifier:
+            item = public_items().filter(public_id=identifier).first()
+            if item is None:
+                self.add_error("saved_item", "The catalogue item is unavailable.")
+            data["catalogue_item"] = item
+        return data
+
+
+class CatalogueSearchForm(forms.Form):
+    query = forms.CharField(label="Find a public catalogue item", max_length=120)
+
+    def clean_query(self):
+        return normalize_name(self.cleaned_data["query"])
 
 
 class TravelCollectionForm(forms.ModelForm):

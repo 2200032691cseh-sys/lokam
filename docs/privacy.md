@@ -12,6 +12,11 @@ memory. Its photos also require the memory's photo-sharing opt-in and a
 ready asset owned by the same account. Linked personal saves remain visible
 only to the owner. Detaching a photo preserves the underlying library asset.
 
+Public collections require a visible profile, enabled public Collections
+page and public collection. Only explicit canonical entries appear to
+visitors. A cover also needs its own opt-in and a ready asset owned by the
+collection owner. Bookmarks and related collections reauthorize at read time.
+
 Default every personal object to private. Owners explicitly publish and preview Public or Approved followers visibility. Compose access across profile, origin page, container, record and rendered dependencies. A public collection can show a separately selected canonical item without exposing a private save. Disabled routes and their derived snippets stay hidden. Centralize scoped queries and action policies; apply them before counts, media reads, snippets, recommendations, export creation/download and conversational retrieval. Generic not-found responses reduce existence leaks. Moderators receive scoped case evidence. Admin access is purpose-scoped and audited.
 
 Block in either direction suppresses the other member's personal surfaces and cancels follows/requests. Serialize pair changes, check current access and invalidate derivative caches. Signed-out visitors to universally public pages cannot be identified as a blocked account. Use private no-store for revocable material and an authorization-checked media endpoint without persistent bearer URLs. Admit third-party links/media based on reviewed IP/referrer handling. Account deletion revokes access, jobs and media; see recovery for backup replay.

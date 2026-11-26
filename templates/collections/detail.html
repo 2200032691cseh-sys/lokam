@@ -1,0 +1,36 @@
+{% extends "platform/base.html" %}
+{% block title %}{{ collection.title }} | Lokam{% endblock %}
+{% block content %}
+<h1>{{ collection.title }}</h1>
+<p><a href="{% url 'profiles:page' collection.owner.username 'collections' %}{% if preview %}?preview=public{% endif %}">{{ collection.owner.username }}’s collections</a></p>
+{% if owner %}
+  <p><a href="{% url 'collections:edit' collection.public_id %}">Edit collection</a>
+    {% if collection.visibility == "public" %} · <a href="{% url 'collections:detail' collection.public_id %}?preview=public">Public preview</a>{% endif %}</p>
+{% endif %}
+{% if cover %}
+  <figure class="catalogue-artwork">
+    <img src="{% url 'collections:cover' collection.public_id %}{% if preview %}?preview=public{% endif %}" alt="{{ cover.description }}" width="{{ cover.variants.small.width }}" height="{{ cover.variants.small.height }}">
+  </figure>
+{% endif %}
+{% if collection.description %}{{ collection.description|linebreaks }}{% endif %}
+{% if can_bookmark %}
+  <form method="post" action="{% url 'collections:bookmark' collection.public_id %}">
+    {% csrf_token %}
+    {% if bookmarked %}<button name="action" value="remove">Remove bookmark</button>{% else %}<button name="action" value="add">Bookmark collection</button>{% endif %}
+  </form>
+{% endif %}
+<h2>Items</h2>
+<ol>
+  {% for entry in page_obj %}
+    <li>
+      {% if entry.catalogue_item %}<a href="{% url 'catalogue:detail' entry.catalogue_item.public_id %}">{{ entry.catalogue_item.title }}</a>
+      {% else %}<a href="{% url 'libraries:edit' entry.saved_item.public_id %}">{{ entry.saved_item.item.title }}</a>{% endif %}
+    </li>
+  {% empty %}<li>No visible items.</li>{% endfor %}
+</ol>
+{% include "components/pagination.html" %}
+{% if related %}
+  <h2>Related collections</h2>
+  <ul>{% for other in related %}<li><a href="{% url 'collections:detail' other.public_id %}">{{ other.title }}</a></li>{% endfor %}</ul>
+{% endif %}
+{% endblock %}

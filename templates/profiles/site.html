@@ -56,6 +56,8 @@
     {% endif %}
     {% if memory_page is not None %}
       {% include "profiles/memories.html" %}
+    {% elif collection_page is not None %}
+      {% include "profiles/collections.html" %}
     {% elif item_page is not None %}
       <ul>
       {% for saved in item_page %}

@@ -23,4 +23,8 @@
 {% else %}
   <p>No related discoveries are available yet. <a href="{% url 'libraries:add' %}">Find something to save</a> or <a href="{% url 'catalogue:browse' %}">browse the catalogue</a>.</p>
 {% endif %}
+{% if related_collections %}
+  <h2>Related collections</h2>
+  <ul>{% for collection in related_collections %}<li><a href="{% url 'collections:detail' collection.public_id %}">{{ collection.title }}</a></li>{% endfor %}</ul>
+{% endif %}
 {% endblock %}

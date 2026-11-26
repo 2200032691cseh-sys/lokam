@@ -1,0 +1,18 @@
+{% extends "platform/base.html" %}
+{% block title %}Collections | Lokam{% endblock %}
+{% block content %}
+<h1>Collections</h1>
+<p><a href="{% url 'collections:new' %}">Create a collection</a></p>
+<h2>Your collections</h2>
+<ul>
+{% for collection in collections %}
+  <li><a href="{% url 'collections:edit' collection.public_id %}">{{ collection.title }}</a> · {{ collection.get_visibility_display }}</li>
+{% empty %}<li>No collections yet.</li>{% endfor %}
+</ul>
+<h2>Bookmarks</h2>
+<ul>
+{% for collection in bookmarks %}
+  <li><a href="{% url 'collections:detail' collection.public_id %}">{{ collection.title }}</a> · {{ collection.owner.username }}</li>
+{% empty %}<li>No accessible bookmarks.</li>{% endfor %}
+</ul>
+{% endblock %}
