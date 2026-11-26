@@ -35,6 +35,7 @@
 | LOK-029 | Complete locally | Verified typed stories and traditions, historical context labels, reviewed links, private notes and Edge reflow. |
 | LOK-030 | Complete locally | Verified cited concepts, reviewed recommendations, private reflections and no-script keyboard reflow. |
 | LOK-031 | Complete locally | Verified undated private experiences, memories and favourites, reviewed destination and learning links, and no-script Edge reflow. |
+| LOK-032 | Complete locally | Verified typed learning formats, private links and notes, cited discovery, URL validation and no-script Edge reflow. |
 
 LOK-017 tests the architecture end to end with one user. LOK-058 is optional. LOK-067 is private beta and LOK-068 is the public launch gate.
 

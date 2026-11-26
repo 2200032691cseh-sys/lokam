@@ -43,6 +43,10 @@
     <p>{{ item.activity.overview }}</p>
   </section>
 {% endif %}
+{% if item.kind == "learning" and item.learning_resource %}
+  {% if item.learning_resource.summary %}<p>{{ item.learning_resource.summary }}</p>{% endif %}
+  {% include "components/learning_links.html" with learning=item.learning_resource %}
+{% endif %}
 {% if item.kind == "place" and item.place.latitude is not None and item.place.longitude is not None and item.place %}
   {% include "catalogue/place_details.html" %}
 {% endif %}

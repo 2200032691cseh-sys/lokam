@@ -19,6 +19,7 @@ from .models import (
     BookAnnotation,
     FoodAnnotation,
     LanguageEntry,
+    LearningAnnotation,
     MovieAnnotation,
     MusicAnnotation,
     SaveState,
@@ -50,6 +51,7 @@ class ManualItemForm(forms.Form):
             ("Culture and Heritage", tuple(CATALOGUE_SUBTYPES["culture"].items())),
             ("Travel", tuple(CATALOGUE_SUBTYPES["place"].items())),
             ("Languages", tuple(CATALOGUE_SUBTYPES["language"].items())),
+            ("Learning and Exploration", tuple(CATALOGUE_SUBTYPES["learning"].items())),
             ("Mythology and Folklore", tuple(CATALOGUE_SUBTYPES["mythology"].items())),
             ("Philosophy and Psychology", tuple(CATALOGUE_SUBTYPES["concept"].items())),
             (
@@ -105,6 +107,7 @@ class ManualItemForm(forms.Form):
             ItemKind.MYTHOLOGY,
             ItemKind.CONCEPT,
             ItemKind.ACTIVITY,
+            ItemKind.LEARNING,
         }:
             subtype = data.get("subtype")
             if (
@@ -116,6 +119,7 @@ class ManualItemForm(forms.Form):
                     ItemKind.MYTHOLOGY,
                     ItemKind.CONCEPT,
                     ItemKind.ACTIVITY,
+                    ItemKind.LEARNING,
                 }
             ) and (
                 subtype not in CATALOGUE_SUBTYPES[kind] and "subtype" not in self.errors
@@ -185,6 +189,7 @@ class ItemSettingsForm(forms.ModelForm):
             ItemKind.LANGUAGE,
             ItemKind.CONCEPT,
             ItemKind.ACTIVITY,
+            ItemKind.LEARNING,
         }:
             self.fields.pop("rating")
         if self.instance.item.kind == ItemKind.ACTIVITY:
@@ -231,6 +236,25 @@ class LanguageEntryForm(forms.ModelForm):
                 "Enter a URL for a dictionary or learning resource. Leave it blank for words and phrases.",
             )
         return data
+
+
+class LearningAnnotationForm(forms.ModelForm):
+    resource_url = forms.URLField(
+        label="Private resource URL",
+        required=False,
+        max_length=500,
+        assume_scheme="https",
+    )
+    feed_url = forms.URLField(
+        label="Private RSS or Atom feed URL",
+        required=False,
+        max_length=500,
+        assume_scheme="https",
+    )
+
+    class Meta:
+        model = LearningAnnotation
+        fields = ["resource_url", "feed_url"]
 
 
 class FoodAnnotationForm(forms.ModelForm):
@@ -440,6 +464,17 @@ class LibraryFilterForm(forms.Form):
                 choices=[
                     ("", "All activities and experiences"),
                     *CATALOGUE_SUBTYPES["activity"].items(),
+                ],
+            )
+
+        if kind == ItemKind.LEARNING:
+            self.fields["query"].label = "Resource, subject or question"
+            self.fields["learning_type"] = forms.ChoiceField(
+                required=False,
+                label="Resource type",
+                choices=[
+                    ("", "All learning types"),
+                    *CATALOGUE_SUBTYPES["learning"].items(),
                 ],
             )
 

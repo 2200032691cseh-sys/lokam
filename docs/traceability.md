@@ -19,6 +19,7 @@ The [task index](../tasks/README.md) maps all 69 tasks to the original brief. Th
 | Mythology & Folklore (§5.11) | test_lok_029 and its browser case cover typed private entries, qualified reviewed links and no-script reflow. |
 | Philosophy & Psychology (§5.12) | test_lok_030 and its browser case cover cited concepts, reviewed work recommendations, private reflections and no-script reflow. |
 | Activities & Experiences (§5.13) | test_lok_031 and its browser case cover undated private saves, memories, reviewed destinations and resources, and keyboard reflow. |
-| Pending requirements | LOK-032–069 list the required checks and dependencies. |
+| Learning & Exploration (§5.14) | test_lok_032 and its browser case cover typed formats, URL validation, private notes and feeds, cited discovery and keyboard reflow. |
+| Pending requirements | LOK-033–069 list the required checks and dependencies. |
 
 Passing these checks establishes the behaviours they exercise. The default suite skips opt-in live-provider tests.

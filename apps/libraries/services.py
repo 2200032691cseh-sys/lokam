@@ -16,6 +16,7 @@ from apps.catalogue.models import (
     HistoricalEntity,
     ItemKind,
     Language,
+    LearningResource,
     MythologicalEntity,
     Place,
     Predicate,
@@ -165,6 +166,8 @@ def save_manual_item(
         Concept.objects.get_or_create(item=item)
     if kind == ItemKind.ACTIVITY:
         Activity.objects.get_or_create(item=item)
+    if kind == ItemKind.LEARNING:
+        LearningResource.objects.get_or_create(item=item)
     return save_item(owner, item)
 
 
@@ -206,6 +209,7 @@ def filter_saved_items(
     mythology_type=None,
     concept_type=None,
     activity_type=None,
+    learning_type=None,
 ):
     if state:
         rows = rows.filter(state=state)
@@ -220,6 +224,7 @@ def filter_saved_items(
         or mythology_type
         or concept_type
         or activity_type
+        or learning_type
     ):
         rows = rows.filter(item__subtype=subtype)
     if food_type:
@@ -233,6 +238,7 @@ def filter_saved_items(
         (mythology_type, "item__mythological_entity__tradition_name__icontains"),
         (concept_type, "item__concept__scope_note__icontains"),
         (activity_type, "item__activity__overview__icontains"),
+        (learning_type, "item__learning_resource__summary__icontains"),
     ):
         if filter_value is not None:
             return rows.filter(

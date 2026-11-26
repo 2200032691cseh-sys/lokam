@@ -571,6 +571,11 @@ Support:
 
 No deadlines, grades, study-time tracking or productivity features.
 
+LOK-032 groups formats including lectures, educational video and podcasts
+under one Learning page. Public resources use cited HTTP(S) links and the
+reviewed graph. The private library supports additional source and feed links,
+favourites and notes. Links open on demand and never execute on the server.
+
 ## 5.15 Photography & Memories
 
 Support:

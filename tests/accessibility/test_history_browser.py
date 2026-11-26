@@ -12,6 +12,7 @@ from apps.catalogue.models import (
     HistoricalEntity,
     ItemKind,
     Language,
+    LearningResource,
     MythologicalEntity,
     Place,
 )
@@ -31,6 +32,7 @@ from apps.catalogue.models import (
         pytest.param(ItemKind.MYTHOLOGY, "folktale", "Tradition", id="lok_029"),
         pytest.param(ItemKind.CONCEPT, "school", "Context", id="lok_030"),
         pytest.param(ItemKind.ACTIVITY, "outdoor", "About this activity", id="lok_031"),
+        pytest.param(ItemKind.LEARNING, "podcast", "Open resource", id="lok_032"),
         pytest.param(ItemKind.LANGUAGE, "language", "తెలుగు", id="lok_028"),
     ],
 )
@@ -59,6 +61,10 @@ def test_detail_reflows_and_supports_keyboard(live_server, kind, subtype, detail
         Concept.objects.create(item=item, scope_note="An introduction to a school.")
     elif kind == ItemKind.ACTIVITY:
         Activity.objects.create(item=item, overview="A short outdoor activity.")
+    elif kind == ItemKind.LEARNING:
+        LearningResource.objects.create(
+            item=item, resource_url="https://example.org/podcast"
+        )
     else:
         Language.objects.create(item=item, script_sample=detail)
     url = live_server.url + reverse("catalogue:detail", args=[item.public_id])

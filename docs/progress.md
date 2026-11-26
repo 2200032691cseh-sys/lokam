@@ -1,5 +1,18 @@
 # Verified development progress
 
+## LOK-032 Learning & Exploration
+
+Completed typed learning formats, cited resource and feed links, private
+links and notes, favourites and reviewed connections to other interests.
+Links are followed by the user. Server-side feed ingestion is part of the
+later candidate-source work.
+
+The standard suite passed 64 tests with 16 opt-in cases skipped. Three
+focused cases passed with Edge enabled. Documentation, Ruff, mypy, boundary,
+secret scanning, Django and migration drift checks passed locally.
+
+Resume with [LOK-033 Photography & Memories](../tasks/LOK-033-photography-and-memories.md).
+
 ## LOK-031 Activities & Experiences
 
 Completed typed activities and experiences, private memories and favourites,
@@ -10,8 +23,6 @@ The standard suite passed 62 tests with 15 opt-in cases skipped. Three
 focused cases passed with Edge enabled, including keyboard reflow without
 JavaScript. Documentation, Ruff, typing, boundaries, secret scanning,
 Django and migration drift checks passed locally.
-
-Resume with [LOK-032 Learning & Exploration](../tasks/LOK-032-learning-and-exploration.md).
 
 ## LOK-030 Philosophy & Psychology
 

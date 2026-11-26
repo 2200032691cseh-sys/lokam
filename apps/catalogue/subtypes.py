@@ -63,6 +63,18 @@ CATALOGUE_SUBTYPES: dict[str, dict[str, str]] = {
         "cultural": "Cultural experience",
         "everyday": "Everyday experience",
     },
+    "learning": {
+        "subject": "Subject",
+        "concept": "Learning concept",
+        "course": "Course",
+        "lecture": "Lecture",
+        "video": "Educational video",
+        "podcast": "Podcast",
+        "article": "Article",
+        "website": "Website",
+        "book": "Book",
+        "question": "Learning question",
+    },
     "place": {
         "country": "Country",
         "region": "Region",

@@ -21,6 +21,7 @@ from .forms import (
     FoodAnnotationForm,
     ItemSettingsForm,
     LanguageEntryForm,
+    LearningAnnotationForm,
     ManualItemForm,
     MovieAnnotationForm,
     MusicAnnotationForm,
@@ -31,6 +32,7 @@ from .models import (
     BookAnnotation,
     FoodAnnotation,
     LanguageEntry,
+    LearningAnnotation,
     MovieAnnotation,
     MusicAnnotation,
     TVAnnotation,
@@ -47,6 +49,12 @@ from .services import (
 )
 
 ANNOTATION_FORMS = {
+    ItemKind.LEARNING: (
+        LearningAnnotation,
+        LearningAnnotationForm,
+        "learning",
+        "Private learning links",
+    ),
     ItemKind.BOOK: (
         BookAnnotation,
         BookAnnotationForm,

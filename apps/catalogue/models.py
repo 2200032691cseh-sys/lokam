@@ -6,6 +6,8 @@ from django.core.exceptions import ValidationError
 from django.db import models
 from django.db.models import Q
 
+from apps.core.links import validate_web_link, web_link
+
 from .identifiers import Namespace, normalize_identifier
 from .subtypes import subtype_label
 
@@ -370,6 +372,27 @@ class Activity(models.Model):
         CatalogueItem, on_delete=models.CASCADE, related_name="activity"
     )
     overview = models.CharField(max_length=500, blank=True)
+
+
+class LearningResource(models.Model):
+    item = models.OneToOneField(
+        CatalogueItem, on_delete=models.CASCADE, related_name="learning_resource"
+    )
+    summary = models.CharField(max_length=500, blank=True)
+    resource_url = models.URLField(
+        max_length=500, blank=True, validators=[validate_web_link]
+    )
+    feed_url = models.URLField(
+        max_length=500, blank=True, validators=[validate_web_link]
+    )
+
+    @property
+    def resource_link(self):
+        return web_link(self.resource_url)
+
+    @property
+    def feed_link(self):
+        return web_link(self.feed_url)
 
 
 class Person(models.Model):

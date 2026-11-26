@@ -22,6 +22,9 @@
       {% if annotation_form.instance.recipe_link %}
         <p><a href="{{ annotation_form.instance.recipe_link }}" rel="noreferrer">Open saved recipe</a></p>
       {% endif %}
+      {% if saved.item.kind == "learning" %}
+        {% include "components/learning_links.html" with learning=annotation_form.instance %}
+      {% endif %}
     </fieldset>
   {% endif %}
   <button type="submit">Save changes</button>

@@ -5,6 +5,7 @@ from django.core.validators import MaxValueValidator, MinValueValidator, URLVali
 from django.db import models
 
 from apps.catalogue.models import CatalogueItem, ItemKind
+from apps.core.links import validate_web_link, web_link
 from apps.core.policies import Visibility
 
 
@@ -109,6 +110,26 @@ class LanguageEntry(models.Model):
                 name="libraries_language_entry_unique",
             ),
         ]
+
+
+class LearningAnnotation(models.Model):
+    saved_item = models.OneToOneField(
+        UserItem, on_delete=models.CASCADE, related_name="learning_annotation"
+    )
+    resource_url = models.URLField(
+        max_length=500, blank=True, validators=[validate_web_link]
+    )
+    feed_url = models.URLField(
+        max_length=500, blank=True, validators=[validate_web_link]
+    )
+
+    @property
+    def resource_link(self):
+        return web_link(self.resource_url)
+
+    @property
+    def feed_link(self):
+        return web_link(self.feed_url)
 
 
 class FoodAnnotation(models.Model):

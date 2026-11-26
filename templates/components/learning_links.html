@@ -1,0 +1,6 @@
+{% if learning.resource_link or learning.feed_link %}
+  <ul>
+    {% if learning.resource_link %}<li><a href="{{ learning.resource_link }}" rel="noreferrer">Open resource</a></li>{% endif %}
+    {% if learning.feed_link %}<li><a href="{{ learning.feed_link }}" rel="noreferrer">Open RSS or Atom feed</a></li>{% endif %}
+  </ul>
+{% endif %}
