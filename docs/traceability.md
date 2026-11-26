@@ -32,6 +32,7 @@ The [task index](../tasks/README.md) maps all 69 tasks to the original brief. Th
 | Embedding evaluation (§8.5, §13) | test_lok_042 covers fixture integrity, deterministic baseline and quality gates. The offline E5 runner records measured quality, latency and peak memory. |
 | Semantic retrieval (§8.5, §13) | test_lok_043 covers public catalogue versions, database constraints, lexical fallback, and opt-in exact pgvector retrieval and cancellation. |
 | Ranking and diversity (§8.6) | test_lok_044 covers stable and bounded mixed results, creator and kind caps, scoped filters, aliases, exploration and preference isolation. |
-| Pending requirements | LOK-045–069 list the required checks and dependencies. |
+| Recommendation explanations (§8.7, §18) | test_lok_045 verifies two directional catalogue citations and loss of both paths upon withdrawal. |
+| Pending requirements | LOK-046–069 list the required checks and dependencies. |
 
 Passing these checks establishes the behaviours they exercise. The default suite skips opt-in live-provider tests.

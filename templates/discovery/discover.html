@@ -16,7 +16,19 @@
       <li>
         <a href="{% url 'catalogue:detail' result.item.public_id %}">{{ result.item.title }}</a>
         <small>{{ result.item.get_kind_display }}</small>
-        <p>{{ result.reason }}{% if result.via %} · <a href="{% url 'catalogue:detail' result.via.public_id %}">View the connection</a>{% endif %}{% if result.source_url %} · <a href="{{ result.source_url }}" rel="noreferrer">Provider source</a>{% endif %}</p>
+        <p><strong>{{ result.evidence_label }}</strong> {{ result.reason }}</p>
+        {% if result.citations %}
+          <ul aria-label="Relationship evidence">
+            {% for citation in result.citations %}
+              <li>
+                {{ citation.subject }} — {{ citation.predicate }} — {{ citation.target }}
+                {% if citation.url %}<a href="{{ citation.url }}" rel="noreferrer">Source for {{ citation.subject }} and {{ citation.target }}</a>{% endif %}
+              </li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+        {% if result.via %}<p><a href="{% url 'catalogue:detail' result.via.public_id %}">View {{ result.via.title }}</a></p>{% endif %}
+        {% if result.source_url %}<p><a href="{{ result.source_url }}" rel="noreferrer">Provider source for {{ result.item.title }}</a></p>{% endif %}
       </li>
     {% endfor %}
   </ul>

@@ -1,5 +1,22 @@
 # Verified development progress
 
+## LOK-045 Explanations
+
+Discover labels reviewed relationships, catalogue credits and subjects,
+provider suggestions, computed similarities and exploration. Direct and
+two-hop recommendations show the direction and eligible citation for each
+verified relationship. Withdrawing the first source's relationship field
+removed both paths in the authenticated integration test.
+
+The focused explanation, ranking, source and graph regression run passed
+five tests and skipped two opt-in cases. The standard suite passed 89
+tests and skipped 25 opt-in cases. The existing Discover keyboard and
+reflow check passed in Edge without JavaScript at 320px and 1280px.
+Lint, format, documentation, typing, boundary, secret, Django and
+migration drift checks passed.
+
+Resume with [LOK-046 Discover and Onboarding](../tasks/LOK-046-discover-and-onboarding.md).
+
 ## LOK-044 Ranking and Diversity
 
 Applied the normalized component blend, canonical deduplication, stable
@@ -15,8 +32,6 @@ adaptation's only source described the relationship.
 The standard suite passed 88 tests and skipped 25 opt-in cases. Local
 lint, format, documentation, typing, boundary, secret, Django and migration
 drift checks passed.
-
-Resume with [LOK-045 Explanations](../tasks/LOK-045-explanations.md).
 
 ## LOK-043 Semantic Retrieval
 

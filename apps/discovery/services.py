@@ -3,11 +3,18 @@ from dataclasses import dataclass
 
 from django.conf import settings
 from django.contrib.postgres.search import TrigramSimilarity
-from django.db.models import Q
+from django.db.models import OuterRef, Q, Subquery
 
-from apps.catalogue.models import CatalogueItem, ItemPersonRole, ItemTag, Predicate
+from apps.catalogue.models import (
+    CatalogueItem,
+    ItemPersonRole,
+    ItemTag,
+    Predicate,
+    RelationshipEvidence,
+)
 from apps.catalogue.relationships import supported_public_edges
 from apps.catalogue.services import public_items
+from apps.core.links import web_link
 from apps.libraries.models import SaveState, UserItem
 
 from .categories import category_matches
@@ -27,6 +34,25 @@ TENTATIVE = {
 }
 
 
+EVIDENCE_LABELS = {
+    "relationship": "Reviewed catalogue relationship",
+    "metadata": "Catalogue subject match",
+    "creator": "Catalogue credit",
+    "provider": "Provider suggestion",
+    "semantic": "Computed description similarity",
+    "lexical": "Computed title similarity",
+    "exploration": "Explore a new subject",
+}
+
+
+@dataclass(frozen=True)
+class RelationshipCitation:
+    subject: str
+    predicate: str
+    target: str
+    url: str
+
+
 @dataclass(frozen=True)
 class Recommendation:
     item: CatalogueItem
@@ -36,6 +62,11 @@ class Recommendation:
     method: str = "relationship"
     source_url: str = ""
     preference: float = 0.0
+    citations: tuple[RelationshipCitation, ...] = ()
+
+    @property
+    def evidence_label(self):
+        return EVIDENCE_LABELS[self.method]
 
 
 def _preference(saved):
@@ -56,14 +87,39 @@ def _direct_edge(edge, seed):
         return edge.object, f"Source work for {seed.title}"
     return (
         edge.object,
-        f"Verified connection from {seed.title}: {edge.get_predicate_display()}",
+        f"Connected to {seed.title} by a verified relationship",
+    )
+
+
+def _citation(edge):
+    return RelationshipCitation(
+        edge.subject.title,
+        edge.get_predicate_display(),
+        edge.object.title,
+        web_link(edge.citation_url),
     )
 
 
 def _edges(start):
+    evidence = (
+        RelationshipEvidence.objects.filter(
+            edge_id=OuterRef("pk"),
+            source__item__in=public_items(),
+            source__show_credit=True,
+            source__fields__contains=["relationship"],
+        )
+        .filter(
+            Q(source__item_id=OuterRef("subject_id"))
+            | Q(source__item_id=OuterRef("object_id"))
+        )
+        .order_by("pk")
+        .values("source__source_url")[:1]
+    )
     return (
         supported_public_edges()
         .filter(Q(subject_id__in=start) | Q(object_id__in=start))
+        .annotate(citation_url=Subquery(evidence))
+        .filter(citation_url__isnull=False)
         .select_related("subject", "object")
         .order_by("id")[:EDGE_LIMIT]
     )
@@ -78,17 +134,20 @@ def _graph_candidates(seeds):
             seed = seeds[seed_id]
             item, reason = _direct_edge(edge, seed.item)
             score = _preference(seed)
-            yield Recommendation(item, 1.0, reason, preference=score)
+            citation = _citation(edge)
+            yield Recommendation(
+                item, 1.0, reason, preference=score, citations=(citation,)
+            )
             if item.pk not in seeds and (
                 item.pk not in first_hops or first_hops[item.pk][1] < score
             ):
-                first_hops[item.pk] = (seed, score)
+                first_hops[item.pk] = (seed, score, citation)
 
     for edge in _edges(first_hops):
         for node in (edge.subject, edge.object):
             if node.pk not in first_hops:
                 continue
-            seed, score = first_hops[node.pk]
+            seed, score, citation = first_hops[node.pk]
             item = edge.object if edge.subject_id == node.pk else edge.subject
             yield Recommendation(
                 item,
@@ -96,6 +155,7 @@ def _graph_candidates(seeds):
                 f"Connected to {seed.item.title} through {node.title}",
                 node,
                 preference=score,
+                citations=(citation, _citation(edge)),
             )
 
 
@@ -181,7 +241,7 @@ def _provider_candidates(seeds):
             1.0,
             f"{suggestion.source.get_provider_display()} suggests this alongside {seed.item.title}",
             method="provider",
-            source_url=suggestion.source.source_url,
+            source_url=web_link(suggestion.source.source_url),
             preference=_preference(seed),
         )
 
@@ -216,7 +276,7 @@ def _semantic_candidates(seeds, library, kind):
             yield Recommendation(
                 match.item,
                 1 - match.distance,
-                "Similar public catalogue descriptions",
+                "The public catalogue descriptions may cover similar subjects",
                 method="semantic",
             )
         return
@@ -230,7 +290,10 @@ def _semantic_candidates(seeds, library, kind):
         .order_by("-similarity", "title_key", "pk")[:RESULT_LIMIT]
     ):
         yield Recommendation(
-            item, item.similarity, "Similar catalogue title", method="lexical"
+            item,
+            item.similarity,
+            "The catalogue titles use similar wording",
+            method="lexical",
         )
 
 

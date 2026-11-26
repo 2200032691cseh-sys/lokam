@@ -125,3 +125,13 @@ an unfamiliar kind with publicly credited title evidence. A single author,
 director, writer, creator or composer can be credited on at most three results.
 Explicit kind and category filters preserve the requested scope and retain
 the creator cap.
+
+## Explanations and sources
+
+Discover labels reviewed paths, catalogue subjects and credits, provider
+suggestions, computed similarities and exploration. A reviewed relationship
+needs current public endpoints and a publicly credited source that still
+covers the relationship. Each hop shows its directional catalogue predicate
+and a source link when the URL is usable. The provider link uses its own
+label. Revoking an edge or its eligible source removes the corresponding
+explanation from subsequent requests.
