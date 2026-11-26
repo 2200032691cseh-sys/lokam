@@ -24,7 +24,7 @@ from apps.catalogue.models import (
 )
 from apps.catalogue.relationships import supported_public_edges
 from apps.catalogue.services import public_items
-from apps.core.policies import access_filter
+from apps.core.policies import access_filter, viewer_owns
 from apps.integrations.adapters import MUSIC_ENDPOINTS, Candidate
 from apps.integrations.persistence import import_candidate
 from apps.profiles.models import PageKey
@@ -178,15 +178,35 @@ def page_kind_filter(key):
     return eligible
 
 
+def visible_origin_items(profile, viewer):
+    eligible = Q(pk__in=[])
+    for key in visible_pages(profile, viewer).values_list("key", flat=True):
+        eligible |= page_kind_filter(key)
+    return eligible
+
+
+def profile_saves(profile, viewer):
+    return UserItem.objects.filter(
+        access_filter(viewer, owner_field="owner_id"),
+        owner_id=profile.user_id,
+        item__in=available_items(viewer),
+    )
+
+
+def favourites(profile, viewer):
+    rows = profile_saves(profile, viewer).filter(favourite=True).select_related("item")
+    if not viewer_owns(viewer, profile.user_id):
+        rows = rows.filter(visible_origin_items(profile, viewer))
+    return rows
+
+
 def page_items(profile, viewer, page):
     relations = ("item", "item__place") if page.key == PageKey.TRAVEL else ("item",)
     return (
-        UserItem.objects.select_related(*relations)
+        profile_saves(profile, viewer)
+        .select_related(*relations)
         .filter(
-            access_filter(viewer, owner_field="owner_id"),
             page_kind_filter(page.key),
-            owner_id=profile.user_id,
-            item__in=available_items(viewer),
             owner__profile__pages__in=visible_pages(
                 profile, viewer, include_disabled_for_owner=True
             ).filter(pk=page.pk),

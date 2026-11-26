@@ -1,12 +1,9 @@
 from django.db.models import Q
 
 from apps.catalogue.relationships import supported_public_edges
-from apps.core.policies import access_filter, viewer_owns
-from apps.libraries.models import UserItem
-from apps.libraries.services import available_items, page_kind_filter
+from apps.core.policies import viewer_owns
+from apps.libraries.services import profile_saves, visible_origin_items
 from apps.media.models import AssetState
-
-from .services import visible_pages
 
 
 def visible_avatar(profile, viewer):
@@ -21,23 +18,21 @@ def visible_avatar(profile, viewer):
     return None
 
 
-def home_features(profile, viewer):
-    page_keys = visible_pages(profile, viewer).values_list("key", flat=True)
-    eligible = Q(pk__in=[])
-    for key in page_keys:
-        eligible |= page_kind_filter(key)
-    favourites = list(
-        UserItem.objects.select_related("item")
+def home_favourites(profile, viewer):
+    return (
+        profile_saves(profile, viewer)
+        .select_related("item")
         .filter(
-            access_filter(viewer, owner_field="owner_id"),
-            eligible,
-            owner_id=profile.user_id,
+            visible_origin_items(profile, viewer),
             favourite=True,
             feature_on_home=True,
-            item__in=available_items(viewer),
         )
         .order_by("item__title_key", "pk")[:8]
     )
+
+
+def home_features(profile, viewer):
+    favourites = list(home_favourites(profile, viewer))
     featured_ids = {saved.item_id for saved in favourites}
     edges = (
         supported_public_edges()

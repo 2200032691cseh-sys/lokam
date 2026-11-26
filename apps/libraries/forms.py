@@ -355,6 +355,23 @@ class MusicAnnotationForm(forms.ModelForm):
         widgets = {"personal_associations": forms.Textarea(attrs={"rows": 3})}
 
 
+class FavouritesFilterForm(forms.Form):
+    kind = forms.ChoiceField(
+        label="Type", required=False, choices=[("", "All types"), *ItemKind.choices]
+    )
+    query = forms.CharField(label="Title", max_length=120, required=False)
+    featured = forms.BooleanField(label="Selected for Home only", required=False)
+    order = forms.ChoiceField(
+        label="Organize by",
+        choices=[("title", "Title"), ("type", "Type, then title")],
+        required=False,
+    )
+
+    def clean_query(self):
+        query = self.cleaned_data["query"]
+        return normalize_name(query) if query else ""
+
+
 class LibraryFilterForm(forms.Form):
     state = forms.ChoiceField(required=False, label="Status")
     query = forms.CharField(

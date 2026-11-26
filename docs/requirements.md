@@ -637,6 +637,11 @@ Support filtering, organization, selected home-page favourites and recommendatio
 
 No mandatory rankings.
 
+LOK-035 lists explicit favourites across domains. The page supports title
+and type filters, alphabetical organization and a filter for items currently
+featured on Home. The visitor view respects the visibility of the favourite,
+its originating domain page and the Favourites page.
+
 ## 5.18 Lifetime Bucket List
 
 Support:

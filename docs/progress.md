@@ -1,5 +1,18 @@
 # Verified development progress
 
+## LOK-035 Favourites
+
+Completed unified cross-domain favourites with title, type and Home
+selection filters plus alphabetical organization. The list and Home use
+current item and origin-page visibility for visitors.
+
+The standard suite passed 69 tests with 19 opt-in cases skipped. Both
+focused cases passed with Edge enabled after adjusting the test locator to
+match the rendered field label. Local documentation, Ruff, typing,
+boundaries, secrets, Django and migration drift checks passed.
+
+Resume with [LOK-036 Lifetime Bucket List](../tasks/LOK-036-lifetime-bucket-list.md).
+
 ## LOK-034 Cross-domain Collections
 
 Completed ordered collection editing, covers, public preview, bookmarks and
@@ -12,8 +25,6 @@ focused cases passed with Edge enabled, including reauthorization for
 bookmarks, discovery and covers, ordered display and no-script keyboard
 reflow. Local documentation, Ruff, typing, boundaries, secrets, Django and
 migration drift checks passed.
-
-Resume with [LOK-035 Favourites](../tasks/LOK-035-favourites.md).
 
 ## LOK-033 Photography & Memories
 
