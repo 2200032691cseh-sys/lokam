@@ -1,0 +1,19 @@
+{% extends "platform/base.html" %}
+{% block title %}Appeal a removal | Lokam{% endblock %}
+{% block content %}
+<h1>Appeal a removal</h1>
+{% if cases %}
+  <form method="post">
+    {% csrf_token %}
+    <label for="appeal-case">Removal</label>
+    <select name="report_id" id="appeal-case">
+      {% for case in cases %}<option value="{{ case.pk }}">{% if case.collection %}{{ case.collection.title }}{% else %}Your profile{% endif %} · Case {{ case.pk }}</option>{% endfor %}
+    </select>
+    {{ form.as_div }}
+    <button type="submit">Submit appeal</button>
+  </form>
+{% else %}
+  <p>No eligible removals.</p>
+  {{ form.errors }}
+{% endif %}
+{% endblock %}

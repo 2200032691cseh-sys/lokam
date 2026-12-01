@@ -7,6 +7,8 @@ from apps.core.policies import Visibility
 
 
 class Collection(models.Model):
+    moderation_hidden = models.BooleanField(default=False)
+
     class Scope(models.TextChoices):
         TRAVEL = "travel", "Travel"
         GENERAL = "general", "Cross-domain"

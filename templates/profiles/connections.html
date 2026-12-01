@@ -2,6 +2,7 @@
 {% block title %}Connections | Lokam{% endblock %}
 {% block content %}
 <h1>Connections</h1>
+<p><a href="{% url 'moderation:appeals' %}">Appeal a removal</a>{% if perms.moderation.triage_report or perms.moderation.review_report %} · <a href="{% url 'moderation:queue' %}">Moderation queue</a>{% endif %}</p>
 <form method="post">
   {% csrf_token %}
   {{ form.username.as_field_group }}

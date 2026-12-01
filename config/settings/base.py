@@ -41,6 +41,8 @@ INSTALLED_APPS = [
     "apps.discovery",
     "apps.social",
     "apps.moderation",
+    "django_otp",
+    "django_otp.plugins.otp_totp",
     "apps.media",
 ]
 LOKAM_JOB_HANDLERS = {
@@ -80,6 +82,7 @@ MIDDLEWARE = [
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "django_otp.middleware.OTPMiddleware",
     "apps.accounts.middleware.enforce_session_generation",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",

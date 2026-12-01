@@ -1,5 +1,6 @@
 from django.contrib.auth.models import AnonymousUser
 from django.db import transaction
+from django.db.models import Q
 
 from apps.core.policies import Visibility, access_filter, viewer_owns
 
@@ -18,7 +19,11 @@ def create_profile(user):
 
 
 def visible_profiles(viewer):
+    available = Q(moderation_hidden=False)
+    if viewer.is_authenticated:
+        available |= Q(user=viewer)
     return Profile.objects.select_related("user").filter(
+        available,
         access_filter(viewer, owner_field="user_id"),
         user__is_active=True,
         user__email_verified=True,

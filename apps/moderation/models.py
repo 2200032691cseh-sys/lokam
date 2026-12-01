@@ -3,6 +3,12 @@ from django.db import models
 
 
 class Report(models.Model):
+    class Status(models.TextChoices):
+        OPEN = "open", "Open"
+        CLOSED = "closed", "Closed"
+        REMOVED = "removed", "Removed"
+        APPEALED = "appealed", "Appealed"
+
     class Category(models.TextChoices):
         HARASSMENT = "harassment", "Harassment or threats"
         SPAM = "spam", "Spam"
@@ -28,8 +34,20 @@ class Report(models.Model):
     category = models.CharField(max_length=16, choices=Category.choices)
     evidence = models.CharField(max_length=1000, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
+    assigned_to = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="assigned_reports",
+    )
+    status = models.CharField(max_length=8, choices=Status.choices, default=Status.OPEN)
 
     class Meta:
+        permissions = [
+            ("triage_report", "Can assign reports"),
+            ("review_report", "Can review assigned reports"),
+        ]
         constraints = [
             models.CheckConstraint(
                 condition=(
@@ -56,3 +74,22 @@ class Report(models.Model):
                 fields=("reporter", "created_at"), name="moderation_report_rate_idx"
             )
         ]
+
+
+class ModerationAction(models.Model):
+    report = models.ForeignKey(Report, on_delete=models.CASCADE, related_name="actions")
+    actor = models.ForeignKey(
+        settings.AUTH_USER_MODEL, null=True, on_delete=models.SET_NULL
+    )
+    action = models.CharField(max_length=16)
+    reason = models.CharField(max_length=1000, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+
+class AuditEvent(models.Model):
+    report = models.ForeignKey(Report, null=True, on_delete=models.SET_NULL)
+    actor = models.ForeignKey(
+        settings.AUTH_USER_MODEL, null=True, on_delete=models.SET_NULL
+    )
+    event = models.CharField(max_length=32)
+    created_at = models.DateTimeField(auto_now_add=True)

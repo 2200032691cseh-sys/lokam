@@ -37,6 +37,7 @@ class Profile(models.Model):
     )
     share_avatar = models.BooleanField(default=False)
     show_shared_interests = models.BooleanField(default=False)
+    moderation_hidden = models.BooleanField(default=False)
     visibility = models.CharField(
         max_length=9, choices=Visibility.choices, default=Visibility.PRIVATE
     )

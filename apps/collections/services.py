@@ -47,6 +47,7 @@ def shared_collections(viewer):
         visibility=Visibility.PUBLIC,
     ).values("profile__user_id")
     return Collection.objects.filter(
+        moderation_hidden=False,
         scope=Collection.Scope.GENERAL,
         visibility=Visibility.PUBLIC,
         owner_id__in=pages,

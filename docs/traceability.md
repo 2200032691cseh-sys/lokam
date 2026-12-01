@@ -40,6 +40,7 @@ The [task index](../tasks/README.md) maps all 69 tasks to the original brief. Th
 | Public search and sharing (§6, §11) | test_lok_050 covers eligible links, results, suggestions and revocation when profile or page visibility changes. |
 | Shared interests (§5.1, §11) | test_lok_051 covers the Home setting, public overlap, private exclusion and origin-page revocation. |
 | Blocking and reporting (§6, §11, §18–19) | test_lok_052 covers bilateral direct and indirect suppression, relationship cancellation, and report throttling and retries. |
-| Pending requirements | LOK-053–069 list the required checks and dependencies. |
+| Moderation (§3, §6, §19, §27) | test_lok_053 covers the staff MFA gate, assignment, evidence isolation, removal, appeal, restoration and audit sequence. |
+| Pending requirements | LOK-054–069 list the required checks and dependencies. |
 
 Passing these checks establishes the behaviours they exercise. The default suite skips opt-in live-provider tests.

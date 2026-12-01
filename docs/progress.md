@@ -1,5 +1,24 @@
 # Verified development progress
 
+## LOK-053 Moderator and Administrator Tools
+
+Implemented staff TOTP verification, separate triage and review permissions,
+assigned case evidence, audit records, public removal, and appeals decided by
+a different reviewer. Profile and collection publication settings survive
+removal and restoration.
+
+Ran the repository quality gates with locked dependencies. PostgreSQL
+regression passed 97 tests with 28 opt-in cases skipped after restoring
+the stopped local PostgreSQL service. The strict runtime dependency audit
+reported no known vulnerabilities. Formatting, lint, typing, secret scan,
+boundary, documentation, Django and migration drift checks passed.
+The focused LOK-053 rerun passed two tests, including authenticator
+selection and keyboard submission in Edge with JavaScript disabled.
+The moderation screen fit at 320px and 1280px.
+
+The next dependency is
+[LOK-054 Essential Notifications](../tasks/LOK-054-essential-notifications.md).
+
 ## LOK-052 Blocking and Reporting
 
 Added bilateral access suppression for signed-in members and transactional
@@ -11,8 +30,6 @@ The standard suite passed 96 tests with 27 opt-in cases skipped. Focused
 integration and Edge checks passed, including keyboard block and unblock
 with JavaScript disabled at 320px and 1280px. Lint, formatting,
 documentation, boundary and migration drift checks passed.
-
-Resume with [LOK-053 Moderator and Administrator Tools](../tasks/LOK-053-moderator-and-administrator-tools.md).
 
 ## LOK-051 Shared Interests
 

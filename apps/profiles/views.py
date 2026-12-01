@@ -136,6 +136,7 @@ def website(request, username, page=PageKey.HOME):
             "preview": preview,
             "public_link": request.build_absolute_uri(request.path)
             if current.enabled
+            and not profile.moderation_hidden
             and profile.visibility == Visibility.PUBLIC
             and current.visibility == Visibility.PUBLIC
             else "",
