@@ -103,7 +103,7 @@ def save_signed_candidate(owner, token):
 
 
 @transaction.atomic
-def save_item(owner, item):
+def save_item(owner, item, *, defaults=None, with_outcome=False):
     current = CatalogueItem.objects.only("merged_into_id").get(pk=item.pk)
     item = CatalogueItem.objects.select_for_update().get(
         pk=current.merged_into_id or current.pk
@@ -114,8 +114,10 @@ def save_item(owner, item):
         )
     if item.owner_id != owner.pk and (item.owner_id is not None or not item.is_public):
         raise ValidationError("This catalogue record is unavailable.")
-    saved, _ = UserItem.objects.get_or_create(owner=owner, item=item)
-    return saved
+    saved, created = UserItem.objects.get_or_create(
+        owner=owner, item=item, defaults=defaults
+    )
+    return (saved, created) if with_outcome else saved
 
 
 @transaction.atomic
@@ -130,6 +132,8 @@ def save_manual_item(
     local_name="",
     latitude=None,
     longitude=None,
+    saved_defaults=None,
+    with_outcome=False,
 ):
     # Lock the owner so two submissions of the same manual entry reuse one record.
     get_user_model().objects.select_for_update().get(pk=owner.pk)
@@ -177,7 +181,7 @@ def save_manual_item(
         Activity.objects.get_or_create(item=item)
     if kind == ItemKind.LEARNING:
         LearningResource.objects.get_or_create(item=item)
-    return save_item(owner, item)
+    return save_item(owner, item, defaults=saved_defaults, with_outcome=with_outcome)
 
 
 def page_kind_filter(key):

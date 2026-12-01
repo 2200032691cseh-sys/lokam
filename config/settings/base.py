@@ -41,11 +41,13 @@ INSTALLED_APPS = [
     "apps.discovery",
     "apps.social",
     "apps.moderation",
+    "apps.portability",
     "django_otp",
     "django_otp.plugins.otp_totp",
     "apps.media",
 ]
 LOKAM_JOB_HANDLERS = {
+    "library-import": "apps.portability.imports.run_import",
     "account-mail": "apps.accounts.services.send_account_mail",
     "process-media": "apps.media.services.process_media",
     "delete-media": "apps.media.services.delete_media",

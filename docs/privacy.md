@@ -49,3 +49,9 @@ approval replaces the pending notification, and removing the relationship
 removes its notices. Moderation updates carry only generic text and the
 appeals link. Reasons, evidence, and staff identities stay in the scoped
 case workflow. The inbox excludes updates between blocked members.
+
+Imports stage only the normalized fields needed for preview and saving.
+Personal activity dates and raw uploaded files are discarded. A confirmed
+batch runs as an owner-scoped job, commits each row separately and clears
+processed payloads. New saves are private. Existing saves keep their state,
+ratings and visibility. Drafts and row outcomes remain owner-only.

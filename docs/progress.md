@@ -1,5 +1,23 @@
 # Verified development progress
 
+## LOK-055 Imports
+
+Implemented owner-only preview and a durable, row-atomic import worker for
+text, Lokam CSV and JSON, with adapters for Goodreads CSV and selected
+Letterboxd ZIP members. An interrupted run preserved its completed row and
+replayed only pending work. New saves stayed private and existing ratings
+were preserved. Personal activity dates and raw files were discarded.
+
+The standard suite passed 100 tests with 29 opt-in cases skipped.
+All three focused checks passed, including interruption recovery and
+keyboard-only preview and confirmation in Edge at 320px and 1280px.
+Lint, formatting, typing, boundaries, secrets, docs, Django and migration
+drift checks passed. The external adapters were exercised with synthetic
+formats only. Real sanitized Goodreads and Letterboxd fixtures remain open.
+
+Use the verified Lokam import formats for the roundtrip in
+[LOK-056 Exports](../tasks/LOK-056-exports.md).
+
 ## LOK-054 Essential Notifications
 
 Added an authenticated, paginated inbox with transactional follow and
@@ -11,8 +29,6 @@ The standard PostgreSQL suite passed 98 tests with 28 opt-in cases skipped.
 The focused run passed two tests, including keyboard navigation without
 JavaScript in Edge at 320px and 1280px. Lint, formatting, typing, boundary,
 documentation, secret, Django and migration drift checks passed.
-
-Resume with [LOK-055 Imports](../tasks/LOK-055-imports.md).
 
 ## LOK-053 Moderator and Administrator Tools
 

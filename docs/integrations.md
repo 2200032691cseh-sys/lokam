@@ -15,6 +15,12 @@ Official documentation reviewed November 24, 2026. This is a document review. Ac
 
 Letterboxd confirms a ZIP of CSV files that can include deleted content. Import only selected supported members from a bounded archive and exclude deleted records by default. Goodreads' official help page content was unavailable during review; exact supported format remains unverified. [Letterboxd account export](https://support.letterboxd.com/hc/en-us/articles/15179196880911-Can-I-get-a-copy-of-my-account-data)
 
+The local import adapter reads root `watched.csv` and `watchlist.csv`
+members from a bounded Letterboxd ZIP. The Goodreads adapter recognizes
+`Title` and `Exclusive Shelf`, with optional ISBN and rating columns.
+Both have synthetic format coverage. Real, sanitized account-export
+fixtures are still needed to verify compatibility.
+
 MusicBrainz licenses core data under CC0 and supplementary data under CC BY-NC-SA 3.0. Commercial web-service access is a separate issue. Check which fields are supplementary and retain their attribution and redistribution requirements. [Data licence](https://musicbrainz.org/doc/About/Data_License) · [API terms FAQ](https://musicbrainz.org/doc/MusicBrainz_API/FAQ)
 
 Adapters use a common typed candidate schema and per-provider auth, allowlists, deadlines, quotas, Retry-After, bounded retries, validated responses, source metadata and kill switches. Keep cache TTLs and display/copy/export permissions per provider and field. Keep secret keys server-side. Record supported rights, region and cache duration before enabling. Use placeholders/source links when rights or assets are missing. Validate credentials and one real read per enabled capability after approval. Manual owner-only entry and curated source links address sparse data for food, heritage, regional languages, traditions, local venues and experiences.
