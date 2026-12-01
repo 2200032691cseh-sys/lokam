@@ -136,7 +136,9 @@ STORAGES = {
     "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"},
     "private": {
         "BACKEND": "django.core.files.storage.FileSystemStorage",
-        "OPTIONS": {"location": BASE_DIR / "media"},
+        "OPTIONS": {
+            "location": os.environ.get("LOKAM_PRIVATE_STORAGE_ROOT", BASE_DIR / "media")
+        },
     },
     "erasure": {
         "BACKEND": "django.core.files.storage.FileSystemStorage",

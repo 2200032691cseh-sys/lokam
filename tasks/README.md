@@ -64,6 +64,7 @@
 | LOK-058 | Enablement held | Local candidate failed five synthetic checks. The conversation entry point remains unavailable. |
 | LOK-059 | Drafts verified locally | Six restricted policy routes and support links passed checks. Named review and publication remain open. |
 | LOK-060 | Local preflight verified | App, database, private storage and worker probes passed locally. Hosted staging remains open. |
+| LOK-061 | Local drill verified | Encrypted PostgreSQL and media restore, hash check and erasure replay passed. Staging RPO/RTO remain open. |
 
 LOK-017 tests the architecture end to end with one user. LOK-058 is optional. LOK-067 is private beta and LOK-068 is the public launch gate.
 

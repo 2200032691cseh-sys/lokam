@@ -13,3 +13,32 @@ Markers address stable account UUIDs and can be applied repeatedly.
 The first restorable snapshot for this workflow must include the account
 UUID migration. A local replay test does not establish backup retention,
 recovery timing or independence from the hosting environment.
+
+### Encrypted bundle drill
+
+Use PostgreSQL 17 client tools and `age`. Pass database connection
+parameters through the environment or PostgreSQL service credentials,
+keep the private age identity separate from the backup destination, and
+use protected scratch storage for temporary plaintext.
+
+```text
+uv run --locked python -m scripts.backup.create --writes-stopped --media MEDIA --scratch SCRATCH --recipient AGE_PUBLIC_KEY --output SNAPSHOT.age
+uv run --locked python -m scripts.restore.apply --isolated --snapshot SNAPSHOT.age --identity AGE_IDENTITY --target lokam_restore_drill --media NEW_MEDIA --journal CURRENT_JOURNAL --scratch SCRATCH
+```
+
+Quiesce app and worker writes before capture. Use a lowercase fresh
+`lokam_restore_` database name on the isolated recovery service and a
+new media path. The operator supplies the current independent journal
+and the recovery environment's Django settings. Both commands verify
+manifest checksums. Restore checks the archive structure before creating
+the database, imports the dump transactionally, and replays erasure
+before reporting its runtime. A failed attempt leaves the environment
+isolated for inspection and requires a fresh target for retry.
+
+The local PostgreSQL 17 drill used an encrypted synthetic database and
+two linked media objects. It restored the retained row and matching
+media hash and removed the erased row and object. Snapshot age was
+5.40 seconds and restore with replay took 4.88 seconds. Real staging
+backup frequency, protected retention, and RPO/RTO remain unverified.
+
+[age release](https://github.com/FiloSottile/age/releases/tag/v1.3.2)

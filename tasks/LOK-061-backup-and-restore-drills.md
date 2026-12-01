@@ -1,6 +1,6 @@
 # LOK-061 Backup and restore drills
 
-**Status** Planned. Architecture and task authorization required before implementation.
+**Status** Local encrypted restore verified. Staging backup cadence and RPO/RTO remain open.
 
 ## Problem being solved
 

@@ -1,5 +1,18 @@
 # Verified development progress
 
+## LOK-061 Backup and Restore Drill
+
+Added encrypted PostgreSQL/media bundles, verified manifests and fresh
+database restore with erasure replay. The local age v1.3.2 drill verified
+the retained object's hash and removed the erased fixture account and
+object. Snapshot age was 5.40 seconds and restore took 4.88 seconds.
+
+Both focused checks passed. The standard suite passed 107 tests with 33
+opt-in cases skipped. Documentation, formatting, lint, boundary, secret
+and Django checks passed. Staging RPO/RTO and independent retention remain open.
+
+Continue with [LOK-062 Operational Monitoring](../tasks/LOK-062-operational-monitoring.md).
+
 ## LOK-060 Staging Preflight
 
 Prepared production-like HTTPS, database TLS, SMTP and storage settings
@@ -12,9 +25,6 @@ lock audit found no known vulnerabilities.
 Hosted credentials, billing/quota evidence, live mail delivery, persistent
 storage independence and staging rollback remain open. The local fixture
 preflight does not verify hosted staging.
-
-Continue the isolated restore drill in
-[LOK-061 Backup and Restore Drills](../tasks/LOK-061-backup-and-restore-drills.md).
 
 ## LOK-059 Help and Policy Drafts
 

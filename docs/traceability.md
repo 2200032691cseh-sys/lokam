@@ -48,6 +48,7 @@ The [task index](../tasks/README.md) maps all 69 tasks to the original brief. Th
 | Optional conversation (§10) | test_lok_058 verifies the route is unavailable. The synthetic admission experiment failed its citation and safety checks. |
 | Help and policies (§6, §27) | test_lok_059 covers staff-only drafts and support links. Named review and publication are pending. |
 | Staging (§23, §26) | test_lok_060 exercises local app, database, storage and worker checks. Hosted account capabilities remain unverified. |
-| Pending requirements | LOK-061–069 list the required checks and dependencies. |
+| Backup and restore (§25–26) | test_lok_061 compares encrypted bundle media hashes and replays erasures against a fresh PostgreSQL database. Staging cadence and recovery targets remain open. |
+| Pending requirements | LOK-062–069 list the required checks and dependencies. |
 
 Passing these checks establishes the behaviours they exercise. The default suite skips opt-in live-provider tests.
