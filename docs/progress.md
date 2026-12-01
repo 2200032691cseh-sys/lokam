@@ -1,5 +1,18 @@
 # Verified development progress
 
+## LOK-062 Operational Monitoring
+
+Added generic health routes, redacted request signals and aggregate
+job, provider, authentication and backup alerts. The local drill wrote
+an incident to a fixture responder's file without private payloads and
+tested signing-key rollover. Live routing and acknowledgement remain open.
+
+Two focused tests and 109 standard tests passed, with 33 opt-in cases
+skipped. Local lint, format, typing, docs, boundary, secret, Django and
+migration drift checks passed.
+
+Continue with [LOK-063 Accessibility Verification](../tasks/LOK-063-accessibility-verification.md).
+
 ## LOK-061 Backup and Restore Drill
 
 Added encrypted PostgreSQL/media bundles, verified manifests and fresh
@@ -10,8 +23,6 @@ object. Snapshot age was 5.40 seconds and restore took 4.88 seconds.
 Both focused checks passed. The standard suite passed 107 tests with 33
 opt-in cases skipped. Documentation, formatting, lint, boundary, secret
 and Django checks passed. Staging RPO/RTO and independent retention remain open.
-
-Continue with [LOK-062 Operational Monitoring](../tasks/LOK-062-operational-monitoring.md).
 
 ## LOK-060 Staging Preflight
 

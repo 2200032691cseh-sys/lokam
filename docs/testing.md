@@ -24,3 +24,8 @@ writes, fuzzing for untrusted parsers, and fault injection for partial external
 failures. Use targeted mutation checks to challenge critical assertions when
 the risk warrants it. Track evidence and gaps in the
 [traceability matrix](traceability.md) and [progress](progress.md).
+
+The LOK-062 tests cover health failure, aggregate alert routing to a
+local file, request-event redaction and signing-key rollover with
+disposable secrets. Complete a hosted acknowledgement and rotation drill
+before operational release.

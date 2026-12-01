@@ -1,6 +1,6 @@
 # LOK-062 Operational monitoring
 
-**Status** Planned. Architecture and task authorization required before implementation.
+**Status** Local operational drill verified. Hosted responder and acknowledgement remain open.
 
 ## Problem being solved
 

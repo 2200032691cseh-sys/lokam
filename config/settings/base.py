@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     "apps.social",
     "apps.moderation",
     "apps.portability",
+    "apps.operations",
     "django_otp",
     "django_otp.plugins.otp_totp",
     "apps.media",
@@ -77,12 +78,31 @@ LOKAM_PUBLIC_ORIGIN = os.environ.get(
     "LOKAM_PUBLIC_ORIGIN", "http://127.0.0.1:8000"
 ).rstrip("/")
 SECURE_REFERRER_POLICY = "no-referrer"
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "formatters": {"event": {"format": "%(message)s"}},
+    "handlers": {
+        "operational_events": {
+            "class": "logging.StreamHandler",
+            "formatter": "event",
+        },
+    },
+    "loggers": {
+        "lokam.operations": {
+            "handlers": ["operational_events"],
+            "level": "WARNING",
+            "propagate": False,
+        },
+    },
+}
 PASSWORD_HASHERS = [
     "django.contrib.auth.hashers.Argon2PasswordHasher",
     "django.contrib.auth.hashers.PBKDF2PasswordHasher",
 ]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "apps.operations.middleware.record_operational_response",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
