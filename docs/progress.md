@@ -1,5 +1,19 @@
 # Verified development progress
 
+## LOK-059 Help and Policy Drafts
+
+Added staff-only draft Help, About, privacy, terms, community guidelines,
+copyright and credits routes. Anonymous and non-staff requests cannot
+retrieve drafts. The support links use existing product workflows.
+
+The standard suite passed 104 tests with 32 opt-in cases skipped. The
+focused checks passed for scope, no-store responses and keyboard-only
+navigation in Edge at 320px and 1280px. Local quality gates passed.
+Named reviewer sign-off and serviced support and rights contacts remain open.
+
+Continue independent work with
+[LOK-060 Staging Infrastructure](../tasks/LOK-060-staging-infrastructure.md).
+
 ## LOK-058 Optional Conversation Admission Check
 
 The pinned local SmolLM2 135M trial missed all five synthetic cases and
@@ -7,9 +21,6 @@ returned unsupported citation content. Cold CPU completion ranged from
 1.05 to 1.66 seconds with a peak working set of 162.6 MiB. The route
 absence test passed. Conversation stays unavailable while the model,
 Ollama comparison and authorization evidence remain open.
-
-Continue independent work with
-[LOK-059 Help and Policy Pages](../tasks/LOK-059-help-and-policy-pages.md).
 
 ## LOK-057 Account Erasure
 

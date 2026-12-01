@@ -23,4 +23,10 @@ authenticator secret without echoing it. Enroll in a trusted terminal,
 exchange the secret through an approved private channel, and treat the
 device database and backups as credential material.
 
+Staff can review the six draft policy pages through the Policy review
+navigation link. Before publication, record the reviewer and date for
+product, privacy, moderation operations, copyright and legal review.
+Confirm the service operator, applicable jurisdiction, named policy
+owners, support channels and rights contact. These details remain open.
+
 Before public launch identify jurisdictions and obtain appropriate review of privacy and intermediary obligations, copyright notice/removal, consent, age eligibility, appeals, retention, image and provider terms. Terms, privacy, community guidelines and credits go live after review. Record response ownership, escalation time and access scopes. Legal and moderation staffing decisions remain open.

@@ -22,6 +22,7 @@
         <a href="{% url 'discovery:discover' %}">Discover</a>
         <a href="{% url 'social:connections' %}">Connections</a>
         <a href="{% url 'social:notifications' %}">Notifications</a>
+        {% if request.user.is_staff %}<a href="{% url 'policy-review' 'help' %}">Policy review</a>{% endif %}
         <form method="post" action="{% url 'accounts:logout' %}">
           {% csrf_token %}
           <button type="submit">Log out</button>

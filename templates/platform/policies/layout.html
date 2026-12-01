@@ -1,0 +1,12 @@
+{% extends "platform/base.html" %}
+{% block title %}{{ title }} | Lokam policy review{% endblock %}
+{% block content %}
+<h1>{{ title }}</h1>
+<p>Draft for review.</p>
+<nav aria-label="Policy drafts">
+  <ul>{% for page, label in policy_pages.items %}
+    <li><a href="{% url 'policy-review' page %}"{% if label == title %} aria-current="page"{% endif %}>{{ label }}</a></li>
+  {% endfor %}</ul>
+</nav>
+{% block policy_content %}{% endblock %}
+{% endblock %}

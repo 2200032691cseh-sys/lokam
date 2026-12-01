@@ -3,11 +3,14 @@
 from django.urls import include, path
 from django.views.generic import TemplateView
 
+from .policy_pages import policy_review
+
 urlpatterns = [
     path("", include("apps.profiles.urls")),
     path("connections/", include("apps.social.urls")),
     path("moderation/", include("apps.moderation.urls")),
     path("data/", include("apps.portability.urls")),
+    path("policy-review/<slug:page>/", policy_review, name="policy-review"),
     path("account/", include("apps.accounts.urls")),
     path("catalogue/", include("apps.catalogue.urls")),
     path("saved/", include("apps.libraries.urls")),

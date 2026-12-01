@@ -1,0 +1,10 @@
+{% extends "platform/policies/layout.html" %}
+{% block policy_content %}
+<h2>Account and saved information</h2>
+<p>Lokam uses your account information to sign you in and keep your saves, preferences, private notes, photos and connections available to you.</p>
+<h2>Sharing and access</h2>
+<p>Personal records start private. Your profile, page and record settings determine what others can see. A block limits signed-in access between the two members. Pages you publish publicly remain visible to signed-out visitors.</p>
+<h2>Exports and deletion</h2>
+<p><a href="{% url 'portability:export' %}">Export your data</a> or <a href="{% url 'portability:erase' %}">request deletion</a> after confirming your password. Shared catalogue records can remain after personal records are deleted.</p>
+<p>Reviewers should confirm the operator identity, contact details, service providers, applicable rights and retention periods before publication.</p>
+{% endblock %}

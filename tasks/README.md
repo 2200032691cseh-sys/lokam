@@ -62,6 +62,7 @@
 | LOK-056 | Complete locally | Verified versioned JSON, reauthentication, owner-only media references, expiry and library roundtrip. |
 | LOK-057 | Complete locally | Verified freeze, interrupted deletion, shared catalogue preservation and simulated restore replay. |
 | LOK-058 | Enablement held | Local candidate failed five synthetic checks. The conversation entry point remains unavailable. |
+| LOK-059 | Drafts verified locally | Six restricted policy routes and support links passed checks. Named review and publication remain open. |
 
 LOK-017 tests the architecture end to end with one user. LOK-058 is optional. LOK-067 is private beta and LOK-068 is the public launch gate.
 

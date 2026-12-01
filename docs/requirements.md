@@ -2245,6 +2245,12 @@ Obtain appropriate legal review where required.
 
 Do not represent generated legal documents as verified legal compliance.
 
+The local policy review route contains drafts for Help, About, privacy,
+terms, community guidelines, and copyright and credits. Before making
+them public, record named reviews for product accuracy, privacy and
+retention, community operations, rights, and applicable legal obligations.
+Confirm a serviced contact for support and rights requests.
+
 ---
 
 # 28. Explicitly excluded technologies
