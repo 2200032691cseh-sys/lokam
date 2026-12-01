@@ -17,7 +17,7 @@ def follow_notice(follow, kind, recipient):
 
 def decision_notices(action, report):
     target = report.collection.owner if report.collection_id else report.target_user
-    for recipient in {report.reporter, target}:
+    for recipient in {report.reporter, target} - {None}:
         Notification.objects.get_or_create(
             recipient=recipient,
             dedup_key=f"decision:{action.pk}",

@@ -3,6 +3,7 @@
 {% block content %}
 <h1>Profile settings</h1>
 <p><a href="{% url 'media:index' %}">Manage private images</a></p>
+<p><a href="{% url 'portability:erase' %}">Delete your account</a></p>
 <p>Choose who can see your website. Each page also has its own visibility setting.</p>
 <form method="post">
   {% csrf_token %}

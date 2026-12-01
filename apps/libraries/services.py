@@ -136,7 +136,13 @@ def save_manual_item(
     with_outcome=False,
 ):
     # Lock the owner so two submissions of the same manual entry reuse one record.
-    get_user_model().objects.select_for_update().get(pk=owner.pk)
+    if (
+        not get_user_model()
+        .objects.select_for_update()
+        .filter(pk=owner.pk, is_active=True)
+        .exists()
+    ):
+        raise ValidationError("This account cannot save items.")
     matches = CatalogueItem.objects.filter(
         owner=owner,
         kind=kind,

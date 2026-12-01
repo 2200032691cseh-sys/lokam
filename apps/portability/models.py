@@ -47,3 +47,9 @@ class ExportJob(models.Model):
     payload = models.JSONField(encoder=DjangoJSONEncoder, null=True)
     expires_at = models.DateTimeField(null=True)
     created_at = models.DateTimeField(auto_now_add=True)
+
+
+class ErasureMarker(models.Model):
+    subject = models.UUIDField(unique=True)
+    requested_at = models.DateTimeField(auto_now_add=True)
+    completed_at = models.DateTimeField(null=True)

@@ -1,5 +1,21 @@
 # Verified development progress
 
+## LOK-057 Account Erasure
+
+Implemented password-confirmed deletion, immediate authentication and job
+revocation, private media cleanup, and a stable UUID journal for restore
+replay. A disposable-account test interrupted object deletion, retried the
+job, preserved the shared catalogue and an unrelated member's data, and
+replayed the journal against a simulated restored account.
+
+The standard suite passed 102 tests with 31 opt-in cases skipped.
+Two focused tests passed, including Edge keyboard confirmation without
+JavaScript and layout at 320px and 1280px. Lint, format, typing,
+documentation, boundary, secret, Django and migration drift checks passed.
+Independent backup storage and real restore timing remain deployment checks.
+
+Resume with [LOK-058 Optional Conversation](../tasks/LOK-058-optional-conversation.md).
+
 ## LOK-056 Exports
 
 Implemented versioned JSON generation, password reauthentication at request
@@ -11,8 +27,6 @@ The focused run passed two tests covering owner authorization, expiry,
 rights filtering, library roundtrip and keyboard-only export requests in
 Edge at 320px and 1280px. Lint, format, typing, documentation, boundary,
 secret, Django and migration drift checks passed.
-
-Resume with [LOK-057 Account Erasure](../tasks/LOK-057-account-erasure.md).
 
 ## LOK-055 Imports
 

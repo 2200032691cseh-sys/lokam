@@ -29,7 +29,13 @@ def _write(key, file):
 
 @transaction.atomic
 def _reserve_upload(owner, description, size):
-    get_user_model().objects.select_for_update().get(pk=owner.pk)
+    if (
+        not get_user_model()
+        .objects.select_for_update()
+        .filter(pk=owner.pk, is_active=True)
+        .exists()
+    ):
+        raise ValidationError("This account cannot upload photos.")
     used = MediaAsset.objects.filter(owner=owner).aggregate(
         total=Sum("reserved_bytes", default=0)
     )["total"]

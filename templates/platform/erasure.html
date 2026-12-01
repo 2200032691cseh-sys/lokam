@@ -1,0 +1,13 @@
+{% extends "platform/base.html" %}
+{% block title %}Account deletion | Lokam{% endblock %}
+{% block content %}
+{% if form %}
+  <h1>Delete your account</h1>
+  <p>This permanently deletes your personal records and photos. Shared catalogue entries remain available.</p>
+  <form method="post">{% csrf_token %}{{ form.as_div }}<button type="submit">Delete account</button></form>
+  <p><a href="{% url 'profiles:settings' %}">Return to profile settings</a></p>
+{% else %}
+  <h1>Account deletion requested</h1>
+  <p>Your account has been signed out and locked while deletion completes.</p>
+{% endif %}
+{% endblock %}

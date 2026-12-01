@@ -69,3 +69,11 @@ normal import size and row limits. Import preserves notes, favourites,
 state and ratings for new saves and leaves visibility private. Other
 sections are portable data for the owner. Operators can clear expired
 artifacts with `python manage.py expire_data_exports`.
+
+Account deletion requires the current password and explicit confirmation.
+The request records a pseudonymous restore marker, freezes authentication
+and revokes sessions. A retryable worker deletes linked private objects and
+the account's personal data, while shared catalogue records remain.
+Reports about other accounts retain their case state with the deleted
+reporter's identity and submitted evidence cleared. Backup retention and
+legally required retention still require deployment and legal review.

@@ -49,6 +49,7 @@ INSTALLED_APPS = [
 LOKAM_JOB_HANDLERS = {
     "library-import": "apps.portability.imports.run_import",
     "library-export": "apps.portability.exports.run_export",
+    "account-erasure": "apps.portability.erasure.run_erasure",
     "account-mail": "apps.accounts.services.send_account_mail",
     "process-media": "apps.media.services.process_media",
     "delete-media": "apps.media.services.delete_media",
@@ -135,6 +136,16 @@ STORAGES = {
     "private": {
         "BACKEND": "django.core.files.storage.FileSystemStorage",
         "OPTIONS": {"location": BASE_DIR / "media"},
+    },
+    "erasure": {
+        "BACKEND": "django.core.files.storage.FileSystemStorage",
+        "OPTIONS": {
+            "location": os.environ.get(
+                "LOKAM_ERASURE_JOURNAL", BASE_DIR / "backups" / "erasure"
+            ),
+            "file_permissions_mode": 0o600,
+            "directory_permissions_mode": 0o700,
+        },
     },
 }
 LOKAM_MEDIA_UPLOAD_BYTES = 8 * 1024 * 1024

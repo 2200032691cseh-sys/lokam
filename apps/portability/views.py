@@ -1,4 +1,5 @@
 from django import forms
+from django.contrib.auth import logout
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import ValidationError
 from django.http import Http404, JsonResponse
@@ -11,6 +12,7 @@ from django.views.decorators.http import require_http_methods
 from apps.accounts.services import allow_auth_attempt
 from apps.catalogue.models import ItemKind
 
+from .erasure import request_erasure
 from .exports import downloadable_payload, queue_export
 from .imports import FORMATS, MAX_BYTES, SUPPORTED_KINDS, confirm, parse_import, stage
 from .models import ExportJob, ImportJob
@@ -23,6 +25,39 @@ class PasswordForm(forms.Form):
         strip=False,
         widget=forms.PasswordInput,
     )
+
+
+class ErasureForm(PasswordForm):
+    confirm = forms.BooleanField(
+        label="Permanently delete my account and personal records"
+    )
+
+
+@never_cache
+@login_required
+@sensitive_post_parameters("password")
+@require_http_methods(["GET", "POST"])
+def erase_account(request):
+    form = ErasureForm(request.POST if request.method == "POST" else None)
+    if _reauthenticate(request, form):
+        try:
+            request_erasure(request.user)
+        except OSError:
+            form.add_error(
+                None, "The deletion request could not be recorded. Try again later."
+            )
+        else:
+            logout(request)
+            return redirect("portability:erasure-received")
+    response = render(request, "platform/erasure.html", {"form": form})
+    response.headers["Referrer-Policy"] = "same-origin"
+    return response
+
+
+@never_cache
+@require_http_methods(["GET", "HEAD"])
+def erasure_received(request):
+    return render(request, "platform/erasure.html")
 
 
 def _reauthenticate(request, form):
