@@ -1,15 +1,96 @@
 from django import forms
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import ValidationError
-from django.http import Http404
+from django.http import Http404, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
+from django.utils import timezone
 from django.views.decorators.cache import never_cache
+from django.views.decorators.debug import sensitive_post_parameters
 from django.views.decorators.http import require_http_methods
 
+from apps.accounts.services import allow_auth_attempt
 from apps.catalogue.models import ItemKind
 
+from .exports import downloadable_payload, queue_export
 from .imports import FORMATS, MAX_BYTES, SUPPORTED_KINDS, confirm, parse_import, stage
-from .models import ImportJob
+from .models import ExportJob, ImportJob
+
+
+class PasswordForm(forms.Form):
+    password = forms.CharField(
+        label="Current password",
+        max_length=1024,
+        strip=False,
+        widget=forms.PasswordInput,
+    )
+
+
+def _reauthenticate(request, form):
+    if not form.is_valid():
+        return False
+    user = request.user
+    if allow_auth_attempt(
+        request, "portability-reauth", user.email
+    ) and user.check_password(form.cleaned_data["password"]):
+        return True
+    form.add_error("password", "Enter your current password or try again later.")
+    return False
+
+
+def _export_page(request, context):
+    response = render(request, "platform/export.html", context)
+    response.headers["Referrer-Policy"] = "same-origin"
+    return response
+
+
+@never_cache
+@login_required
+@sensitive_post_parameters("password")
+@require_http_methods(["GET", "POST"])
+def exports(request):
+    form = PasswordForm(request.POST if request.method == "POST" else None)
+    if _reauthenticate(request, form):
+        export = queue_export(request.user)
+        return redirect("portability:export-detail", public_id=export.public_id)
+    return _export_page(
+        request,
+        {
+            "form": form,
+            "exports": ExportJob.objects.filter(owner=request.user).order_by("-pk")[
+                :24
+            ],
+        },
+    )
+
+
+@never_cache
+@login_required
+@sensitive_post_parameters("password")
+@require_http_methods(["GET", "POST"])
+def export_detail(request, public_id):
+    export = get_object_or_404(
+        ExportJob.objects.select_related("worker"),
+        owner=request.user,
+        public_id=public_id,
+    )
+    ready = bool(
+        export.expires_at
+        and export.expires_at > timezone.now()
+        and export.payload is not None
+    )
+    form = PasswordForm(request.POST if request.method == "POST" else None)
+    if request.method == "POST" and ready and _reauthenticate(request, form):
+        response = JsonResponse(downloadable_payload(export))
+        response.headers["Content-Disposition"] = (
+            'attachment; filename="lokam-export-v1.json"'
+        )
+        response.headers["X-Content-Type-Options"] = "nosniff"
+        return response
+    if export.expires_at and not ready and export.payload is not None:
+        ExportJob.objects.filter(pk=export.pk, expires_at__lte=timezone.now()).update(
+            payload=None
+        )
+    return _export_page(request, {"form": form, "export": export, "ready": ready})
 
 
 class ImportForm(forms.Form):

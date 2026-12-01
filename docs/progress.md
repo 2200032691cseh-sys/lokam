@@ -1,5 +1,19 @@
 # Verified development progress
 
+## LOK-056 Exports
+
+Implemented versioned JSON generation, password reauthentication at request
+and download, and 24-hour expiry. The artifact includes scoped owned records
+and references. Download checks current media ownership and readiness.
+
+The standard PostgreSQL suite passed 101 tests with 30 opt-in cases skipped.
+The focused run passed two tests covering owner authorization, expiry,
+rights filtering, library roundtrip and keyboard-only export requests in
+Edge at 320px and 1280px. Lint, format, typing, documentation, boundary,
+secret, Django and migration drift checks passed.
+
+Resume with [LOK-057 Account Erasure](../tasks/LOK-057-account-erasure.md).
+
 ## LOK-055 Imports
 
 Implemented owner-only preview and a durable, row-atomic import worker for
@@ -14,9 +28,6 @@ keyboard-only preview and confirmation in Edge at 320px and 1280px.
 Lint, formatting, typing, boundaries, secrets, docs, Django and migration
 drift checks passed. The external adapters were exercised with synthetic
 formats only. Real sanitized Goodreads and Letterboxd fixtures remain open.
-
-Use the verified Lokam import formats for the roundtrip in
-[LOK-056 Exports](../tasks/LOK-056-exports.md).
 
 ## LOK-054 Essential Notifications
 

@@ -55,3 +55,17 @@ Personal activity dates and raw uploaded files are discarded. A confirmed
 batch runs as an owner-scoped job, commits each row separately and clears
 processed payloads. New saves are private. Existing saves keep their state,
 ratings and visibility. Drafts and row outcomes remain owner-only.
+
+Exports use the versioned `lokam-export` JSON envelope and require the
+current password when requesting and downloading a file. The artifact
+expires 24 hours after generation. It contains owned records, personal
+annotations, relationships and settings, with UUIDs for linked objects.
+Ready media owned by the member is exported by reference. Downloads recheck
+media ownership and readiness. Binary media, object keys, vendor payloads
+and fields intended for copied passages or dialogue are excluded.
+
+Lokam JSON import can read the envelope's `library` section within the
+normal import size and row limits. Import preserves notes, favourites,
+state and ratings for new saves and leaves visibility private. Other
+sections are portable data for the owner. Operators can clear expired
+artifacts with `python manage.py expire_data_exports`.

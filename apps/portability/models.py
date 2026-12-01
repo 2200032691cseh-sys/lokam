@@ -1,6 +1,7 @@
 import uuid
 
 from django.conf import settings
+from django.core.serializers.json import DjangoJSONEncoder
 from django.db import models
 
 
@@ -35,3 +36,14 @@ class ImportRow(models.Model):
                 name="portability_import_outcome",
             ),
         ]
+
+
+class ExportJob(models.Model):
+    public_id = models.UUIDField(default=uuid.uuid4, unique=True, editable=False)
+    owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
+    worker = models.OneToOneField(
+        "jobs.BackgroundJob", null=True, on_delete=models.SET_NULL
+    )
+    payload = models.JSONField(encoder=DjangoJSONEncoder, null=True)
+    expires_at = models.DateTimeField(null=True)
+    created_at = models.DateTimeField(auto_now_add=True)

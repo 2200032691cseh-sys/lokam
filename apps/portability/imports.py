@@ -1,6 +1,7 @@
 import csv
 import io
 import json
+from uuid import UUID
 from zipfile import BadZipFile, ZipFile
 
 from django.core.exceptions import ValidationError
@@ -11,7 +12,7 @@ from apps.catalogue.models import ItemKind
 from apps.catalogue.services import public_items, resolve_exact
 from apps.jobs.services import active_lease, enqueue
 from apps.libraries.models import STATE_OPTIONS, SaveState, UserItem
-from apps.libraries.services import save_manual_item
+from apps.libraries.services import available_items, save_manual_item
 
 from .models import ImportJob, ImportRow
 
@@ -74,6 +75,12 @@ def _rows(raw, source, default_kind):
                 yield {"title": line, "kind": default_kind}
     elif source == "json":
         data = json.loads(raw.decode("utf-8-sig"))
+        if (
+            isinstance(data, dict)
+            and data.get("format") == "lokam-export"
+            and data.get("version") == 1
+        ):
+            data = data.get("library")
         if not isinstance(data, list):
             raise ValidationError("The JSON file must contain a list of items.")
         yield from data
@@ -102,12 +109,16 @@ def _normalize(row):
         raise ValueError
     title = row.get("title")
     kind = row.get("kind")
+    reference = row.get("item_ref") or ""
+    if not isinstance(reference, str):
+        raise ValueError
+    item_ref = str(UUID(reference)) if reference else ""
     if (
         not isinstance(title, str)
         or not title.strip()
         or "\0" in title
         or len(title) > 240
-        or kind not in SUPPORTED_KINDS
+        or kind not in (ItemKind.values if item_ref else SUPPORTED_KINDS)
     ):
         raise ValueError
     title.encode("utf-8")
@@ -125,6 +136,16 @@ def _normalize(row):
         if not 0 <= rating <= 5:
             raise ValueError
     isbn = row.get("isbn") or ""
+    note = row.get("note") or ""
+    favourite = row.get("favourite", False)
+    if (
+        not isinstance(note, str)
+        or len(note) > 4000
+        or "\0" in note
+        or not isinstance(favourite, bool)
+    ):
+        raise ValueError
+    note.encode("utf-8")
     if isbn:
         if kind != ItemKind.BOOK or not isinstance(isbn, str):
             raise ValueError
@@ -136,6 +157,9 @@ def _normalize(row):
         "state": state,
         "rating": rating or None,
         "isbn": isbn,
+        "note": note,
+        "favourite": favourite,
+        "item_ref": item_ref,
     }
 
 
@@ -196,6 +220,25 @@ def confirm(owner, public_id):
 
 
 def _save_import(owner, data):
+    defaults = {
+        "state": data["state"],
+        "rating": data["rating"],
+        "note": data.get("note", ""),
+        "favourite": data.get("favourite", False),
+    }
+    if data.get("item_ref"):
+        item = (
+            available_items(owner)
+            .select_for_update()
+            .filter(public_id=data["item_ref"], kind=data["kind"])
+            .first()
+        )
+        if item:
+            return UserItem.objects.get_or_create(
+                owner=owner, item=item, defaults=defaults
+            )
+        if data["kind"] not in SUPPORTED_KINDS:
+            raise ValidationError("The catalogue reference is no longer available.")
     match = resolve_exact([(Namespace.ISBN, data["isbn"])]) if data["isbn"] else None
     canonical = (
         match
@@ -206,14 +249,14 @@ def _save_import(owner, data):
         return UserItem.objects.get_or_create(
             owner=owner,
             item=match,
-            defaults={"state": data["state"], "rating": data["rating"]},
+            defaults=defaults,
         )
     return save_manual_item(
         owner,
         kind=data["kind"],
         title=data["title"],
         year=data["year"],
-        saved_defaults={"state": data["state"], "rating": data["rating"]},
+        saved_defaults=defaults,
         with_outcome=True,
     )
 
@@ -226,7 +269,11 @@ def run_import(job):
                 return
             row = batch.rows.select_for_update().get(pk=pk)
             if row.outcome == "pending":
-                row.saved, created = _save_import(batch.owner, row.payload)
-                row.outcome = "saved" if created else "existing"
+                try:
+                    row.saved, created = _save_import(batch.owner, row.payload)
+                except ValidationError:
+                    row.outcome = "invalid"
+                else:
+                    row.outcome = "saved" if created else "existing"
                 row.payload = {}
                 row.save(update_fields=["saved", "outcome", "payload"])

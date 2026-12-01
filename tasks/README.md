@@ -59,6 +59,7 @@
 | LOK-053 | Complete locally | Implemented staff MFA, assigned evidence, audited decisions and independent appeals. See [progress](../docs/progress.md). |
 | LOK-054 | Complete locally | Verified private notifications, deduplication, relationship revocation and bilateral block suppression. |
 | LOK-055 | Implemented locally | Verified preview, permissions, malformed inputs and worker retry. Real third-party fixtures remain open. |
+| LOK-056 | Complete locally | Verified versioned JSON, reauthentication, owner-only media references, expiry and library roundtrip. |
 
 LOK-017 tests the architecture end to end with one user. LOK-058 is optional. LOK-067 is private beta and LOK-068 is the public launch gate.
 

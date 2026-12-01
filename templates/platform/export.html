@@ -1,0 +1,21 @@
+{% extends "platform/base.html" %}
+{% block title %}Export your data | Lokam{% endblock %}
+{% block content %}
+<h1>Export your data</h1>
+{% if export %}
+  {% if export.worker %}<p>Export status {{ export.worker.get_state_display }}</p>{% endif %}
+  {% if ready %}
+    <p>The JSON file expires {{ export.expires_at }}.</p>
+    <form method="post">{% csrf_token %}{{ form.as_div }}<button type="submit">Download JSON</button></form>
+  {% elif export.expires_at %}
+    <p>This download has expired.</p>
+  {% endif %}
+  <p><a href="{% url 'portability:export' %}">Back to exports</a></p>
+{% else %}
+  <p>Your export contains your records and permitted references. It is available for 24 hours after preparation.</p>
+  <form method="post">{% csrf_token %}{{ form.as_div }}<button type="submit">Request export</button></form>
+  {% if exports %}<h2>Recent exports</h2><ul>{% for row in exports %}
+    <li><a href="{% url 'portability:export-detail' row.public_id %}">Export requested {{ row.created_at }}</a></li>
+  {% endfor %}</ul>{% endif %}
+{% endif %}
+{% endblock %}

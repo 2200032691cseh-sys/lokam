@@ -48,6 +48,7 @@ INSTALLED_APPS = [
 ]
 LOKAM_JOB_HANDLERS = {
     "library-import": "apps.portability.imports.run_import",
+    "library-export": "apps.portability.exports.run_export",
     "account-mail": "apps.accounts.services.send_account_mail",
     "process-media": "apps.media.services.process_media",
     "delete-media": "apps.media.services.delete_media",

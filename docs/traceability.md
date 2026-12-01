@@ -43,6 +43,7 @@ The [task index](../tasks/README.md) maps all 69 tasks to the original brief. Th
 | Moderation (§3, §6, §19, §27) | test_lok_053 covers the staff MFA gate, assignment, evidence isolation, removal, appeal, restoration and audit sequence. |
 | Essential notifications (§6, §11) | test_lok_054 covers recipient scoping, deduplication, follow revocation, blocking and evidence redaction. |
 | Imports (§6–7, §21) | test_lok_055 covers preview, private saves, synthetic format contracts, size rejection and row recovery. Real third-party fixtures remain unverified. |
-| Pending requirements | LOK-056–069 list the required checks and dependencies. |
+| Exports (§6, §21) | test_lok_056 covers reauthentication, expiry, media reference rights, a versioned library roundtrip and spreadsheet-like values as JSON. |
+| Pending requirements | LOK-057–069 list the required checks and dependencies. |
 
 Passing these checks establishes the behaviours they exercise. The default suite skips opt-in live-provider tests.

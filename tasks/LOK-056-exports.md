@@ -1,6 +1,6 @@
 # LOK-056 Exports
 
-**Status** Planned. Architecture and task authorization required before implementation.
+**Status** Complete locally. See [verification](../docs/progress.md) and [export handling](../docs/privacy.md).
 
 ## Problem being solved
 
