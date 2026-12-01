@@ -47,6 +47,7 @@ The [task index](../tasks/README.md) maps all 69 tasks to the original brief. Th
 | Account erasure (§6, §21) | test_lok_057 covers confirmation, authentication freeze, interrupted object cleanup, shared catalogue preservation and repeatable simulated restore replay. |
 | Optional conversation (§10) | test_lok_058 verifies the route is unavailable. The synthetic admission experiment failed its citation and safety checks. |
 | Help and policies (§6, §27) | test_lok_059 covers staff-only drafts and support links. Named review and publication are pending. |
-| Pending requirements | LOK-060–069 list the required checks and dependencies. |
+| Staging (§23, §26) | test_lok_060 exercises local app, database, storage and worker checks. Hosted account capabilities remain unverified. |
+| Pending requirements | LOK-061–069 list the required checks and dependencies. |
 
 Passing these checks establishes the behaviours they exercise. The default suite skips opt-in live-provider tests.

@@ -47,6 +47,7 @@ INSTALLED_APPS = [
     "apps.media",
 ]
 LOKAM_JOB_HANDLERS = {
+    "ops-smoke": "apps.jobs.probes.staging_probe",
     "library-import": "apps.portability.imports.run_import",
     "library-export": "apps.portability.exports.run_export",
     "account-erasure": "apps.portability.erasure.run_erasure",

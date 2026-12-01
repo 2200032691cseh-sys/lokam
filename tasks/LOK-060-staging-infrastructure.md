@@ -1,6 +1,6 @@
 # LOK-060 Staging infrastructure
 
-**Status** Planned. Architecture and task authorization required before implementation.
+**Status** Local preflight verified. Hosted staging provisioning and verification remain open.
 
 ## Problem being solved
 

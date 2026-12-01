@@ -1,5 +1,21 @@
 # Verified development progress
 
+## LOK-060 Staging Preflight
+
+Prepared production-like HTTPS, database TLS, SMTP and storage settings
+and a staging probe for app response, schema, private storage and a real
+worker claim. The two focused checks passed against local fixtures, including
+rejection of a nested journal path. Standard regression passed 106 tests
+with 32 opt-in cases skipped. Local quality gates passed and the runtime
+lock audit found no known vulnerabilities.
+
+Hosted credentials, billing/quota evidence, live mail delivery, persistent
+storage independence and staging rollback remain open. The local fixture
+preflight does not verify hosted staging.
+
+Continue the isolated restore drill in
+[LOK-061 Backup and Restore Drills](../tasks/LOK-061-backup-and-restore-drills.md).
+
 ## LOK-059 Help and Policy Drafts
 
 Added staff-only draft Help, About, privacy, terms, community guidelines,
@@ -10,9 +26,6 @@ The standard suite passed 104 tests with 32 opt-in cases skipped. The
 focused checks passed for scope, no-store responses and keyboard-only
 navigation in Edge at 320px and 1280px. Local quality gates passed.
 Named reviewer sign-off and serviced support and rights contacts remain open.
-
-Continue independent work with
-[LOK-060 Staging Infrastructure](../tasks/LOK-060-staging-infrastructure.md).
 
 ## LOK-058 Optional Conversation Admission Check
 

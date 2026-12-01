@@ -1,11 +1,17 @@
 """Fail closed when production configuration is incomplete."""
 
+import os
+from pathlib import Path
 from urllib.parse import urlsplit
 
 from django.core.exceptions import ImproperlyConfigured
+from django.core.validators import validate_email
 
 from .base import *  # noqa: F403
-from .base import DATABASES, required_setting
+from .base import DATABASES as BASE_DATABASES
+from .base import MIDDLEWARE as BASE_MIDDLEWARE
+from .base import STORAGES as BASE_STORAGES
+from .base import required_setting
 
 SECRET_KEY = required_setting("LOKAM_SECRET_KEY")
 ALLOWED_HOSTS = [
@@ -18,13 +24,19 @@ if not ALLOWED_HOSTS or any(
 ):
     raise ImproperlyConfigured("LOKAM_ALLOWED_HOSTS must contain explicit hostnames.")
 
-DATABASES["default"] = {
-    **DATABASES["default"],
-    "HOST": required_setting("LOKAM_DB_HOST"),
-    "NAME": required_setting("LOKAM_DB_NAME"),
-    "USER": required_setting("LOKAM_DB_USER"),
-    "PASSWORD": required_setting("LOKAM_DB_PASSWORD"),
-    "OPTIONS": {"connect_timeout": 5, "sslmode": "verify-full"},
+DATABASES = {
+    "default": {
+        **BASE_DATABASES["default"],
+        "HOST": required_setting("LOKAM_DB_HOST"),
+        "NAME": required_setting("LOKAM_DB_NAME"),
+        "USER": required_setting("LOKAM_DB_USER"),
+        "PASSWORD": required_setting("LOKAM_DB_PASSWORD"),
+        "OPTIONS": {
+            "connect_timeout": 5,
+            "sslmode": "verify-full",
+            "sslrootcert": os.environ.get("LOKAM_DB_SSLROOTCERT", "system"),
+        },
+    }
 }
 
 LOKAM_PUBLIC_ORIGIN = required_setting("LOKAM_PUBLIC_ORIGIN").rstrip("/")
@@ -44,3 +56,49 @@ SECURE_HSTS_SECONDS = 31_536_000
 SECURE_CONTENT_TYPE_NOSNIFF = True
 SESSION_COOKIE_SECURE = True
 CSRF_COOKIE_SECURE = True
+
+if os.environ.get("LOKAM_TRUST_PROXY_TLS") == "1":
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+
+private_root = Path(required_setting("LOKAM_PRIVATE_STORAGE_ROOT"))
+journal_root = Path(required_setting("LOKAM_ERASURE_JOURNAL"))
+if not all(root.is_absolute() for root in (private_root, journal_root)):
+    raise ImproperlyConfigured("Storage and erasure journal roots must be absolute.")
+if private_root.resolve().is_relative_to(
+    journal_root.resolve()
+) or journal_root.resolve().is_relative_to(private_root.resolve()):
+    raise ImproperlyConfigured("Storage and erasure journal roots must be separate.")
+
+STORAGES = {
+    **BASE_STORAGES,
+    "private": {
+        **BASE_STORAGES["private"],
+        "OPTIONS": {
+            "location": private_root,
+            "file_permissions_mode": 0o600,
+            "directory_permissions_mode": 0o700,
+        },
+    },
+    "erasure": {
+        **BASE_STORAGES["erasure"],
+        "OPTIONS": {**BASE_STORAGES["erasure"]["OPTIONS"], "location": journal_root},
+    },
+    "staticfiles": {
+        "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage"
+    },
+}
+MIDDLEWARE = [
+    BASE_MIDDLEWARE[0],
+    "whitenoise.middleware.WhiteNoiseMiddleware",
+    *BASE_MIDDLEWARE[1:],
+]
+
+EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
+EMAIL_HOST = required_setting("LOKAM_SMTP_HOST")
+EMAIL_HOST_USER = required_setting("LOKAM_SMTP_USER")
+EMAIL_HOST_PASSWORD = required_setting("LOKAM_SMTP_PASSWORD")
+EMAIL_PORT = 587
+EMAIL_USE_TLS = True
+EMAIL_TIMEOUT = 5
+DEFAULT_FROM_EMAIL = required_setting("LOKAM_DEFAULT_FROM_EMAIL")
+validate_email(DEFAULT_FROM_EMAIL)

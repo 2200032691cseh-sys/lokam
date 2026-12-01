@@ -15,3 +15,36 @@ Proposal for development and private beta. Official plan documents reviewed Nove
 Develop on native Windows with uv, PostgreSQL and local filesystem media. Use Linux WSGI production build with locked dependencies and collected static assets. Start with buildpacks if sufficient; Docker requires a demonstrated packaging benefit. Configure environment variables for DB TLS, pool limits, hosts, provider keys, sender and storage. Run expand-only migrations with dedicated credentials before routing traffic. Run deploy checks and smoke tests. Revert to the prior image only with compatible schema. Use direct DB connections for migrations and backups; exercise portable pg_dump and S3-compatible migration.
 
 Use a bounded command via monitored local scheduling for beta or a hosting-supported runner where verified. Recovery email requires measured delivery and must outlive crashes; a delayed schedule alone is insufficient. No scheduler or worker SLA has been verified. Public release depends on meeting recovery, accessibility, latency, email, backup, legal and quota gates. If the free tier fails, keep the beta bounded and choose an approved paid or otherwise verified host for launch.
+
+## Staging preflight
+
+Configure `config.settings.production` with the HTTPS origin, explicit
+hosts, verified PostgreSQL TLS, SMTP credentials and separate absolute,
+persistent paths for private files and the erasure journal. A trusted proxy
+must replace inbound forwarding headers before enabling
+`LOKAM_TRUST_PROXY_TLS=1`. Serve static files with WhiteNoise after
+collecting the manifest.
+
+```text
+uv sync --locked --no-dev
+uv run --locked python manage.py check --deploy --fail-level WARNING
+uv run --locked python manage.py migrate --plan
+uv run --locked python manage.py collectstatic --noinput
+uv run --locked gunicorn config.wsgi:application
+uv run --locked python scripts/deployment/preflight.py --smtp --enqueue-worker
+uv run --locked python scripts/deployment/preflight.py --worker-id <probe-uuid>
+```
+
+Apply migrations with the staging migration role before running the
+preflight. The script checks PostgreSQL 17, current migrations, TLS,
+`pg_trgm`, the Django landing response and a private write/read/delete
+roundtrip for each storage alias. The optional SMTP step authenticates
+without delivering a message. The worker probe proves a claim executed
+when a configured runner handles it. Run an account verification and
+recovery delivery test with an approved recipient, verify provider quotas
+in the enrolled accounts, measure worker cadence, and record rollback
+evidence before calling staging verified.
+
+No external staging accounts, sender, domain or storage were provisioned
+for this check. Persistent mount independence, real SMTP delivery, quotas,
+provider capability and service rollback remain unverified.
