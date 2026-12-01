@@ -58,3 +58,40 @@ class Block(models.Model):
                 name="social_block_distinct_members",
             ),
         ]
+
+
+class Notification(models.Model):
+    class Kind(models.TextChoices):
+        REQUEST = "request", "New follow request"
+        FOLLOWED = "followed", "New follower"
+        APPROVED = "approved", "Follow request approved"
+        DECISION = "decision", "Moderation case updated"
+
+    recipient = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
+    dedup_key = models.CharField(max_length=80)
+    kind = models.CharField(max_length=12, choices=Kind.choices)
+    follow = models.ForeignKey(Follow, null=True, on_delete=models.CASCADE)
+    action = models.ForeignKey(
+        "moderation.ModerationAction", null=True, on_delete=models.CASCADE
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=("recipient", "dedup_key"), name="social_unique_notice"
+            ),
+            models.CheckConstraint(
+                condition=(
+                    models.Q(
+                        kind__in=["request", "followed", "approved"],
+                        follow__isnull=False,
+                        action__isnull=True,
+                    )
+                    | models.Q(
+                        kind="decision", follow__isnull=True, action__isnull=False
+                    )
+                ),
+                name="social_notice_subject_matches_kind",
+            ),
+        ]

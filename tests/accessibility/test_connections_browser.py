@@ -5,13 +5,14 @@ from django.contrib.auth import get_user_model
 from django.urls import reverse
 
 from apps.accounts.middleware import SESSION_GENERATION_KEY
+from apps.social.services import change_follow
 
 
 @pytest.mark.skipif(
     os.environ.get("LOKAM_BROWSER_TESTS") != "1", reason="Requires Playwright and Edge"
 )
 @pytest.mark.django_db(transaction=True)
-def test_lok_049_lok_051_lok_052_connection_controls(client, live_server):
+def test_lok_049_lok_051_lok_052_lok_054_connection_controls(client, live_server):
     from playwright.sync_api import sync_playwright
 
     users = get_user_model()
@@ -25,9 +26,10 @@ def test_lok_049_lok_051_lok_052_connection_controls(client, live_server):
     session = client.session
     session[SESSION_GENERATION_KEY] = owner.session_generation
     session.save()
-    with sync_playwright() as playwright:
-        browser = playwright.chromium.launch(channel="msedge")
-        for width in (320, 1280):
+    for width in (320, 1280):
+        change_follow(reader, owner.username, "follow")
+        with sync_playwright() as playwright:
+            browser = playwright.chromium.launch(channel="msedge")
             page = browser.new_page(
                 java_script_enabled=False, viewport={"width": width, "height": 720}
             )
@@ -40,7 +42,10 @@ def test_lok_049_lok_051_lok_052_connection_controls(client, live_server):
                     }
                 ]
             )
-            assert page.goto(live_server.url + reverse("social:connections")).ok
+            assert page.goto(live_server.url + reverse("social:notifications")).ok
+            assert page.get_by_text("New follow request from reader.").is_visible()
+            assert page.locator("body").evaluate("body => body.scrollWidth") <= width
+            page.get_by_role("link", name="View connections").press("Enter")
             page.get_by_label("Username").fill(reader.username)
             page.get_by_role("button", name="Follow or request access").press("Enter")
             page.get_by_role("button", name="Cancel request").wait_for()
@@ -62,4 +67,4 @@ def test_lok_049_lok_051_lok_052_connection_controls(client, live_server):
             assert toggle.is_checked()
             assert page.locator("body").evaluate("body => body.scrollWidth") <= width
             page.close()
-        browser.close()
+            browser.close()

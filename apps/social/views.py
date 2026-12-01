@@ -1,11 +1,23 @@
 from django import forms
 from django.contrib.auth.decorators import login_required
+from django.core.paginator import Paginator
 from django.shortcuts import redirect, render
 from django.views.decorators.cache import never_cache
-from django.views.decorators.http import require_http_methods
+from django.views.decorators.http import require_http_methods, require_safe
 
 from .models import Block, Follow
+from .notifications import available_notices
 from .services import change_block, change_follow
+
+
+@never_cache
+@login_required
+@require_safe
+def notifications(request):
+    page = Paginator(available_notices(request.user), 24).get_page(
+        request.GET.get("page")
+    )
+    return render(request, "platform/notifications.html", {"page_obj": page})
 
 
 class FollowForm(forms.Form):

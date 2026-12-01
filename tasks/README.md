@@ -57,6 +57,7 @@
 | LOK-051 | Complete locally | Verified opt-in, public saved-item overlap and private-origin exclusion. |
 | LOK-052 | Complete locally | Verified bilateral blocking, follow and request cancellation, private reporting and retry-safe throttling. |
 | LOK-053 | Complete locally | Implemented staff MFA, assigned evidence, audited decisions and independent appeals. See [progress](../docs/progress.md). |
+| LOK-054 | Complete locally | Verified private notifications, deduplication, relationship revocation and bilateral block suppression. |
 
 LOK-017 tests the architecture end to end with one user. LOK-058 is optional. LOK-067 is private beta and LOK-068 is the public launch gate.
 

@@ -21,6 +21,7 @@
         <a href="{% url 'libraries:index' %}">Saved items</a>
         <a href="{% url 'discovery:discover' %}">Discover</a>
         <a href="{% url 'social:connections' %}">Connections</a>
+        <a href="{% url 'social:notifications' %}">Notifications</a>
         <form method="post" action="{% url 'accounts:logout' %}">
           {% csrf_token %}
           <button type="submit">Log out</button>

@@ -6,6 +6,7 @@ from apps.core.policies import Visibility
 from apps.profiles.models import Profile
 
 from .models import Block, Follow
+from .notifications import Kind, follow_notice
 
 
 def _locked_peer(actor, username):
@@ -55,17 +56,23 @@ def change_follow(actor, username, action):
         immediate = Profile.objects.filter(
             user=peer, visibility=Visibility.PUBLIC
         ).exists()
-        Follow.objects.get_or_create(
+        follow, created = Follow.objects.get_or_create(
             follower=actor,
             target=peer,
             defaults={
                 "state": Follow.State.ACCEPTED if immediate else Follow.State.PENDING
             },
         )
+        if created:
+            follow_notice(follow, Kind.FOLLOWED if immediate else Kind.REQUEST, peer)
     elif action == "unfollow":
         outgoing.delete()
     elif action == "approve":
-        incoming.filter(state=Follow.State.PENDING).update(state=Follow.State.ACCEPTED)
+        pending = incoming.filter(state=Follow.State.PENDING).first()
+        if pending:
+            pending.state = Follow.State.ACCEPTED
+            pending.save(update_fields=["state"])
+            follow_notice(pending, Kind.APPROVED, peer)
     elif action == "reject":
         incoming.filter(state=Follow.State.PENDING).delete()
     elif action == "remove":

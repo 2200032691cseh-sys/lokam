@@ -4,6 +4,7 @@ from django.db import transaction
 
 from apps.collections.models import Collection
 from apps.profiles.models import Profile
+from apps.social.notifications import decision_notices
 
 from .models import AuditEvent, ModerationAction, Report
 
@@ -22,10 +23,12 @@ def can(user, permission):
 
 
 def _record(report, actor, action, reason=""):
-    ModerationAction.objects.create(
+    entry = ModerationAction.objects.create(
         report=report, actor=actor, action=action, reason=reason
     )
     AuditEvent.objects.create(report=report, actor=actor, event=action)
+    if action in {"close", "remove", "uphold", "restore"}:
+        decision_notices(entry, report)
 
 
 @transaction.atomic

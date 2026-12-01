@@ -1,0 +1,17 @@
+{% extends "platform/base.html" %}
+{% block title %}Notifications | Lokam{% endblock %}
+{% block content %}
+<h1>Notifications</h1>
+<ul>{% for notice in page_obj %}
+  <li>
+    {% if notice.kind == "approved" %}
+      {{ notice.follow.target.username }} approved your follow request. <a href="{% url 'social:connections' %}">View connections</a>
+    {% elif notice.follow %}
+      {{ notice.get_kind_display }} from {{ notice.follow.follower.username }}. <a href="{% url 'social:connections' %}">View connections</a>
+    {% else %}
+      {{ notice.get_kind_display }}. <a href="{% url 'moderation:appeals' %}">View appeal options</a>
+    {% endif %}
+  </li>
+{% empty %}<li>No notifications.</li>{% endfor %}</ul>
+{% include "components/pagination.html" %}
+{% endblock %}

@@ -1,5 +1,19 @@
 # Verified development progress
 
+## LOK-054 Essential Notifications
+
+Added an authenticated, paginated inbox with transactional follow and
+moderation events. Unique recipient keys prevent duplicate notices.
+Revocation and blocks suppress affected rows. Moderation notices display
+generic text without case evidence or staff identities.
+
+The standard PostgreSQL suite passed 98 tests with 28 opt-in cases skipped.
+The focused run passed two tests, including keyboard navigation without
+JavaScript in Edge at 320px and 1280px. Lint, formatting, typing, boundary,
+documentation, secret, Django and migration drift checks passed.
+
+Resume with [LOK-055 Imports](../tasks/LOK-055-imports.md).
+
 ## LOK-053 Moderator and Administrator Tools
 
 Implemented staff TOTP verification, separate triage and review permissions,
@@ -15,9 +29,6 @@ boundary, documentation, Django and migration drift checks passed.
 The focused LOK-053 rerun passed two tests, including authenticator
 selection and keyboard submission in Edge with JavaScript disabled.
 The moderation screen fit at 320px and 1280px.
-
-The next dependency is
-[LOK-054 Essential Notifications](../tasks/LOK-054-essential-notifications.md).
 
 ## LOK-052 Blocking and Reporting
 

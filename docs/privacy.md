@@ -42,3 +42,10 @@ Members manage their own blocks in Connections. Blocking cancels follows
 and requests in both directions. Unblocking leaves those relationships
 cleared. Direct personal views, search and suggestions apply the bilateral
 filter to signed-in members.
+
+Notifications are private to the recipient. Follow notices check the
+current connection and bilateral blocks before displaying names. An
+approval replaces the pending notification, and removing the relationship
+removes its notices. Moderation updates carry only generic text and the
+appeals link. Reasons, evidence, and staff identities stay in the scoped
+case workflow. The inbox excludes updates between blocked members.
