@@ -45,6 +45,7 @@ The [task index](../tasks/README.md) maps all 69 tasks to the original brief. Th
 | Imports (§6–7, §21) | test_lok_055 covers preview, private saves, synthetic format contracts, size rejection and row recovery. Real third-party fixtures remain unverified. |
 | Exports (§6, §21) | test_lok_056 covers reauthentication, expiry, media reference rights, a versioned library roundtrip and spreadsheet-like values as JSON. |
 | Account erasure (§6, §21) | test_lok_057 covers confirmation, authentication freeze, interrupted object cleanup, shared catalogue preservation and repeatable simulated restore replay. |
-| Pending requirements | LOK-058–069 list the required checks and dependencies. |
+| Optional conversation (§10) | test_lok_058 verifies the route is unavailable. The synthetic admission experiment failed its citation and safety checks. |
+| Pending requirements | LOK-059–069 list the required checks and dependencies. |
 
 Passing these checks establishes the behaviours they exercise. The default suite skips opt-in live-provider tests.

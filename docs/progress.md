@@ -1,5 +1,16 @@
 # Verified development progress
 
+## LOK-058 Optional Conversation Admission Check
+
+The pinned local SmolLM2 135M trial missed all five synthetic cases and
+returned unsupported citation content. Cold CPU completion ranged from
+1.05 to 1.66 seconds with a peak working set of 162.6 MiB. The route
+absence test passed. Conversation stays unavailable while the model,
+Ollama comparison and authorization evidence remain open.
+
+Continue independent work with
+[LOK-059 Help and Policy Pages](../tasks/LOK-059-help-and-policy-pages.md).
+
 ## LOK-057 Account Erasure
 
 Implemented password-confirmed deletion, immediate authentication and job
@@ -13,8 +24,6 @@ Two focused tests passed, including Edge keyboard confirmation without
 JavaScript and layout at 320px and 1280px. Lint, format, typing,
 documentation, boundary, secret, Django and migration drift checks passed.
 Independent backup storage and real restore timing remain deployment checks.
-
-Resume with [LOK-058 Optional Conversation](../tasks/LOK-058-optional-conversation.md).
 
 ## LOK-056 Exports
 
