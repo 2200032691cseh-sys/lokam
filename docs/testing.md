@@ -33,3 +33,13 @@ before operational release.
 LOK-063 checks the local Edge route matrix with axe-core and keyboard
 navigation. The browser suite also tests core workflows without JavaScript.
 Manual NVDA and staging coverage remain separate acceptance evidence.
+
+LOK-065 measured a local fixture with 1,000 catalogue rows and 40 tagged
+items. Indexed search was 320.63 ms on the first request and 185.69 ms
+warm p95 across 25 requests. Discover was 221.43 ms initially and 66.85 ms
+warm p95. A manual worker claim lagged 16.32 ms. One Edge search navigation
+reported LCP 492 ms and zero layout shift. Its interaction observer recorded
+no qualifying event, so INP remains unmeasured. Initial queries are the
+first calls in the fixture, without a forced server or database restart.
+These figures establish a local baseline. Staging cold starts, concurrent
+load, INP and scheduler cadence remain open.

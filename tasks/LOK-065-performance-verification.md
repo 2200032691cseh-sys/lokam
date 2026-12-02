@@ -1,6 +1,6 @@
 # LOK-065 Performance verification
 
-**Status** Planned. Architecture and task authorization required before implementation.
+**Status** Local baseline recorded. Staging load, INP and runtime acceptance remain open.
 
 ## Problem being solved
 

@@ -1,5 +1,13 @@
 # Verified development progress
 
+## LOK-065 Performance Baseline
+
+The opt-in local workload passed with warm p95 of 185.69 ms for search and
+66.85 ms for Discover. One Edge search navigation yielded LCP 492 ms and
+CLS 0. INP, hosted cold starts, concurrency and job cadence remain unmeasured.
+
+Continue with [LOK-066 Full Regression](../tasks/LOK-066-full-regression.md).
+
 ## LOK-064 Security Verification
 
 Added production content security policy and protected password and OTP
@@ -7,8 +15,6 @@ diagnostics. Local tests passed for the browser policy, sensitive POST
 CSRF requirements and staff authorization. Edge completed a real local
 login without JavaScript using the origin-only form referrer policy.
 Hosted security verification remains open. Optional inference stays unavailable.
-
-Continue with [LOK-065 Performance Verification](../tasks/LOK-065-performance-verification.md).
 
 ## LOK-063 Accessibility Verification
 
