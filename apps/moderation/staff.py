@@ -5,6 +5,7 @@ from django.core.paginator import Paginator
 from django.db.models import Q
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.cache import never_cache
+from django.views.decorators.debug import sensitive_post_parameters
 from django.views.decorators.http import require_http_methods
 from django_otp import login as otp_login
 from django_otp.forms import OTPTokenForm
@@ -57,6 +58,7 @@ def _render(request, template, context):
 
 @never_cache
 @login_required
+@sensitive_post_parameters("otp_token")
 @require_http_methods(["GET", "POST"])
 def verify(request):
     _staff(request.user)

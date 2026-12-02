@@ -90,6 +90,7 @@ STORAGES = {
 MIDDLEWARE = [
     BASE_MIDDLEWARE[0],
     "whitenoise.middleware.WhiteNoiseMiddleware",
+    "config.browser_security.content_security_policy",
     *BASE_MIDDLEWARE[1:],
 ]
 

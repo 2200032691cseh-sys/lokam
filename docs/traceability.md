@@ -50,6 +50,7 @@ The [task index](../tasks/README.md) maps all 69 tasks to the original brief. Th
 | Staging (§23, §26) | test_lok_060 exercises local app, database, storage and worker checks. Hosted account capabilities remain unverified. |
 | Backup and restore (§25–26) | test_lok_061 compares encrypted bundle media hashes and replays erasures against a fresh PostgreSQL database. Staging cadence and recovery targets remain open. |
 | Operational monitoring (§26) | test_lok_062 covers generic readiness failure, redacted metrics, local incident routing and signing-key rollover. Hosted response is pending. |
-| Pending requirements | LOK-063–069 list the required checks and dependencies. |
+| Local accessibility and security (§12, §18–21, §24–25) | test_lok_063 covers automated axe, headings and reflow. test_lok_064 covers headers, CSRF, staff scope and browser login. Manual and hosted checks remain open. |
+| Pending requirements | LOK-065–069 list the required checks and dependencies. |
 
 Passing these checks establishes the behaviours they exercise. The default suite skips opt-in live-provider tests.

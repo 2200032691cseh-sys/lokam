@@ -1,5 +1,15 @@
 # Verified development progress
 
+## LOK-064 Security Verification
+
+Added production content security policy and protected password and OTP
+diagnostics. Local tests passed for the browser policy, sensitive POST
+CSRF requirements and staff authorization. Edge completed a real local
+login without JavaScript using the origin-only form referrer policy.
+Hosted security verification remains open. Optional inference stays unavailable.
+
+Continue with [LOK-065 Performance Verification](../tasks/LOK-065-performance-verification.md).
+
 ## LOK-063 Accessibility Verification
 
 The local Edge axe check passed across 40 routes, including the 20 profile
@@ -7,8 +17,6 @@ pages. Added the missing Home heading and verified one top-level heading
 per tested route, 320px reflow, keyboard skip navigation and simulated
 200% zoom on the landing page. The earlier full local browser run passed
 26 tests. Manual NVDA and deployed-state review remain open.
-
-Continue with [LOK-064 Security Verification](../tasks/LOK-064-security-verification.md).
 
 ## LOK-062 Operational Monitoring
 

@@ -4,6 +4,7 @@ from django.contrib.auth import authenticate, login, logout
 from django.db import IntegrityError, transaction
 from django.shortcuts import redirect, render
 from django.views.decorators.cache import never_cache
+from django.views.decorators.debug import sensitive_post_parameters
 from django.views.decorators.http import require_http_methods, require_POST
 
 from apps.profiles.services import create_profile
@@ -21,11 +22,13 @@ from .services import (
 
 
 def _form(request, form, title, submit, **context):
-    return render(
+    response = render(
         request,
         "accounts/form.html",
         {"form": form, "title": title, "submit": submit, **context},
     )
+    response.headers["Referrer-Policy"] = "strict-origin"
+    return response
 
 
 def _email_notice(request):
@@ -37,6 +40,7 @@ def _invalid_link(request, retry):
 
 
 @never_cache
+@sensitive_post_parameters("password", "password_confirmation")
 @require_http_methods(["GET", "POST"])
 def signup(request):
     form = SignUpForm(request.POST if request.method == "POST" else None)
@@ -64,6 +68,7 @@ def signup(request):
 
 
 @never_cache
+@sensitive_post_parameters("password")
 @require_http_methods(["GET", "POST"])
 def signin(request):
     form = LoginForm(request.POST if request.method == "POST" else None)
@@ -125,6 +130,7 @@ def verify(request, reference, token):
 
 
 @never_cache
+@sensitive_post_parameters("password", "password_confirmation")
 @require_http_methods(["GET", "POST"])
 def reset(request, reference, token):
     match = resolve_mail(reference, token, Purpose.RESET)
