@@ -43,3 +43,26 @@ no qualifying event, so INP remains unmeasured. Initial queries are the
 first calls in the fixture, without a forced server or database restart.
 These figures establish a local baseline. Staging cold starts, concurrent
 load, INP and scheduler cadence remain open.
+
+## Production regression evidence
+
+The combined local run passed 147 tests, with one pgvector-only skip. It
+enabled browser, axe, backup, performance and live read-only provider
+checks. An isolated pgvector rerun passed three focused tests. Runtime
+deployment and legal evidence remain separate from the local results.
+
+| Requirement in §32 | Local evidence | Release evidence still required |
+|---|---|---|
+| Independent registration and recovery | LOK-010, LOK-064, LOK-066 | Real sender, verification and recovery delivery. |
+| Website management and 20 personal pages | LOK-011, LOK-019–038, LOK-063 | Deployed-state and manual accessibility checks. |
+| Provider metadata and images, manual entry and provider failures | LOK-014–018 and domain coverage | Live provider availability, quota and rights checks on the release account. |
+| Single-user cross-domain recommendations and accurate explanations | LOK-017, LOK-045, LOK-048, LOK-066 | Private beta relevance feedback with representative data. |
+| Visibility, search privacy and social safety | LOK-011, LOK-040, LOK-049–054, LOK-064 | Hosted access and revocation checks. |
+| Secure media uploads | LOK-018, LOK-033, LOK-064 | Persistent private storage on the release environment. |
+| Import and export | LOK-055, LOK-056 | Real, sanitized Goodreads and Letterboxd export fixtures. |
+| Account deletion | LOK-057 and LOK-061 | Erasure replay from an independently retained staging snapshot. |
+| Accessibility requirements and critical security | LOK-063, LOK-064 | Manual NVDA, hosted security and deployed accessibility review. |
+| Recoverable backups, deployment and rollback | LOK-060 and LOK-061 | Hosted migration, rollback, backup cadence and recovery drill. |
+| Operational monitoring | LOK-062 | Hosted alerts, named responder acknowledgement and rotation rehearsal. |
+| Licensing, legal approval and documented limitations | LOK-004, LOK-059 and the [operations decision](operations.md#production-decision) | Named reviews and approved rights and support contacts. |
+| Optional conversation disabled | LOK-058 and LOK-066 | The feature remains unavailable unless its separate gates pass. |

@@ -1,12 +1,24 @@
 # Verified development progress
 
+## LOK-066 Full Local Regression
+
+The combined suite passed 147 tests with one pgvector-only skip. It
+included the Edge browser suite, axe route matrix, live read-only provider
+checks, encrypted backup restore and performance collection. The
+separate PostgreSQL/pgvector run passed three checks, including the one
+skipped by the combined suite. The local registration-to-recommendation
+flow passed with semantic retrieval disabled.
+
+Local schema, formatting, lint, typing, documentation, boundary and
+secret checks passed. Django's strict deploy check passed against
+disposable configuration with explicit HSTS settings. Section 32
+release evidence is tracked in [testing](testing.md#production-regression-evidence).
+
 ## LOK-065 Performance Baseline
 
 The opt-in local workload passed with warm p95 of 185.69 ms for search and
 66.85 ms for Discover. One Edge search navigation yielded LCP 492 ms and
 CLS 0. INP, hosted cold starts, concurrency and job cadence remain unmeasured.
-
-Continue with [LOK-066 Full Regression](../tasks/LOK-066-full-regression.md).
 
 ## LOK-064 Security Verification
 

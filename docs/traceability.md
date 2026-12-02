@@ -52,6 +52,7 @@ The [task index](../tasks/README.md) maps all 69 tasks to the original brief. Th
 | Operational monitoring (§26) | test_lok_062 covers generic readiness failure, redacted metrics, local incident routing and signing-key rollover. Hosted response is pending. |
 | Local accessibility and security (§12, §18–21, §24–25) | test_lok_063 covers automated axe, headings and reflow. test_lok_064 covers headers, CSRF, staff scope and browser login. Manual and hosted checks remain open. |
 | Performance (§24–25) | test_lok_065 measures local request, browser and worker baselines. Hosted acceptance remains unverified. |
-| Pending requirements | LOK-066–069 list the required checks and dependencies. |
+| Full regression (§24, §32) | test_lok_066 verifies the local account-to-Discover flow with optional inference disabled. The combined suite and release matrix are recorded in testing.md. |
+| Pending requirements | LOK-067–069 require hosted beta, reviewers and a live release. |
 
 Passing these checks establishes the behaviours they exercise. The default suite skips opt-in live-provider tests.
