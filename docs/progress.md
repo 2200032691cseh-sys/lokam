@@ -1,5 +1,22 @@
 # Verified development progress
 
+## LOK-060 Isolated TLS Staging Drill
+
+Applied migrations to a fresh local PostgreSQL 17 database over
+hostname-verified TLS. The first static collection failed on Leaflet's
+missing source map. Removed the stale directive and verified the
+WhiteNoise manifest with a regression test.
+
+The second run passed strict Django deploy checks, the in-process HTTPS
+landing probe, schema verification, and write/read/delete for both
+storage aliases. The real worker command executed one leased probe and
+preflight confirmed completion. The database and both storage roots were
+isolated from development data.
+
+GitHub lists no staging environment or Actions secrets for this repository.
+Hosted staging, mail delivery, independent storage durability, and
+rollback remain unverified.
+
 ## LOK-067–069 Beta and Release
 
 Recorded the private-beta workflow, production no-go decision and

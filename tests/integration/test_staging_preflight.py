@@ -15,6 +15,22 @@ from scripts.deployment.preflight import (
 )
 
 
+def test_lok_060_collectstatic_builds_manifest_for_vendored_leaflet(settings, tmp_path):
+    from django.core.files.storage import storages
+
+    settings.STATIC_ROOT = tmp_path
+    settings.STORAGES = {
+        **settings.STORAGES,
+        "staticfiles": {
+            "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
+        },
+    }
+    call_command("collectstatic", interactive=False, verbosity=0)
+    hashed = storages["staticfiles"].stored_name("vendor/leaflet/leaflet.js")
+    assert hashed != "vendor/leaflet/leaflet.js"
+    assert (tmp_path / hashed).is_file()
+
+
 def test_lok_060_production_configuration_requires_distinct_storage(
     monkeypatch, tmp_path
 ):
