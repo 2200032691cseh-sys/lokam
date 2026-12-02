@@ -6,6 +6,7 @@
 {% if not page.enabled %}<p>This page is hidden from visitors.</p>{% endif %}
 {% if public_link %}<p><a href="{{ public_link }}">Public link to this page</a></p>{% endif %}
 {% if page.key == "home" %}
+  <h1>{{ profile.user.username }}</h1>
   {% if profile.introduction %}<p>{{ profile.introduction|linebreaksbr }}</p>{% endif %}
   {% if request.user.is_authenticated and not owner and not preview %}
     <p><a href="{% url 'social:connections' %}?username={{ profile.user.username|urlencode }}">Follow {{ profile.user.username }}</a></p>

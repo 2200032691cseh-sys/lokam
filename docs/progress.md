@@ -1,5 +1,15 @@
 # Verified development progress
 
+## LOK-063 Accessibility Verification
+
+The local Edge axe check passed across 40 routes, including the 20 profile
+pages. Added the missing Home heading and verified one top-level heading
+per tested route, 320px reflow, keyboard skip navigation and simulated
+200% zoom on the landing page. The earlier full local browser run passed
+26 tests. Manual NVDA and deployed-state review remain open.
+
+Continue with [LOK-064 Security Verification](../tasks/LOK-064-security-verification.md).
+
 ## LOK-062 Operational Monitoring
 
 Added generic health routes, redacted request signals and aggregate
@@ -10,8 +20,6 @@ tested signing-key rollover. Live routing and acknowledgement remain open.
 Two focused tests and 109 standard tests passed, with 33 opt-in cases
 skipped. Local lint, format, typing, docs, boundary, secret, Django and
 migration drift checks passed.
-
-Continue with [LOK-063 Accessibility Verification](../tasks/LOK-063-accessibility-verification.md).
 
 ## LOK-061 Backup and Restore Drill
 

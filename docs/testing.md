@@ -29,3 +29,7 @@ The LOK-062 tests cover health failure, aggregate alert routing to a
 local file, request-event redaction and signing-key rollover with
 disposable secrets. Complete a hosted acknowledgement and rotation drill
 before operational release.
+
+LOK-063 checks the local Edge route matrix with axe-core and keyboard
+navigation. The browser suite also tests core workflows without JavaScript.
+Manual NVDA and staging coverage remain separate acceptance evidence.

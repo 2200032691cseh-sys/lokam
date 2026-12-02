@@ -1,6 +1,6 @@
 # LOK-063 Accessibility verification
 
-**Status** Planned. Architecture and task authorization required before implementation.
+**Status** Local automated evidence verified. Manual NVDA and deployed-state review remain open.
 
 ## Problem being solved
 
