@@ -1,5 +1,14 @@
 # Verified development progress
 
+## LOK-060 Hosted Neon database
+
+Connected to the new Neon staging database on PostgreSQL 17 with
+hostname-verified client TLS. Applied 78 Django migrations to the empty
+database, confirmed no pending migrations, and verified that `pg_trgm`
+is installed. The staging connection string is kept in the ignored
+`.env.staging` file. Render application hosting, mail and hosted worker
+execution remain open.
+
 ## LOK-060 Isolated TLS Staging Drill
 
 Applied migrations to a fresh local PostgreSQL 17 database over
