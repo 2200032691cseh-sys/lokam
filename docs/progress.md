@@ -1,5 +1,18 @@
 # Verified development progress
 
+## Render staging preparation
+
+The scoped Render key successfully listed services. No `lokam-staging`
+service exists. Prepared a staging-only password gate and verified that
+anonymous requests cannot reach the app, readiness or static assets.
+Only the generic liveness response is public. Authenticated responses
+are marked private and non-cacheable.
+
+Render Free uses an internet-reachable URL. The verified branch is only
+local, and the GitHub repository is public. Publishing the branch and
+deploying the protected staging URL require approval. SMTP, durable
+private storage and hosted worker execution remain separate staging checks.
+
 ## LOK-060 Hosted Neon database
 
 Connected to the new Neon staging database on PostgreSQL 17 with
