@@ -70,6 +70,9 @@
 | LOK-064 | Local security evidence | Verified CSP, CSRF, staff scope and Edge login. Hosted security checks remain open. |
 | LOK-065 | Local baseline measured | Recorded synthetic search, Discover, browser and worker measurements. Staging acceptance remains open. |
 | LOK-066 | Local regression verified | Combined suite and isolated pgvector checks passed. Hosted release evidence remains open. |
+| LOK-067 | Beta preparation recorded | Hosted environment, bounded cohort and participant feedback remain open. |
+| LOK-068 | No-go recorded | Hosted acceptance, policy sign-off and production approval remain open. |
+| LOK-069 | Local probe verified | Live deployment, account and publication smoke, and rollback remain open. |
 
 LOK-017 tests the architecture end to end with one user. LOK-058 is optional. LOK-067 is private beta and LOK-068 is the public launch gate.
 

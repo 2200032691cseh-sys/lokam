@@ -24,3 +24,41 @@ The local drill tested a file sink and verified that rotating a disposable
 signing key invalidates old credentials when no fallback is installed.
 Live alert routing, acknowledgement, quota thresholds and production
 credential rotation still need evidence.
+
+## Private beta
+
+Private beta has no recorded cohort or hosted environment. Before
+inviting participants, record the approved revision, staging origin,
+named responder, invite cap, account expiry and recovery drill. Run
+one participant's workflow from verification email through save,
+cross-domain Discover, visibility changes, report, export and deletion.
+Record accessibility and privacy issues without copying private entries
+into the issue tracker. Recheck the hosted quota and review blockers
+before increasing the cohort.
+
+## Production decision
+
+The recorded decision is **no-go**. Confirm the following evidence against
+the revision proposed for release.
+
+| Gate | Evidence still required |
+|---|---|
+| Hosting and operations | Deployed staging revision, quota and billing checks, real sender and recovery mail, worker cadence, independent backup and acknowledged incident drill. |
+| Security and accessibility | Hosted access checks, manual NVDA and deployed-state review, and closure of release-blocking findings. |
+| Performance and recovery | Representative concurrent staging load, routed cold starts, INP and a timed recovery drill using independently retained backups. |
+| Policy and rights | Named policy reviewers, service operator and jurisdiction, rights and support contacts, and approval to publish the draft pages. |
+| Private beta | Approved cohort, quota and recovery evidence, and participant feedback with blocking issues resolved. |
+| Optional inference | Conversation remains unavailable after the failed candidate benchmark. A separate review is required before changing that state. |
+
+After approval, deploy the approved revision with compatible migrations.
+Run the staging preflight against the release environment and verify real
+registration, verification and recovery delivery, saving and discovery,
+public publication, and withdrawal. Keep the prior compatible revision
+available. Stop rollout when private evidence becomes accessible, essential
+mail or jobs fail, or recovery cannot be verified. Record the outcome and
+any rollback with the release revision. No live deployment or rollout is recorded.
+
+Run `uv run --locked python -m scripts.deployment.public_health APPROVED_ORIGIN`
+after deployment to check the landing page, liveness and readiness over
+verified HTTPS. This read-only probe has a local fixture test. Complete
+the real account and publication smoke before recording a release.

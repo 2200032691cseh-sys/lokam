@@ -1,5 +1,17 @@
 # Verified development progress
 
+## LOK-067–069 Beta and Release
+
+Recorded the private-beta workflow, production no-go decision and
+read-only release health check. The local LOK-069 probe test passed.
+No hosted staging or live release has been verified.
+
+Remaining external evidence includes staging credentials and hosted
+quota, sender and worker checks, independent backup and incident drills,
+real sanitized import fixtures, manual NVDA review, named policy and
+rights sign-offs, and a consented beta cohort. Public deployment follows
+the separate release approval and successful hosted smoke checks.
+
 ## LOK-066 Full Local Regression
 
 The combined suite passed 147 tests with one pgvector-only skip. It

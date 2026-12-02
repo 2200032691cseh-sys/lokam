@@ -1,6 +1,6 @@
 # LOK-069 Public release
 
-**Status** Planned. Architecture and task authorization required before implementation.
+**Status** Local health probe verified. Live deployment, smoke and rollback remain open.
 
 ## Problem being solved
 

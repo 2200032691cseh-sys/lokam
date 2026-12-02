@@ -1,6 +1,6 @@
 # LOK-068 Production readiness and legal review
 
-**Status** Planned. Architecture and task authorization required before implementation.
+**Status** No-go recorded. Hosted and named policy review evidence remain open.
 
 ## Problem being solved
 
