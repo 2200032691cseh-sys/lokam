@@ -25,6 +25,13 @@ must replace inbound forwarding headers before enabling
 `LOKAM_TRUST_PROXY_TLS=1`. Serve static files with WhiteNoise after
 collecting the manifest.
 
+Django's strict deployment check also reports HSTS subdomain and preload
+warnings until the operator verifies the host policy. Set
+`LOKAM_HSTS_INCLUDE_SUBDOMAINS=1` only when all affected subdomains use
+HTTPS. Set `LOKAM_HSTS_PRELOAD=1` only when preload is approved for the
+host. The setting emits a header directive. Registry submission is a
+separate operation.
+
 ```text
 uv sync --locked --no-dev
 uv run --locked python manage.py check --deploy --fail-level WARNING
