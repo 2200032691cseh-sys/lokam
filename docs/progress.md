@@ -1,5 +1,26 @@
 # Verified development progress
 
+## LOK-060 Railway staging smoke
+
+Deployed `43f5cb0` to the `lokam-staging` Railway project on its
+no-card Trial. Railway marked deployment `85b03892-a198-41b7-9daf-3410701c92fa`
+successful. The service uses the existing Neon staging database. Its start
+command sets `LOKAM_DB_SSLROOTCERT` to `python -m certifi` before collecting
+static files and starting `config.staging_wsgi:application` with Gunicorn.
+The bundled CA certificates resolved the hosted TLS verification failure
+while preserving PostgreSQL hostname verification.
+
+HTTPS checks returned 200 for public liveness, 401 for anonymous home,
+readiness and CSS, and 401 for an incorrect password. The authenticated
+home, readiness, catalogue and CSS returned 200. Home and readiness used
+`Cache-Control: private, no-store`. The local staging access suite passed
+both tests. Credentials are in the ignored `.env.staging`.
+
+The Trial must transition to Railway Free and be redeployed to continue
+after the trial ends. Free-plan operation, mail delivery, worker cadence,
+durable private storage and rollback remain open. The staging deployment
+uses temporary storage and is intended for synthetic test data.
+
 ## Render staging preparation
 
 Prepared a staging-only password gate and verified locally that

@@ -63,7 +63,7 @@
 | LOK-057 | Complete locally | Verified freeze, interrupted deletion, shared catalogue preservation and simulated restore replay. |
 | LOK-058 | Enablement held | Local candidate failed five synthetic checks. The conversation entry point remains unavailable. |
 | LOK-059 | Drafts verified locally | Six restricted policy routes and support links passed checks. Named review and publication remain open. |
-| LOK-060 | Local preflight verified | App, database, private storage and worker probes passed locally. Hosted staging remains open. |
+| LOK-060 | Hosted web smoke verified | Railway HTTPS, password gate and Neon readiness passed. Free-plan operation, mail, durable storage, worker cadence and rollback remain open. |
 | LOK-061 | Local drill verified | Encrypted PostgreSQL and media restore, hash check and erasure replay passed. Staging RPO/RTO remain open. |
 | LOK-062 | Local drill verified | Generic health, redacted events, local incident routing and rotation passed. Hosted acknowledgement remains open. |
 | LOK-063 | Local automated evidence | Axe passed across 40 routes. Manual NVDA and deployed-state review remain open. |

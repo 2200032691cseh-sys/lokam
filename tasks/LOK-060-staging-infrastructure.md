@@ -1,6 +1,6 @@
 # LOK-060 Staging infrastructure
 
-**Status** Local preflight verified. Hosted staging provisioning and verification remain open.
+**Status** Local preflight and [Railway staging web smoke](../docs/progress.md#lok-060-railway-staging-smoke) verified. Free-plan operation, mail, durable storage, worker cadence and rollback remain open.
 
 ## Problem being solved
 
