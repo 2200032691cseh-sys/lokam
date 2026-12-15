@@ -1,5 +1,19 @@
 # Verified development progress
 
+## LOK-065 and LOK-069 staging verification
+
+Twelve warm HTTPS search requests on Railway returned 200, with a
+1,807 ms median and 2,331 ms maximum from the development workstation.
+The staging query was a smoke check without the representative
+1,000-row fixture, so the indexed-search acceptance target remains open.
+
+The LOK-069 probe fixture passed with `pytest -q -k lok_069`.
+Against Railway staging, the uncredentialed release probe passed
+liveness and reported failures for the protected landing and readiness
+routes as expected. With staging credentials, both routes returned 200
+over verified HTTPS. Public registration, recovery, publication,
+discovery and rollback still require release evidence.
+
 ## Hosted staging follow-up
 
 A bounded worker on the development workstation connected to Neon
