@@ -2,6 +2,13 @@
 
 ## Hosted staging follow-up
 
+A bounded worker on the development workstation connected to Neon
+staging with hostname-verified TLS, enqueued one ownerless
+`ops-smoke` job on an idle queue, and ran
+`python manage.py run_jobs --limit 1 --seconds 30`. The staging database
+recorded the job as succeeded. A hosted scheduler and its cadence
+remain unverified.
+
 Rotated the staging gate password and verified authenticated HTTPS access
 with the replacement. The home, catalogue, sign-in and readiness routes
 returned 200 with private, non-cacheable responses. The checked HTML
