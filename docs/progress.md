@@ -3,6 +3,25 @@
 See the [launch checklist](../tasks/README.md#what-is-pending-before-launch)
 for remaining work and the decisions that require the project owner.
 
+## LOK-064 and LOK-065 staging checks
+
+Hosted import, export, erase and moderation redirected signed-out
+visitors to Lokam sign-in after they passed the staging gate. One
+synthetic verified member signed in through the HTTPS form using its
+email and a CSRF token. Import and export returned 200, and moderation
+returned 403. Removed the synthetic account and its session afterward.
+Cross-user visibility, private media, import processing and staff MFA
+still need hosted coverage.
+
+Four concurrent clients sent 12 requests to hosted catalogue search
+after one warm-up. All returned 200. End-to-end time from the
+development workstation was 5,555 ms median and 6,279 ms maximum.
+One desktop Edge search navigation measured LCP at 1,380 ms and CLS
+at 0. The sampled search-field interactions reported 16 ms event
+durations. This sample does not establish INP or the indexed-search
+acceptance target. The representative dataset, cold starts and Discover
+load remain open.
+
 ## Independent release checks
 
 The locked local regression run with Edge, axe, encrypted database and
