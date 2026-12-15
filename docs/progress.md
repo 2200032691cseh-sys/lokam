@@ -1,5 +1,22 @@
 # Verified development progress
 
+## Independent release checks
+
+The locked local regression run with Edge, axe, encrypted database and
+media restore, and the performance fixture enabled passed 145 tests.
+Six live provider tests and one pgvector-only test were skipped in this
+run and exercised separately below.
+
+All three semantic retrieval tests passed in the isolated PostgreSQL
+17 pgvector lab. The documentation, dependency boundaries, secret scan,
+typing, Django system, migration and Ruff checks also passed.
+
+The separate opt-in live provider run passed two of six tests.
+Open Library edition enrichment and the Wikidata lookup in the
+television test timed out. MusicBrainz requested a retry delay.
+The single-user acquisition test did not receive external book search
+results. Live provider acceptance remains open.
+
 ## LOK-065 and LOK-069 staging verification
 
 Twelve warm HTTPS search requests on Railway returned 200, with a

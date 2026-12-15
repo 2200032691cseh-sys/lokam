@@ -69,7 +69,7 @@
 | LOK-063 | Local and hosted automated evidence | Axe passed across 40 local routes and five hosted pages. Manual NVDA and hosted signed-in workflows remain open. |
 | LOK-064 | Local tests and hosted smoke passed | Hosted password gate, security headers and login CSRF passed. Hosted cross-user, media, import and staff checks remain open. |
 | LOK-065 | Local baseline measured | Recorded synthetic search, Discover, browser and worker measurements. Staging acceptance remains open. |
-| LOK-066 | Local regression verified | Combined suite and isolated pgvector checks passed. Hosted release evidence remains open. |
+| LOK-066 | Local regression verified | 145 local tests and three isolated pgvector tests passed. Four of six live provider checks failed on rerun. Hosted release evidence remains open. |
 | LOK-067 | Beta preparation recorded | Hosted environment, bounded cohort and participant feedback remain open. |
 | LOK-068 | No-go recorded | Hosted acceptance, policy sign-off and production approval remain open. |
 | LOK-069 | Local probe verified | Live deployment, account and publication smoke, and rollback remain open. |
