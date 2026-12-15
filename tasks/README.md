@@ -2,6 +2,42 @@
 
 **Architecture approved November 24, 2026.** Execution is authorized across the backlog. Complete each dependency and record verification evidence before marking a task done. Tasks without a status below are pending.
 
+## What is pending before launch
+
+Lokam is running in password-protected Railway staging with Neon. The
+[latest checks](../docs/progress.md) passed 145 local tests and three
+isolated pgvector tests. Four of six live provider checks failed in the
+latest run. Public release remains a no-go. The current scope is
+zero-cost and no-card, with email setup and tester recruitment deferred
+at the owner's request.
+
+### What needs your input
+
+There is no action for you right now to continue the independent checks
+below. These decisions and evidence will be needed if the project moves
+from staging to a private beta or public release.
+
+| When | What is needed from you |
+|---|---|
+| Before testing real verification and recovery mail | If you choose to resume email setup, authorize a zero-cost sender that supports the test and provide an inbox you control for a delivery test. Keep credentials outside chat and Git. A custom domain purchase is unnecessary for the proposed sandbox test. |
+| Before private beta (LOK-067) | Approve the invite cap, account expiry, and invite list once volunteers have consented. Identify who will receive incident alerts and acknowledge a drill. Participant feedback is needed to close the beta task. |
+| Before the production decision (LOK-068) | Identify the service operator and jurisdiction, the reviewers who can sign off on policy and content rights, and the support and rights contacts. Record their decisions and approval to publish the draft policies. |
+| Before public deployment (LOK-069) | Approve the release revision and public rollout after the mandatory checks pass. If available free services cannot meet a release requirement, decide whether to keep Lokam in staging or revisit that requirement. Any spending or billing enrollment requires a separate decision. |
+
+### Checks that can continue independently
+
+| Task | Remaining work |
+|---|---|
+| LOK-060–062 | Verify continued Railway Free operation, hosted worker cadence, production-like durable storage, an independently retained backup and timed restore, and staging rollback. Prepare and test incident routing with synthetic data. Acknowledgement requires the named responder. |
+| LOK-063–064 | Run manual NVDA and hosted signed-in accessibility checks. Verify cross-user visibility, private media, imports, and staff permissions on staging with synthetic accounts. |
+| LOK-065–066 | Run representative staging search and Discover load, cold starts, browser interaction timing, and hosted regression. Recheck provider availability and retry behavior without weakening the tests. |
+| LOK-067–069 | Prepare the beta and launch evidence, exercise release smoke checks in staging, and retain the production no-go decision until the prerequisites above are met. |
+
+Optional conversation remains disabled. Its failed benchmark does not
+require owner action unless the feature is proposed for enablement.
+
+## Task status
+
 | Task | Status | Evidence or next action |
 |---|---|---|
 | LOK-001 | Complete | Product acceptance matrix and task index cover the brief. `python scripts/check_docs.py` checks all task links, ordering and release dependencies. |

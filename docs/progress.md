@@ -1,5 +1,8 @@
 # Verified development progress
 
+See the [launch checklist](../tasks/README.md#what-is-pending-before-launch)
+for remaining work and the decisions that require the project owner.
+
 ## Independent release checks
 
 The locked local regression run with Edge, axe, encrypted database and
