@@ -1,6 +1,6 @@
 # LOK-061 Backup and restore drills
 
-**Status** Local encrypted restore verified. Staging backup cadence and RPO/RTO remain open.
+**Status** [Encrypted Neon staging database restored](../docs/progress.md#lok-061-neon-database-restore-drill) into an isolated local database. Hosted media, retained backups, backup cadence and full recovery targets remain open.
 
 ## Problem being solved
 

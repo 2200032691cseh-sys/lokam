@@ -3,6 +3,25 @@
 See the [launch checklist](../tasks/README.md#what-is-pending-before-launch)
 for remaining work and the decisions that require the project owner.
 
+## LOK-061 Neon database restore drill
+
+Created an age-encrypted snapshot from Neon staging over verified TLS
+and restored it into a disposable PostgreSQL 17 database on the
+development workstation. The restore verified the migration history,
+`pg_trgm`, and the completed synthetic worker record. Restore time was
+17.44 seconds, and snapshot plus restore took 36.49 seconds. Removed the
+disposable database, archive and drill key after verification.
+
+The drill used an empty media directory and journal. Hosted private
+media, journal replay against hosted data, independently retained
+backups and scheduled recovery-point evidence remain open.
+
+The Railway SSH attempt produced no hosted worker completion evidence.
+The temporary access key was revoked and removed locally. Hosted job
+scheduling remains open. The older rollback candidates predate the
+staging password rotation. Railway rollback restores deployment
+variables, so a credential-safe candidate is still needed for the drill.
+
 ## LOK-064 and LOK-065 staging checks
 
 Hosted import, export, erase and moderation redirected signed-out

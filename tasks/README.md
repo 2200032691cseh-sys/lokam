@@ -100,7 +100,7 @@ require owner action unless the feature is proposed for enablement.
 | LOK-058 | Enablement held | Local candidate failed five synthetic checks. The conversation entry point remains unavailable. |
 | LOK-059 | Drafts verified locally | Six restricted policy routes and support links passed checks. Named review and publication remain open. |
 | LOK-060 | Hosted web and staging queue smoke verified | Railway HTTPS, password gate and Neon readiness passed. A local worker completed a staging job. Free-plan operation, mail, durable storage, hosted worker cadence and rollback remain open. |
-| LOK-061 | Local drill verified | Encrypted PostgreSQL and media restore, hash check and erasure replay passed. Staging RPO/RTO remain open. |
+| LOK-061 | Neon staging database restore verified | Encrypted staging database restored in 17.44 seconds. Local media and erasure replay passed earlier. Hosted media, retained backups, cadence and full recovery targets remain open. |
 | LOK-062 | Local drill verified | Generic health, redacted events, local incident routing and rotation passed. Hosted acknowledgement remains open. |
 | LOK-063 | Local and hosted automated evidence | Axe passed across 40 local routes and five hosted pages. Manual NVDA and hosted signed-in workflows remain open. |
 | LOK-064 | Local tests and hosted smoke passed | Hosted password gate, headers, login CSRF and ordinary-member moderation denial passed. Hosted cross-user, media, import processing and staff MFA remain open. |
