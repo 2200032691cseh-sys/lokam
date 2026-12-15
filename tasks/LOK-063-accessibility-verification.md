@@ -1,6 +1,6 @@
 # LOK-063 Accessibility verification
 
-**Status** Local automated evidence verified. Manual NVDA and deployed-state review remain open.
+**Status** Local automated suite and [five hosted axe checks](../docs/progress.md#hosted-staging-follow-up) passed. Manual NVDA and hosted signed-in workflows remain open.
 
 ## Problem being solved
 

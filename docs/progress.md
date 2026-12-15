@@ -1,5 +1,35 @@
 # Verified development progress
 
+## Hosted staging follow-up
+
+Rotated the staging gate password and verified authenticated HTTPS access
+with the replacement. The home, catalogue, sign-in and readiness routes
+returned 200 with private, non-cacheable responses. The checked HTML
+routes sent frame protection via CSP and the nosniff header. Sign-in
+without a CSRF token returned 403 and an incorrect staging password
+returned 401.
+
+Edge passed the hosted landing keyboard skip link and reflow checks at
+320 and 1280 CSS pixels with JavaScript disabled. Hosted axe checks for
+WCAG 2.0 through 2.2 A/AA found no violations on the landing, catalogue,
+sign-in, sign-up and recovery pages. Manual NVDA and the authenticated
+accessibility matrix remain open.
+
+Twelve sequential warm requests from the development workstation gave a
+1,733 ms median and 2,707 ms maximum for the catalogue, and a 2,553 ms
+median and 3,397 ms maximum for database readiness. Indexed search,
+browser performance metrics and worker cadence still need measurement.
+
+Ruff passed. The initial focused test run hit a local PostgreSQL timeout.
+After restarting the existing PostgreSQL 17 instance, all four tests in
+`tests/integration/test_staging_access.py` and
+`tests/security/test_release_boundaries.py` passed with the locked
+environment and local `.env`. The default regression suite passed 116
+tests with 36 skips, including opt-in checks. Hosted security acceptance
+still requires cross-user policy, media, import and staff checks.
+Staging backup/restore, external incident acknowledgement, verified mail
+delivery, cohort feedback and policy and rights sign-offs remain open.
+
 ## LOK-060 Railway staging smoke
 
 Deployed `43f5cb0` to the `lokam-staging` Railway project on its

@@ -66,8 +66,8 @@
 | LOK-060 | Hosted web smoke verified | Railway HTTPS, password gate and Neon readiness passed. Free-plan operation, mail, durable storage, worker cadence and rollback remain open. |
 | LOK-061 | Local drill verified | Encrypted PostgreSQL and media restore, hash check and erasure replay passed. Staging RPO/RTO remain open. |
 | LOK-062 | Local drill verified | Generic health, redacted events, local incident routing and rotation passed. Hosted acknowledgement remains open. |
-| LOK-063 | Local automated evidence | Axe passed across 40 routes. Manual NVDA and deployed-state review remain open. |
-| LOK-064 | Local security evidence | Verified CSP, CSRF, staff scope and Edge login. Hosted security checks remain open. |
+| LOK-063 | Local and hosted automated evidence | Axe passed across 40 local routes and five hosted pages. Manual NVDA and hosted signed-in workflows remain open. |
+| LOK-064 | Local tests and hosted smoke passed | Hosted password gate, security headers and login CSRF passed. Hosted cross-user, media, import and staff checks remain open. |
 | LOK-065 | Local baseline measured | Recorded synthetic search, Discover, browser and worker measurements. Staging acceptance remains open. |
 | LOK-066 | Local regression verified | Combined suite and isolated pgvector checks passed. Hosted release evidence remains open. |
 | LOK-067 | Beta preparation recorded | Hosted environment, bounded cohort and participant feedback remain open. |

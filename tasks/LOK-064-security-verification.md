@@ -1,6 +1,6 @@
 # LOK-064 Security verification
 
-**Status** Local security verification passed. Hosted verification remains open.
+**Status** Local security tests and [hosted password gate, headers and login CSRF smoke](../docs/progress.md#hosted-staging-follow-up) passed. Hosted cross-user, media, import and staff checks remain open.
 
 ## Problem being solved
 
