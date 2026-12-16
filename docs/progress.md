@@ -3,6 +3,20 @@
 See the [launch checklist](../tasks/README.md#what-is-pending-before-launch)
 for remaining work and the decisions that require the project owner.
 
+## LOK-064 hosted profile visibility
+
+Two synthetic members tested profile visibility on Railway. The
+unrelated member received 404 for the private home and continued
+to receive 404 after the profile went public while its Home page
+was disabled. Enabling Home made it visible with a no-store response.
+Books remained hidden. Returning the profile to private immediately
+restored the 404 for the other member, and the owner retained access.
+
+The first drill requested the page settings POST endpoint with GET.
+The retry used the CSRF token from the profile settings form and
+passed. Both runs removed their synthetic accounts and sessions.
+The focused local profiles and memories suite passed six tests.
+
 ## LOK-064 hosted private media processing
 
 Railway pre-deploy drill `9b17f252-7c71-4831-9448-f1cbd19339fb`
