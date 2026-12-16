@@ -3,6 +3,22 @@
 See the [launch checklist](../tasks/README.md#what-is-pending-before-launch)
 for remaining work and the decisions that require the project owner.
 
+## LOK-060 hosted worker execution
+
+A temporary Railway pre-deploy command enqueued one synthetic
+`ops-smoke` job against Neon and ran the bounded worker inside Railway.
+The job reached succeeded and deployment
+`f4c0eb35-bd1c-4272-a2ef-0bde9fe6ce46` logged completion. The
+temporary command was cleared from the service settings.
+The subsequent ordinary deployment
+`e5ee6e41-7371-42df-b466-a6e06f3d2f88` succeeded with the hook
+cleared. Liveness and authenticated readiness returned 200, and
+anonymous home returned 401.
+
+[Railway Free](https://docs.railway.com/pricing/free-plan) excludes
+cron jobs. This verifies one hosted worker execution. Recurring
+cadence and worker access to durable private media remain open.
+
 ## LOK-060 Railway rollback drill
 
 Deployed a second copy of the patched staging application and verified
