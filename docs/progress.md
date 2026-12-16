@@ -3,6 +3,41 @@
 See the [launch checklist](../tasks/README.md#what-is-pending-before-launch)
 for remaining work and the decisions that require the project owner.
 
+## Additional staging release drills
+
+The temporary Railway Trial worker ran the bounded command on a
+five-minute cron schedule. The deployment log showed two successful
+synthetic jobs at 19:40:22 IST and 19:45:13 IST on December 16, 2026.
+Railway reused the same deployment ID for scheduled runs, so the
+deployment-list poll missed the executions. The job log confirmed both.
+The temporary worker was removed. Railway Free excludes cron jobs and
+a recurring runner for that plan remains open.
+
+A disposable Singapore service was configured to measure access to
+the Singapore Neon database. The build exceeded the drill timeout and
+produced no latency measurement. The temporary service was removed.
+The Amsterdam staging site passed liveness, password protection and
+authenticated readiness after the drills. Its search target remains
+unmet.
+
+The workstation execution policy rejected the command to download and
+set up portable NVDA 2026.3.2. Manual NVDA review remains open.
+External incident delivery still requires a configured alert
+destination and acknowledgement from a named responder.
+
+## LOK-061 Railway volume persistence drill
+
+A temporary Railway service mounted a 500 MB private volume. One
+deployment wrote a synthetic WebP with owner-only file permissions.
+A second deployment read it from the same mount and verified both
+its SHA-256 digest and image dimensions. The temporary service was
+removed. Railway detached the synthetic volume and marked it pending
+deletion.
+
+This verifies persistence across redeploys on the Trial. A retained
+off-host media backup, erasure journal independence and recovery of
+the complete staging media store still need evidence.
+
 ## LOK-062 Railway incident drill
 
 The Railway pre-deploy drill `5161df9f-77c0-40ed-bf9f-a1d2b018af09`

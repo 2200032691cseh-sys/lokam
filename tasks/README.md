@@ -100,8 +100,8 @@ require owner action unless the feature is proposed for enablement.
 | LOK-057 | Complete locally | Verified freeze, interrupted deletion, shared catalogue preservation and simulated restore replay. |
 | LOK-058 | Enablement held | Local candidate failed five synthetic checks. The conversation entry point remains unavailable. |
 | LOK-059 | Drafts verified locally | Six restricted policy routes and support links passed checks. Named review and publication remain open. |
-| LOK-060 | Hosted web, worker smoke and staging rollback verified | Railway HTTPS, password gate, Neon readiness, rollback and a one-shot hosted worker passed. Free-plan operation, mail, durable storage and recurring worker cadence remain open. |
-| LOK-061 | Neon staging database restore verified | Encrypted staging database restored in 17.44 seconds. Local media and erasure replay passed earlier. Hosted media, retained backups, cadence and full recovery targets remain open. |
+| LOK-060 | Hosted web, rollback and Trial cron verified | Railway HTTPS, Neon readiness, rollback and two scheduled Trial worker executions passed. Free-plan scheduling, mail and durable storage configuration remain open. |
+| LOK-061 | Neon restore and Trial volume persistence verified | Encrypted staging database restored in 17.44 seconds. A synthetic WebP survived a Railway volume redeploy. Independent hosted media backups, cadence and full recovery remain open. |
 | LOK-062 | Local and hosted drills verified | Railway detected a simulated missing backup and wrote an aggregate alert to a temporary sink. External alert delivery and responder acknowledgement remain open. |
 | LOK-063 | Local and hosted automated evidence | Axe passed across 40 local routes, five hosted public-facing pages and four signed-in staging pages. Manual NVDA and remaining hosted signed-in workflows remain open. |
 | LOK-064 | Local tests and hosted smoke passed | Hosted password gate, login CSRF, staff MFA, import ownership, private media isolation, and profile visibility revocation passed. Additional signed-in privacy flows and durable media recovery remain open. |
