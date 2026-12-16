@@ -6,20 +6,21 @@
 
 Lokam is running in password-protected Railway staging with Neon. The
 [latest checks](../docs/progress.md) passed 145 local tests and three
-isolated pgvector tests. Four of six live provider checks failed in the
-latest run. Public release remains a no-go. The current scope is
-zero-cost and no-card, with email setup and tester recruitment deferred
-at the owner's request.
+isolated pgvector tests. Five of six live provider checks passed on
+rerun. MusicBrainz requested a retry delay. Public release remains a no-go. The current scope is
+zero-cost and no-card. Email and beta work are back in scope. Real
+delivery needs an authenticated sender and a test recipient. Beta
+acceptance needs consenting participants and their feedback.
 
 ### What needs your input
 
-There is no action for you right now to continue the independent checks
-below. These decisions and evidence will be needed if the project moves
-from staging to a private beta or public release.
+The independent checks below can proceed with existing access. The
+following items need identities, consent, or approval for beta and
+public release.
 
 | When | What is needed from you |
 |---|---|
-| Before testing real verification and recovery mail | If you choose to resume email setup, authorize a zero-cost sender that supports the test and provide an inbox you control for a delivery test. Keep credentials outside chat and Git. A custom domain purchase is unnecessary for the proposed sandbox test. |
+| Before testing real verification and recovery mail | Connect an authenticated zero-cost sender and designate an inbox for the delivery test. The proposed MailerSend Sandbox supplies a test domain. Keep credentials outside chat and Git. |
 | Before private beta (LOK-067) | Approve the invite cap, account expiry, and invite list once volunteers have consented. Identify who will receive incident alerts and acknowledge a drill. Participant feedback is needed to close the beta task. |
 | Before the production decision (LOK-068) | Identify the service operator and jurisdiction, the reviewers who can sign off on policy and content rights, and the support and rights contacts. Record their decisions and approval to publish the draft policies. |
 | Before public deployment (LOK-069) | Approve the release revision and public rollout after the mandatory checks pass. If available free services cannot meet a release requirement, decide whether to keep Lokam in staging or revisit that requirement. Any spending or billing enrollment requires a separate decision. |
@@ -105,7 +106,7 @@ require owner action unless the feature is proposed for enablement.
 | LOK-063 | Local and hosted automated evidence | Axe passed across 40 local routes and five hosted pages. Manual NVDA and hosted signed-in workflows remain open. |
 | LOK-064 | Local tests and hosted smoke passed | Hosted password gate, headers, login CSRF and ordinary-member moderation denial passed. Hosted cross-user, media, import processing and staff MFA remain open. |
 | LOK-065 | Local baseline and staging samples measured | Concurrent hosted search and one desktop browser navigation measured. Representative load, cold starts, INP and staging acceptance remain open. |
-| LOK-066 | Local regression verified | 145 local tests and three isolated pgvector tests passed. Four of six live provider checks failed on rerun. Hosted release evidence remains open. |
+| LOK-066 | Local regression verified | 145 local tests and three isolated pgvector tests passed. Five of six live provider checks passed on rerun. MusicBrainz and hosted release evidence remain open. |
 | LOK-067 | Beta preparation recorded | Hosted environment, bounded cohort and participant feedback remain open. |
 | LOK-068 | No-go recorded | Hosted acceptance, policy sign-off and production approval remain open. |
 | LOK-069 | Local probe verified | Live deployment, account and publication smoke, and rollback remain open. |

@@ -3,6 +3,21 @@
 See the [launch checklist](../tasks/README.md#what-is-pending-before-launch)
 for remaining work and the decisions that require the project owner.
 
+## Email and beta verification resumed
+
+Railway returned 200 for public liveness, 401 for the anonymous home
+page, and 200 for authenticated database readiness. After restarting
+local PostgreSQL, the focused account, discovery and provider suite
+passed 21 tests. The local flows covered sign-up, verification, recovery
+and session revocation using the in-memory mail backend. Five of six
+live provider checks passed on rerun. MusicBrainz requested a retry
+delay, so the live provider gate remains open.
+
+MailerSend Sandbox is the candidate for a real delivery drill within
+the zero-cost constraint. It still needs an authenticated sender and a
+designated test inbox. Beta acceptance still needs participant consent
+and feedback. The production decision remains no-go.
+
 ## LOK-061 Neon database restore drill
 
 Created an age-encrypted snapshot from Neon staging over verified TLS
