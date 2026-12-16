@@ -3,6 +3,29 @@
 See the [launch checklist](../tasks/README.md#what-is-pending-before-launch)
 for remaining work and the decisions that require the project owner.
 
+## Django security update
+
+The dependency audit found seven advisories in Django 5.2.19. Updated
+the lockfile to 5.2.20 in `5038eb2`. The repeat audit reported no known
+vulnerabilities and both checks passed on
+[draft PR #21](https://github.com/2200032691cseh-sys/lokam/pull/21).
+The default test suite passed 116 tests with 36 skips. Ruff passed and
+Django detected no migration changes.
+The expanded suite on Django 5.2.20 passed 145 tests with seven skips.
+It enabled Edge, axe, encrypted restore and the performance fixture.
+The six live provider cases and isolated pgvector case were outside
+that run.
+
+Railway marked staging deployment `7bf3f935-275a-48d0-9b46-4583fd16b1e1`
+successful. HTTPS liveness, authenticated home and database readiness
+returned 200. Anonymous home returned 401.
+
+After the update, a synthetic member signed in through staging HTTPS.
+Edge and axe reported zero WCAG A/AA violations on Import, Export,
+Saved and Discover. The synthetic account and session were removed
+afterward. Manual NVDA and the rest of the hosted signed-in workflows
+remain open.
+
 ## Email and beta verification resumed
 
 Railway returned 200 for public liveness, 401 for the anonymous home

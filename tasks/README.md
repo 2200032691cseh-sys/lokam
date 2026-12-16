@@ -103,7 +103,7 @@ require owner action unless the feature is proposed for enablement.
 | LOK-060 | Hosted web and staging queue smoke verified | Railway HTTPS, password gate and Neon readiness passed. A local worker completed a staging job. Free-plan operation, mail, durable storage, hosted worker cadence and rollback remain open. |
 | LOK-061 | Neon staging database restore verified | Encrypted staging database restored in 17.44 seconds. Local media and erasure replay passed earlier. Hosted media, retained backups, cadence and full recovery targets remain open. |
 | LOK-062 | Local drill verified | Generic health, redacted events, local incident routing and rotation passed. Hosted acknowledgement remains open. |
-| LOK-063 | Local and hosted automated evidence | Axe passed across 40 local routes and five hosted pages. Manual NVDA and hosted signed-in workflows remain open. |
+| LOK-063 | Local and hosted automated evidence | Axe passed across 40 local routes, five hosted public-facing pages and four signed-in staging pages. Manual NVDA and remaining hosted signed-in workflows remain open. |
 | LOK-064 | Local tests and hosted smoke passed | Hosted password gate, headers, login CSRF and ordinary-member moderation denial passed. Hosted cross-user, media, import processing and staff MFA remain open. |
 | LOK-065 | Local baseline and staging samples measured | Concurrent hosted search and one desktop browser navigation measured. Representative load, cold starts, INP and staging acceptance remain open. |
 | LOK-066 | Local regression verified | 145 local tests and three isolated pgvector tests passed. Five of six live provider checks passed on rerun. MusicBrainz and hosted release evidence remain open. |

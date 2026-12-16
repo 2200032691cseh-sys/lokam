@@ -27,7 +27,8 @@ credential rotation still need evidence.
 
 ## Private beta
 
-Private beta has no recorded cohort or hosted environment. Before
+Railway hosts the password-protected staging environment. A private
+beta cohort still needs approval and participant consent. Before
 inviting participants, record the approved revision, staging origin,
 named responder, invite cap, account expiry and recovery drill. Run
 one participant's workflow from verification email through save,
@@ -43,7 +44,7 @@ the revision proposed for release.
 
 | Gate | Evidence still required |
 |---|---|
-| Hosting and operations | Deployed staging revision, quota and billing checks, real sender and recovery mail, worker cadence, independent backup and acknowledged incident drill. |
+| Hosting and operations | Railway Free operation and quotas, real sender and recovery mail, hosted worker cadence, independently retained backups, and an acknowledged incident drill. |
 | Security and accessibility | Hosted access checks, manual NVDA and deployed-state review, and closure of release-blocking findings. |
 | Performance and recovery | Representative concurrent staging load, routed cold starts, INP and a timed recovery drill using independently retained backups. |
 | Policy and rights | Named policy reviewers, service operator and jurisdiction, rights and support contacts, and approval to publish the draft pages. |
