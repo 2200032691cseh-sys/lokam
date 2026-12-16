@@ -340,6 +340,13 @@ Support:
 
 Lokam is a personal exploration system, not a replacement for historical reference sources.
 
+LOK-024 uses a private manual entry for any listed historical type and an optional
+start and end year. Historical subjects use the same owner-only notes and
+favourite controls as other saved interests. Supported Wikidata matches retain
+source credit and exact identifiers. Reviewed edges to existing books, screen
+works and places feed detail pages and discovery. Connection coverage depends on
+existing catalogue endpoints and provider claims. See [verification](progress.md).
+
 ## 5.7 Culture & Heritage
 
 Support:
@@ -365,6 +372,12 @@ Support:
 - Cultural discovery.
 
 Avoid cultural superiority rankings and unsupported cultural generalizations.
+
+LOK-025 uses typed cultural records and an optional name in the local language.
+Personal heritage entries belong to one account. They support private notes and
+can be filtered on the Culture & Heritage page. Shared cultural subjects and
+links require source citations. Public detail pages show reviewed related items
+alphabetically. Coverage depends on which subjects and links have been curated.
 
 ## 5.8 Travel
 
@@ -396,6 +409,14 @@ Support:
 
 Do not implement travel competitions, completion percentages or compulsory travel dates.
 
+LOK-026 provides destination types, optional coordinates, visit states,
+favourites, private travel collections and a server-rendered location list.
+Maps use locally served Leaflet. Personal travel maps display only the current
+page of authorized locations and make no external tile requests. Public
+catalogue locations can offer OpenStreetMap tiles when the deployment enables
+them and the visitor requests them. Memories and photo associations connect
+through LOK-033.
+
 ## 5.9 Food & Cuisine
 
 Support:
@@ -416,6 +437,11 @@ Support:
 - Food discovery.
 
 Do not implement nutrition scoring, calorie tracking or weight management.
+
+LOK-027 provides dish and cuisine details, restaurant saves, private food
+notes and recipe links. The owner can record ingredients, flavours and textures
+on a save. Shared regional traditions and links to culture, cuisine and
+destinations use catalogue citations and the existing review gate.
 
 ## 5.10 Languages
 
@@ -439,6 +465,11 @@ Support:
 
 No compulsory proficiency assessments or learning streaks.
 
+LOK-028 supports known and interest states, cited writing-system and script
+details, and owner-only words, phrases, dictionaries and learning links.
+The library preserves original Unicode. Language links to shared cultural
+subjects and works use the existing reviewed graph.
+
 ## 5.11 Mythology & Folklore
 
 Support:
@@ -460,6 +491,11 @@ Support:
 - Discovery.
 
 Clearly distinguish mythology, religious traditions, folklore and documented history.
+
+LOK-029 labels stories and traditions by type. A cited tradition can link to
+an associated place, a cultural subject, a work or documented historical
+context. Factual history remains in the History catalogue. Personal notes
+use the owner-only library editor.
 
 ## 5.12 Philosophy & Psychology
 
@@ -484,6 +520,11 @@ Support:
 
 Do not infer psychological diagnoses or personality assessments.
 
+LOK-030 provides typed concepts, thinkers, schools and questions. Shared
+context and related books, films, historical subjects and learning resources
+use reviewed source links. Private reflections stay in the personal library
+and supply no input to discovery.
+
 ## 5.13 Activities & Experiences
 
 Support:
@@ -502,6 +543,11 @@ Support:
 - Experience discovery.
 
 No performance scoring or mandatory dates.
+
+LOK-031 provides typed activities and experiences, private memories and
+notes, and filters for interests and favourites. Cited public activity
+details can connect to destinations and learning resources through the
+reviewed graph. Photo-backed memories use the separate LOK-033 workflow.
 
 ## 5.14 Learning & Exploration
 
@@ -525,6 +571,11 @@ Support:
 
 No deadlines, grades, study-time tracking or productivity features.
 
+LOK-032 groups formats including lectures, educational video and podcasts
+under one Learning page. Public resources use cited HTTP(S) links and the
+reviewed graph. The private library supports additional source and feed links,
+favourites and notes. Links open on demand and never execute on the server.
+
 ## 5.15 Photography & Memories
 
 Support:
@@ -547,6 +598,12 @@ Support:
 
 Strip sensitive EXIF information from publicly served images.
 
+LOK-033 adds owner-only ordered albums and undated or dated memories,
+with captions, image descriptions and links to saved interests. Memories
+can be shared through the profile and Photography & Memories page. Sharing
+their photos requires a separate opt-in. Downloads use processed images
+and the private upload pipeline.
+
 ## 5.16 Collections
 
 Users can create collections spanning any number of interest domains.
@@ -566,6 +623,12 @@ Support:
 
 Example collection: Renaissance Florence, containing books, television shows, historical figures, cultural subjects and travel destinations.
 
+LOK-034 adds an ordered cross-domain editor, cover images, explicit
+visibility, a public preview and reauthorized bookmarks. A personal saved
+entry remains owner-only. Public visitors see selected public catalogue
+entries, and cover images require a separate sharing choice. Related
+collections share public catalogue items.
+
 ## 5.17 Favourites
 
 Provide a unified view of explicitly favourited content across all domains.
@@ -573,6 +636,11 @@ Provide a unified view of explicitly favourited content across all domains.
 Support filtering, organization, selected home-page favourites and recommendation generation.
 
 No mandatory rankings.
+
+LOK-035 lists explicit favourites across domains. The page supports title
+and type filters, alphabetical organization and a filter for items currently
+featured on Home. The visitor view respects the visibility of the favourite,
+its originating domain page and the Favourites page.
 
 ## 5.18 Lifetime Bucket List
 
@@ -593,6 +661,10 @@ Support:
 - Privacy controls.
 
 No deadlines, countdowns or completion percentages.
+
+LOK-036 supports custom aspirations and public catalogue targets, optional
+fulfilled state, manual order and per-item visibility. Public visibility
+requires the profile and Lifetime Bucket List page to be accessible.
 
 ## 5.19 Statistics
 
@@ -615,6 +687,10 @@ Explain how each insight was derived.
 
 Do not infer intelligence, personality, productivity, social status or personal worth.
 
+LOK-037 provides descriptive tables of eligible saves, catalogue tags,
+credited creators and reviewed links. Each table states how its counts were
+derived. Visitor counts use current item and originating-page visibility.
+
 ## 5.20 Personal Timeline
 
 A manually curated representation of life chapters and interests.
@@ -632,6 +708,11 @@ Support:
 - Relationships with saved items.
 
 Do not generate an automatic chronological activity history.
+
+LOK-038 uses explicitly created chapters and milestones with optional dates
+and manual positions. A milestone can use a custom title or link to a saved
+interest or memory. Visitor views recheck the linked record and its
+originating page before showing either the milestone or its note.
 
 ---
 
@@ -846,6 +927,12 @@ Do not automatically merge ambiguous records.
 Provide administrative duplicate review and merge functionality.
 
 Preserve references during merges.
+
+LOK-039 provides secondary title, creator and year matches for operator
+review. A staff-reviewed merge locks both current public records in ID
+order. It preserves compatible metadata and rewires saves, typed detail,
+provenance, reviewed evidence and references. Conflicting identifiers,
+metadata or stable save identities leave both records unchanged.
 
 ## 8.5 Recommendation candidate generation
 
@@ -2157,6 +2244,12 @@ Before public launch, document and verify:
 Obtain appropriate legal review where required.
 
 Do not represent generated legal documents as verified legal compliance.
+
+The local policy review route contains drafts for Help, About, privacy,
+terms, community guidelines, and copyright and credits. Before making
+them public, record named reviews for product accuracy, privacy and
+retention, community operations, rights, and applicable legal obligations.
+Confirm a serviced contact for support and rights requests.
 
 ---
 

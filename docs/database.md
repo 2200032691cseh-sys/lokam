@@ -14,6 +14,10 @@ Use internal bigint keys, opaque public IDs for private objects, UTC technical t
 | Social | Follow unique directed pair with pending/accepted state, Block unique directed pair, self-checks and reverse indexes. Notification recipient/dedup key. Report with scoped assignment, target and evidence. Append-only ModerationAction and minimized AuditEvent. |
 | Operations | MediaAsset owner, opaque key, status, hash, quota bytes, variants. BackgroundJob kind/state, unique dedup key, attempts, available time and lease/token. ImportJob/ExportJob owner, version and temporary artifact. ProviderSyncState quotas/cache/circuit state. Erasure marker for restore replay. |
 
+Explicit discovery themes reference controlled catalogue vocabulary.
+Selection replacement serializes on the member row and rechecks that each
+theme currently has a public catalogue item before committing.
+
 Use owner-scoped writes and composite owner constraints where IDs are repeated. Reorder transactionally with deferrable positions. Merge exact IDs or administrator-approved matches under ordered locks. Dry-run collisions, redirect loser, rewire graph and dependent rows, retain annotations and audit. Let erasure cascade personal rows and enqueue media cleanup; protect shared canonical rows. Use JSONB for versioned supplementary data and manifests only. Use separate migration credentials, expand/backfill/validate/contract migrations and PostgreSQL integration tests.
 
 ## Schema review invariants

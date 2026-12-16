@@ -1,0 +1,11 @@
+<ul>
+  {% for saved in item_page %}
+    <li>
+      {% if owner %}<a href="{% url 'libraries:edit' saved.public_id %}">{{ saved.item.title }}</a>
+      {% else %}<a href="{% url 'catalogue:detail' saved.item.public_id %}">{{ saved.item.title }}</a>{% endif %}
+      <small>{{ saved.item.get_kind_display }}</small>
+    </li>
+  {% empty %}<li>No matching favourites.</li>{% endfor %}
+</ul>
+{% if owner %}<p><a href="{% url 'libraries:index' %}">Manage saved items and choose Home favourites</a></p>{% endif %}
+{% include "components/pagination.html" with page_obj=item_page %}

@@ -6,11 +6,13 @@ from apps.catalogue.identifiers import Namespace
 from apps.catalogue.models import (
     Book,
     CatalogueItem,
+    HistoricalEntity,
     ItemKind,
     ItemPersonRole,
     ItemTag,
     Movie,
     Person,
+    Place,
     SourceProvider,
     TVShow,
     VocabularyTerm,
@@ -24,9 +26,12 @@ from apps.catalogue.services import (
 )
 from apps.jobs.services import enqueue
 
+from .musicbrainz import LICENSE, MUSIC_MODELS
+
 ATTRIBUTION = {
     SourceProvider.OPEN_LIBRARY: "Open Library catalogue metadata",
     SourceProvider.WIKIDATA: "CC0 structured data",
+    SourceProvider.MUSICBRAINZ: LICENSE,
 }
 
 
@@ -69,6 +74,7 @@ def _persist(candidate):
             kind=candidate.kind,
             title=candidate.title,
             year=candidate.year,
+            subtype=candidate.subtype,
             is_public=True,
         )
         bind_identifier(item, candidate.namespace, candidate.identifier)
@@ -82,10 +88,34 @@ def _persist(candidate):
         tuple(tuple(pair) for pair in candidate.authors),
         tuple(candidate.subjects),
     )
+    if candidate.subtype or candidate.end_year is not None:
+        values += (candidate.subtype, candidate.end_year)
+    if item.kind == ItemKind.PLACE:
+        values += (candidate.latitude, candidate.longitude)
     revision = candidate.revision or hashlib.sha256(repr(values).encode()).hexdigest()
     fields = ["title", "identifiers"]
     if candidate.year is not None:
         fields.append("year")
+    if candidate.subtype and candidate.subtype == item.subtype:
+        fields.append("subtype")
+    if item.kind == ItemKind.HISTORY:
+        history, _ = HistoricalEntity.objects.get_or_create(
+            item=item,
+            defaults={"start_year": candidate.year, "end_year": candidate.end_year},
+        )
+        if candidate.end_year is not None and candidate.end_year == history.end_year:
+            fields.append("end_year")
+    if item.kind == ItemKind.PLACE:
+        place, _ = Place.objects.get_or_create(
+            item=item,
+            defaults={"latitude": candidate.latitude, "longitude": candidate.longitude},
+        )
+        if (
+            place.latitude is not None
+            and float(place.latitude) == candidate.latitude
+            and float(place.longitude) == candidate.longitude
+        ):
+            fields.append("coordinates")
     if candidate.provider == SourceProvider.OPEN_LIBRARY and item.kind == ItemKind.BOOK:
         Book.objects.get_or_create(item=item)
         for position, (name, identifier) in enumerate(candidate.authors):
@@ -114,6 +144,10 @@ def _persist(candidate):
         TVShow.objects.get_or_create(item=item)
         if item.is_public:
             enqueue("enrich-tv", item.pk, f"enrich-tv:{item.pk}")
+    if candidate.provider == SourceProvider.MUSICBRAINZ and item.kind in MUSIC_MODELS:
+        MUSIC_MODELS[item.kind].objects.get_or_create(item=item)
+        if item.is_public:
+            enqueue("enrich-music", item.pk, f"enrich-music:{item.pk}")
     record_source(
         item,
         provider=candidate.provider,

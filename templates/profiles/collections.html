@@ -1,0 +1,7 @@
+{% if owner %}<p><a href="{% url 'collections:index' %}">Manage collections and bookmarks</a></p>{% endif %}
+<ul>
+{% for collection in collection_page %}
+  <li><a href="{% url 'collections:detail' collection.public_id %}{% if preview %}?preview=public{% endif %}">{{ collection.title }}</a></li>
+{% empty %}<li>No collections to show.</li>{% endfor %}
+</ul>
+{% include "components/pagination.html" with page_obj=collection_page %}

@@ -1,6 +1,6 @@
 # LOK-048 Recommendation evaluation
 
-**Status** Planned. Architecture and task authorization required before implementation.
+**Status** Complete locally. See [measured results](../docs/recommendation-engine.md#labelled-discover-regression).
 
 ## Problem being solved
 

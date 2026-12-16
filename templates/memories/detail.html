@@ -1,0 +1,29 @@
+{% extends "platform/base.html" %}
+{% block title %}{{ memory.title }} | Lokam{% endblock %}
+{% block content %}
+<h1>{{ memory.title }}</h1>
+<p><a href="{% url 'profiles:page' username 'photography-memories' %}{% if preview %}?preview=public{% endif %}">Photography &amp; Memories</a></p>
+<p>{{ memory.get_kind_display }}{% if memory.occurred_on %} · <time datetime="{{ memory.occurred_on|date:'Y-m-d' }}">{{ memory.occurred_on }}</time>{% endif %}</p>
+{{ memory.story|linebreaks }}
+{% if memory.source_link %}<p><a href="{{ memory.source_link }}" rel="noreferrer">Source</a></p>{% endif %}
+{% if owner %}<p><a href="{% url 'memories:memory-edit' memory.public_id %}">Edit memory</a></p>{% endif %}
+{% if photos %}
+  <section class="image-library" aria-labelledby="memory-photos">
+    <h2 id="memory-photos">Photos</h2>
+    {% for photo in photos %}
+      <figure>
+        <img src="{% url 'memories:public-photo' username memory.public_id photo.public_id 'small' %}{% if preview %}?preview=public{% endif %}"
+             loading="lazy" width="{{ photo.asset.variants.small.width }}" height="{{ photo.asset.variants.small.height }}"
+             alt="{{ photo.image_description|default:photo.asset.description }}">
+        {% if photo.caption %}<figcaption>{{ photo.caption }}</figcaption>{% endif %}
+      </figure>
+    {% endfor %}
+  </section>
+{% endif %}
+{% if interests %}
+  <section aria-labelledby="memory-interests">
+    <h2 id="memory-interests">Related saved interests</h2>
+    <ul>{% for saved in interests %}<li><a href="{% url 'libraries:edit' saved.public_id %}">{{ saved.item.title }}</a></li>{% endfor %}</ul>
+  </section>
+{% endif %}
+{% endblock %}

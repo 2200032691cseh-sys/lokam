@@ -8,6 +8,8 @@ SMOKE_QUERIES = {
     ItemKind.BOOK: "Pride and Prejudice",
     ItemKind.MOVIE: "The Shawshank Redemption",
     ItemKind.SHOW: "Breaking Bad",
+    ItemKind.HISTORY: "Battle of Hastings",
+    ItemKind.PLACE: "Rome",
 }
 
 

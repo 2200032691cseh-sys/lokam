@@ -5,7 +5,7 @@ from django.db import transaction
 
 from apps.catalogue.identifiers import Namespace, normalize_identifier
 from apps.catalogue.models import ItemKind, Predicate, SourceProvider
-from apps.catalogue.relationships import TARGET_KINDS, record_edge
+from apps.catalogue.relationships import TARGET_KINDS, WORK_KINDS, record_edge
 from apps.catalogue.services import bind_identifier, record_source, resolve_exact
 
 from .adapters import fetch_wikidata_entities
@@ -25,6 +25,8 @@ PROPERTIES = {
     "P364": Predicate.LANGUAGE,
     "P131": Predicate.LOCATED_IN,
     "P2596": Predicate.CULTURE,
+    "P276": Predicate.LOCATED_IN,
+    "P921": Predicate.SUBJECT,
 }
 
 
@@ -118,6 +120,12 @@ def import_wikidata_edges(entities):
                     continue
                 target = target_record[0]
                 subject, obj = (target, item) if prop == "P4969" else (item, target)
+                if prop == "P276" and subject.kind != ItemKind.HISTORY:
+                    continue
+                if prop == "P921" and (
+                    subject.kind not in WORK_KINDS or obj.kind != ItemKind.HISTORY
+                ):
+                    continue
                 if subject.pk == obj.pk or obj.kind not in TARGET_KINDS[predicate]:
                     continue
                 source = record_source(

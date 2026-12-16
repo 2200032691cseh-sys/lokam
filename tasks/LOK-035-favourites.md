@@ -1,6 +1,6 @@
 # LOK-035 Favourites
 
-**Status** Planned. Architecture and task authorization required before implementation.
+**Status** Complete locally. See [progress](../docs/progress.md) for verification.
 
 ## Problem being solved
 
@@ -43,6 +43,10 @@ No additional tables planned. Review existing constraints and indexes.
 1. Verify the named dependencies and identify the affected model, service, route or operator workflow.
 2. Filter explicit favourites across domains and feature selected items on Home.
 3. Verify the workflow through its normal entry point and record the evidence.
+
+The list reuses the existing favourite and Home selection fields. Visitor
+queries share the originating-page policy with Home, and public preview uses
+anonymous access before filtering or pagination.
 
 ## Security considerations
 

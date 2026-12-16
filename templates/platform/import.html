@@ -1,0 +1,27 @@
+{% extends "platform/base.html" %}
+{% block title %}Import saved items | Lokam{% endblock %}
+{% block content %}
+<h1>Import saved items</h1>
+{% if form %}
+  <p>Lokam CSV and JSON rows require title and kind. They can include year, state, rating and ISBN.</p>
+  <p>Letterboxd imports watched films and the watchlist. Personal activity dates are ignored.</p>
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_div }}
+    <button type="submit">Preview import</button>
+  </form>
+{% else %}
+  {% if batch.worker %}<p>Import status {{ batch.worker.get_state_display }}</p>{% endif %}
+  <ul>{% for row in rows %}
+    <li>Row {{ row.number }} ·
+      {% if row.saved %}<a href="{% url 'libraries:edit' row.saved.public_id %}">{{ row.saved.item.title }}</a>
+      {% elif row.payload.title %}{{ row.payload.title }}{% else %}Invalid or unavailable item{% endif %}
+      · {{ row.outcome|capfirst }}
+    </li>
+  {% endfor %}</ul>
+  {% if can_confirm %}
+    <form method="post">{% csrf_token %}<button type="submit">Confirm import</button></form>
+  {% endif %}
+  <p><a href="{% url 'portability:import' %}">Start another import</a></p>
+{% endif %}
+{% endblock %}

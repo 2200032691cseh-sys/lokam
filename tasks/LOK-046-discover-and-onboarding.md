@@ -1,6 +1,11 @@
 # LOK-046 Discover and onboarding
 
-**Status** Planned. Architecture and task authorization required before implementation.
+**Status** Complete locally.
+
+Onboarding and the signed-in landing page link to optional theme selection,
+item search and profile settings. Discover supports theme-based cold start,
+a sourced catalogue starter list, finite filters and owner-only Rediscovery.
+See [progress](../docs/progress.md) for verification.
 
 ## Problem being solved
 

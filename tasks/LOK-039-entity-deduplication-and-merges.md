@@ -1,6 +1,6 @@
 # LOK-039 Entity deduplication and merges
 
-**Status** Planned. Architecture and task authorization required before implementation.
+**Status** Complete locally. See [progress](../docs/progress.md) for verification.
 
 ## Problem being solved
 
@@ -43,6 +43,14 @@ Add or revise Catalogue merge redirects and review state using the [schema contr
 1. Verify the named dependencies and identify the affected model, service, route or operator workflow.
 2. Rank secondary matches for review and transactionally rewire approved duplicates.
 3. Verify the workflow through its normal entry point and record the evidence.
+
+Use `review_catalogue_duplicates <uuid>` to list secondary matches. Use
+`merge_catalogue_items <source> <target> --operator <staff-user>` for a
+transactional dry run. Apply only after review with `--apply --reviewed`.
+The merge retains the old public route as an access-checked redirect.
+Conflicts involving two distinct personal saves, incompatible metadata,
+enrichment already running or colliding unique references leave the source
+and target separate for manual resolution.
 
 ## Security considerations
 

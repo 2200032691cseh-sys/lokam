@@ -39,6 +39,7 @@ class UserManager(BaseUserManager):
 
 
 class User(AbstractUser):
+    erasure_id = models.UUIDField(default=uuid.uuid4, unique=True, editable=False)
     username = models.CharField(
         max_length=32,
         unique=True,

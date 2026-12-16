@@ -1,0 +1,9 @@
+{% extends "platform/policies/layout.html" %}
+{% block policy_content %}
+<h2>Find and organize interests</h2>
+<p><a href="{% url 'search:index' %}">Search the catalogue</a> or <a href="{% url 'libraries:add' %}">add a saved item</a>. Use <a href="{% url 'discovery:discover' %}">Discover</a> to browse related items and see why they appear.</p>
+<h2>Control sharing</h2>
+<p>Use <a href="{% url 'profiles:settings' %}">Profile settings</a> to choose who can see your site and each page. Manage follow requests and blocks in <a href="{% url 'social:connections' %}">Connections</a>.</p>
+<h2>Report or appeal</h2>
+<p>Use the report link on a profile or collection you can access. Affected members can review their <a href="{% url 'moderation:appeals' %}">appeal options</a>. Reviewers should confirm support contact details before publication.</p>
+{% endblock %}

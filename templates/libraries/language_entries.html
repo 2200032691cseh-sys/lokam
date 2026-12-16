@@ -1,0 +1,26 @@
+{% extends "platform/base.html" %}
+{% block title %}{{ saved.item.title }} language entries | Lokam{% endblock %}
+{% block content %}
+<h1>Words, phrases and resources</h1>
+<p><a href="{% url 'libraries:edit' saved.public_id %}"><bdi>{{ saved.item.title }}</bdi></a></p>
+<form method="post">
+  {% csrf_token %}
+  {% include "components/form_fields.html" %}
+  <button type="submit">Save entry</button>
+</form>
+{% if page_obj.object_list %}
+  <ul>
+  {% for entry in page_obj %}
+    <li>
+      <p>{{ entry.get_kind_display }} · {% if entry.link %}<a href="{{ entry.link }}" rel="noreferrer"><bdi>{{ entry.label }}</bdi></a>{% else %}<bdi>{{ entry.label }}</bdi>{% endif %}</p>
+      {% if entry.note %}<p dir="auto">{{ entry.note }}</p>{% endif %}
+      <form method="post" action="{% url 'libraries:remove-language-entry' saved.public_id entry.public_id %}">
+        {% csrf_token %}
+        <button type="submit">Remove <bdi>{{ entry.label }}</bdi></button>
+      </form>
+    </li>
+  {% endfor %}
+  </ul>
+  {% include "components/pagination.html" %}
+{% endif %}
+{% endblock %}

@@ -4,6 +4,7 @@ from django.core.exceptions import ValidationError
 from django.core.paginator import Paginator
 from django.core.signing import BadSignature
 from django.db import transaction
+from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import (
@@ -13,18 +14,32 @@ from django.views.decorators.http import (
 )
 
 from apps.catalogue.models import ItemKind
-from apps.integrations.adapters import search_external
+from apps.catalogue.services import public_redirect_target
+from apps.integrations.adapters import MUSIC_ENDPOINTS, search_external
 from apps.integrations.http import ProviderUnavailable
 
 from .forms import (
     BookAnnotationForm,
+    FoodAnnotationForm,
     ItemSettingsForm,
+    LanguageEntryForm,
+    LearningAnnotationForm,
     ManualItemForm,
     MovieAnnotationForm,
+    MusicAnnotationForm,
     SearchForm,
     TVAnnotationForm,
 )
-from .models import BookAnnotation, MovieAnnotation, TVAnnotation, UserItem
+from .models import (
+    BookAnnotation,
+    FoodAnnotation,
+    LanguageEntry,
+    LearningAnnotation,
+    MovieAnnotation,
+    MusicAnnotation,
+    TVAnnotation,
+    UserItem,
+)
 from .services import (
     EXTERNAL_KINDS,
     available_items,
@@ -36,6 +51,12 @@ from .services import (
 )
 
 ANNOTATION_FORMS = {
+    ItemKind.LEARNING: (
+        LearningAnnotation,
+        LearningAnnotationForm,
+        "learning",
+        "Private learning links",
+    ),
     ItemKind.BOOK: (
         BookAnnotation,
         BookAnnotationForm,
@@ -55,6 +76,17 @@ ANNOTATION_FORMS = {
         "Personal film details",
     ),
     ItemKind.SHOW: (TVAnnotation, TVAnnotationForm, "tv", "Personal TV details"),
+    ItemKind.CUISINE: (
+        FoodAnnotation,
+        FoodAnnotationForm,
+        "food",
+        "Private food details",
+    ),
+    ItemKind.DISH: (FoodAnnotation, FoodAnnotationForm, "food", "Private food details"),
+    **{
+        kind: (MusicAnnotation, MusicAnnotationForm, "music", "Personal music details")
+        for kind in MUSIC_ENDPOINTS
+    },
 }
 
 
@@ -102,8 +134,16 @@ def add(request):
 @login_required
 @require_POST
 def save_existing(request, item_id):
-    item = get_object_or_404(available_items(request.user), public_id=item_id)
-    saved = save_item(request.user, item)
+    item = available_items(request.user).filter(
+        public_id=item_id
+    ).first() or public_redirect_target(item_id)
+    if item is None:
+        raise Http404
+    try:
+        saved = save_item(request.user, item)
+    except ValidationError as error:
+        messages.error(request, error.messages[0])
+        return redirect("libraries:add")
     messages.success(request, "Saved to your library.")
     return redirect("libraries:edit", saved.public_id)
 
@@ -127,7 +167,11 @@ def save_external(request):
 @login_required
 @require_http_methods(["GET", "POST"])
 def manual(request):
-    form = ManualItemForm(request.POST if request.method == "POST" else None)
+    kind = request.GET.get("kind")
+    form = ManualItemForm(
+        request.POST if request.method == "POST" else None,
+        initial={"kind": kind} if kind in ItemKind.values else None,
+    )
     if form.is_valid():
         saved = save_manual_item(request.user, **form.cleaned_data)
         messages.success(request, "Saved to your library.")
@@ -148,7 +192,10 @@ def edit(request, saved_id):
     form = ItemSettingsForm(data, instance=saved)
     annotation_form = None
     heading = ""
-    if config := ANNOTATION_FORMS.get(saved.item.kind):
+    config = ANNOTATION_FORMS.get(saved.item.kind)
+    if saved.item.kind == ItemKind.PLACE and saved.item.subtype == "restaurant":
+        config = ANNOTATION_FORMS[ItemKind.DISH]
+    if config:
         model, factory, prefix, heading = config
         annotation = model.objects.filter(saved_item=saved).first() or model(
             saved_item=saved
@@ -180,3 +227,50 @@ def remove(request, saved_id):
     saved.delete()
     messages.success(request, "Removed from your library.")
     return redirect("libraries:index")
+
+
+@never_cache
+@login_required
+@require_http_methods(["GET", "POST"])
+@transaction.atomic
+def language_entries(request, saved_id):
+    saved_items = UserItem.objects.select_related("item").filter(
+        owner=request.user, item__kind=ItemKind.LANGUAGE
+    )
+    if request.method == "POST":
+        saved_items = saved_items.select_for_update(of=("self",))
+    saved = get_object_or_404(saved_items, public_id=saved_id)
+    form = LanguageEntryForm(request.POST if request.method == "POST" else None)
+    if form.is_valid():
+        data = form.cleaned_data
+        saved.language_entries.get_or_create(
+            kind=data["kind"],
+            label=data["label"],
+            url=data["url"],
+            defaults={"note": data["note"]},
+        )
+        return redirect("libraries:language-entries", saved_id)
+    entries = saved.language_entries.order_by("kind", "label", "pk")
+    return render(
+        request,
+        "libraries/language_entries.html",
+        {
+            "saved": saved,
+            "form": form,
+            "page_obj": Paginator(entries, 24).get_page(request.GET.get("page")),
+        },
+    )
+
+
+@never_cache
+@login_required
+@require_POST
+def remove_language_entry(request, saved_id, entry_id):
+    entry = get_object_or_404(
+        LanguageEntry,
+        public_id=entry_id,
+        saved_item__public_id=saved_id,
+        saved_item__owner=request.user,
+    )
+    entry.delete()
+    return redirect("libraries:language-entries", saved_id)

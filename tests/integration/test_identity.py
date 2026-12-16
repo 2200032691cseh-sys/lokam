@@ -7,20 +7,18 @@ from django.db import IntegrityError, transaction
 
 @pytest.mark.django_db
 def test_lok_008_canonical_identity_and_argon2():
+    password = "sample-test-password"  # pragma: allowlist secret
     user = get_user_model().objects.create_user(
         email=" Reader@Example.test ",
         username="READER",
-        password="sample-test-password",
+        password=password,
         email_verified=True,
     )
 
     assert user.email == "reader@example.test"
     assert user.username == "reader"
     assert identify_hasher(user.password).algorithm == "argon2"
-    assert (
-        authenticate(username="READER@EXAMPLE.TEST", password="sample-test-password")
-        == user
-    )
+    assert authenticate(username="READER@EXAMPLE.TEST", password=password) == user
     assert not user.is_staff
     assert user.email_verified
 

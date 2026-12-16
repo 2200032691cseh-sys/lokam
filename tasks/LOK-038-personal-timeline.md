@@ -1,6 +1,6 @@
 # LOK-038 Personal timeline
 
-**Status** Planned. Architecture and task authorization required before implementation.
+**Status** Complete locally. See [progress](../docs/progress.md) for verification.
 
 ## Problem being solved
 
@@ -37,6 +37,9 @@ apps/timeline/, templates/profiles/timeline.html. Add task-specific verification
 ## Database changes
 
 Add or revise TimelineChapter and TimelineItem using the [schema contract](../docs/database.md). Verify constraints against PostgreSQL.
+
+An entry has one custom, saved-interest or memory target. Both chapter and
+item visibility are checked along with the current origin and target scope.
 
 ## Implementation instructions
 

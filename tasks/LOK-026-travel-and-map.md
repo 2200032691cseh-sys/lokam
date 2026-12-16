@@ -1,6 +1,6 @@
 # LOK-026 Travel and map
 
-**Status** Planned. Architecture and task authorization required before implementation.
+**Status** Complete locally. See [progress](../docs/progress.md) for verification and remaining staging checks.
 
 ## Problem being solved
 
@@ -32,11 +32,18 @@ See [decision register](../docs/decisions/README.md) for ADR-001 through ADR-004
 
 ## Files to create or modify
 
-apps/catalogue/, templates/libraries/travel.html, static/js/. Add task-specific verification in the closest appropriate suite when code is in scope.
+Catalogue and integrations handle destinations and cited coordinates. The
+profile and library provide the scoped travel list and save flow. Private
+travel collections use the initial `apps/collections/` models. The map
+component uses locally served Leaflet and a small script.
 
 ## Database changes
 
 Add or revise Place and coordinate checks using the [schema contract](../docs/database.md). Verify constraints against PostgreSQL.
+
+The travel collection migration stores an owner, title and ordered references
+to personal saves. LOK-034 expands these models for cross-domain publication
+and bookmarking.
 
 ## Implementation instructions
 

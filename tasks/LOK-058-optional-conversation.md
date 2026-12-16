@@ -1,6 +1,6 @@
 # LOK-058 Optional conversation
 
-**Status** Planned. Architecture and task authorization required before implementation.
+**Status** Enablement held. The local candidate missed the citation and safety gate. See [measurements](../docs/conversational-profiles.md#local-admission-check).
 
 ## Problem being solved
 

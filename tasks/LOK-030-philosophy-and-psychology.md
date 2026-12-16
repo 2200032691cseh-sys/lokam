@@ -1,6 +1,6 @@
 # LOK-030 Philosophy and psychology
 
-**Status** Planned. Architecture and task authorization required before implementation.
+**Status** Complete locally. See [progress](../docs/progress.md) for verification.
 
 ## Problem being solved
 
@@ -32,7 +32,9 @@ See [decision register](../docs/decisions/README.md) for ADR-001 through ADR-004
 
 ## Files to create or modify
 
-apps/catalogue/, templates/libraries/philosophy.html. Add task-specific verification in the closest appropriate suite when code is in scope.
+The catalogue stores concept detail and reviewed connections. The existing
+library and profile supply private reflections, favourites and typed filters.
+Catalogue context renders in the shared detail template.
 
 ## Database changes
 
@@ -43,6 +45,11 @@ Add or revise Concept using the [schema contract](../docs/database.md). Verify c
 1. Verify the named dependencies and identify the affected model, service, route or operator workflow.
 2. Add concepts, thinkers, schools, reflections and resource relationships.
 3. Verify the workflow through its normal entry point and record the evidence.
+
+Operators can run `curate_concept` with a stable UUID, citation and related
+public catalogue IDs. The command stages links for review. Discovery only
+uses approved catalogue evidence and explicit saves and does not read
+reflection text.
 
 ## Security considerations
 

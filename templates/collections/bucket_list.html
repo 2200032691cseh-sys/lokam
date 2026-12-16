@@ -1,0 +1,15 @@
+{% extends "platform/base.html" %}
+{% block title %}Lifetime Bucket List | Lokam{% endblock %}
+{% block content %}
+<h1>Lifetime Bucket List</h1>
+<p><a href="{% url 'collections:bucket-new' %}">Add an aspiration</a></p>
+<ul>
+{% for aspiration in page_obj %}
+  <li>
+    <a href="{% url 'collections:bucket-edit' aspiration.public_id %}">{{ aspiration.display_title }}</a>
+    <small>{{ aspiration.get_visibility_display }}{% if aspiration.fulfilled %} · Fulfilled{% endif %}</small>
+  </li>
+{% empty %}<li>No aspirations yet.</li>{% endfor %}
+</ul>
+{% include "components/pagination.html" %}
+{% endblock %}

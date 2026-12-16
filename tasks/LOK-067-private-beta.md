@@ -1,6 +1,6 @@
 # LOK-067 Private beta
 
-**Status** Planned. Architecture and task authorization required before implementation.
+**Status** Beta runbook prepared. Hosted environment, cohort and participant evidence remain open.
 
 ## Problem being solved
 

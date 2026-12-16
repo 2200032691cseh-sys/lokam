@@ -1,0 +1,12 @@
+{% extends "platform/base.html" %}
+{% block title %}Personal Timeline | Lokam{% endblock %}
+{% block content %}
+<h1>Personal Timeline</h1>
+<p><a href="{% url 'timeline:chapter-new' %}">Add a chapter</a></p>
+<ul>
+{% for chapter in page_obj %}
+  <li><a href="{% url 'timeline:chapter-edit' chapter.public_id %}">{{ chapter.title }}</a> <small>{{ chapter.get_visibility_display }}</small></li>
+{% empty %}<li>No chapters yet.</li>{% endfor %}
+</ul>
+{% include "components/pagination.html" %}
+{% endblock %}

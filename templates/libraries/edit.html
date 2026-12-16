@@ -2,14 +2,29 @@
 {% block title %}{{ saved.item.title }} | Lokam{% endblock %}
 {% block content %}
 <h1>{{ saved.item.title }}</h1>
+{% if saved.item.kind == "history" %}
+  {% if saved.item.subtype_label %}<p>{{ saved.item.subtype_label }}</p>{% endif %}
+  {% include "catalogue/history_details.html" with history=saved.item.historical_entity %}
+{% endif %}
+{% if saved.item.kind == "culture" %}
+  {% if saved.item.subtype_label %}<p>{{ saved.item.subtype_label }}</p>{% endif %}
+  {% include "catalogue/culture_details.html" with culture=saved.item.culture %}
+{% endif %}
 <p><a href="{% url 'libraries:index' %}">Saved items</a></p>
 <p><a href="{% url 'discovery:discover' %}">Discover related interests</a></p>
+{% if saved.item.kind == "language" %}<p><a href="{% url 'libraries:language-entries' saved.public_id %}">Words, phrases and resources</a></p>{% endif %}
 {% if saved.item.is_public %}<p><a href="{% url 'catalogue:detail' saved.item.public_id %}">Catalogue details</a></p>{% endif %}
 <form method="post">
   {% csrf_token %}{% include "components/form_fields.html" %}
   {% if annotation_form %}
     <fieldset><legend>{{ annotation_heading }}</legend>
       {% include "components/form_fields.html" with form=annotation_form %}
+      {% if annotation_form.instance.recipe_link %}
+        <p><a href="{{ annotation_form.instance.recipe_link }}" rel="noreferrer">Open saved recipe</a></p>
+      {% endif %}
+      {% if saved.item.kind == "learning" %}
+        {% include "components/learning_links.html" with learning=annotation_form.instance %}
+      {% endif %}
     </fieldset>
   {% endif %}
   <button type="submit">Save changes</button>

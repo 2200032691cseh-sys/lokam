@@ -1,0 +1,6 @@
+<p>Entries in Mythology &amp; Folklore describe stories and traditions. Related historical records provide documented context.</p>
+{% if item.mythological_entity.tradition_name %}
+  <dl>
+    <dt>Tradition</dt><dd><bdi>{{ item.mythological_entity.tradition_name }}</bdi></dd>
+  </dl>
+{% endif %}

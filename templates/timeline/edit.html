@@ -1,0 +1,21 @@
+{% extends "platform/base.html" %}
+{% block title %}Timeline chapter | Lokam{% endblock %}
+{% block content %}
+<h1>{% if chapter.pk %}Edit chapter{% else %}New chapter{% endif %}</h1>
+<p><a href="{% url 'timeline:index' %}">Personal Timeline</a></p>
+{% if chapter.pk %}<p><a href="{% url 'timeline:chapter' request.user.username chapter.public_id %}">View chapter</a></p>{% endif %}
+<form method="post">
+  {% csrf_token %}{% include "components/form_fields.html" %}
+  <button>Save chapter</button>
+</form>
+{% if chapter.pk %}
+  <h2>Milestones</h2>
+  <p><a href="{% url 'timeline:item-add' chapter.public_id %}">Add a milestone</a></p>
+  <ul>
+  {% for entry in entries %}
+    <li><a href="{% url 'timeline:item-edit' chapter.public_id entry.public_id %}">{{ entry.display_title }}</a></li>
+  {% empty %}<li>No milestones yet.</li>{% endfor %}
+  </ul>
+  <form method="post">{% csrf_token %}<button name="action" value="delete">Delete chapter</button></form>
+{% endif %}
+{% endblock %}

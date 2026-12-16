@@ -1,0 +1,10 @@
+{% extends "platform/base.html" %}
+{% block title %}Verify staff access | Lokam{% endblock %}
+{% block content %}
+<h1>Verify staff access</h1>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_div }}
+  <button type="submit">Verify</button>
+</form>
+{% endblock %}

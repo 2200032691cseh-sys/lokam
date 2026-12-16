@@ -3,6 +3,7 @@ import uuid
 from datetime import timedelta
 
 from django.conf import settings
+from django.contrib.auth import get_user_model
 from django.db import transaction
 from django.db.models import F, Q
 from django.utils import timezone
@@ -11,6 +12,11 @@ from .models import BackgroundJob
 
 State = BackgroundJob.State
 ERROR_CODES = {"handler_failed", "handler_missing", "timeout"}
+
+
+def _active_owner():
+    active = get_user_model().objects.filter(is_active=True).values("pk")
+    return Q(owner__isnull=True) | Q(owner_id__in=active)
 
 
 def enqueue(kind, object_id, dedup_key, *, owner=None):
@@ -51,6 +57,7 @@ def claim():
         )
     job = (
         BackgroundJob.objects.select_for_update(skip_locked=True)
+        .filter(_active_owner())
         .filter(Q(state=State.READY, available_at__lte=now) | expired)
         .filter(attempts__lt=F("max_attempts"))
         .order_by("available_at", "id")
@@ -68,6 +75,7 @@ def claim():
 
 def active_lease(job_id, token):
     return BackgroundJob.objects.filter(
+        _active_owner(),
         pk=job_id,
         state=State.RUNNING,
         lease_token=token,

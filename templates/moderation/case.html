@@ -1,0 +1,20 @@
+{% extends "platform/base.html" %}
+{% block title %}Moderation case | Lokam{% endblock %}
+{% block content %}
+<h1>Case {{ report.pk }}</h1>
+<p>{{ report.get_status_display }} · {{ report.get_category_display }}</p>
+<p>{% if report.collection %}{{ report.collection.title }}{% else %}{{ report.target_user.username }}{% endif %}</p>
+{% if report.evidence %}<h2>Reported evidence</h2><p>{{ report.evidence|linebreaksbr }}</p>{% endif %}
+{% if report.actions.all %}
+  <h2>Case history</h2>
+  <ul>{% for action in report.actions.all %}<li>{{ action.action|capfirst }}{% if action.reason %} · {{ action.reason }}{% endif %}</li>{% endfor %}</ul>
+{% endif %}
+{% if report.status == "open" or report.status == "appealed" %}
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_div }}
+    <button type="submit">Record decision</button>
+  </form>
+{% endif %}
+<p><a href="{% url 'moderation:queue' %}">Return to the queue</a></p>
+{% endblock %}

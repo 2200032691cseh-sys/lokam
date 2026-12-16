@@ -11,4 +11,14 @@ urlpatterns = [
     path("add/<uuid:item_id>/", views.save_existing, name="save-existing"),
     path("<uuid:saved_id>/", views.edit, name="edit"),
     path("<uuid:saved_id>/remove/", views.remove, name="remove"),
+    path(
+        "<uuid:saved_id>/language-entries/",
+        views.language_entries,
+        name="language-entries",
+    ),
+    path(
+        "<uuid:saved_id>/language-entries/<uuid:entry_id>/remove/",
+        views.remove_language_entry,
+        name="remove-language-entry",
+    ),
 ]

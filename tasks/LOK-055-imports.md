@@ -1,6 +1,6 @@
 # LOK-055 Imports
 
-**Status** Planned. Architecture and task authorization required before implementation.
+**Status** Implemented and tested locally. Real sanitized third-party fixtures remain unverified. See [verification](../docs/progress.md).
 
 ## Problem being solved
 

@@ -13,8 +13,8 @@ from apps.accounts.models import AccountMail
 from apps.jobs.services import claim, finish
 
 EMAIL = "reader@example.test"
-PASSWORD = "Ivory-tomato-canvas-381"
-NEW_PASSWORD = "Granite-windmill-book-693"
+PASSWORD = "Ivory-tomato-canvas-381"  # pragma: allowlist secret
+NEW_PASSWORD = "Granite-windmill-book-693"  # pragma: allowlist secret
 
 
 def deliver_queued_email():
@@ -101,7 +101,10 @@ def test_lok_010_csrf_and_throttled_login(client):
     path = reverse("accounts:login")
     data = {"email": EMAIL, "password": PASSWORD}
     assert Client(enforce_csrf_checks=True).post(path, data).status_code == 403
+    wrong_password = "wrong"  # pragma: allowlist secret
     for _ in range(5):
-        assert client.post(path, {**data, "password": "wrong"}).status_code == 200
+        assert (
+            client.post(path, {**data, "password": wrong_password}).status_code == 200
+        )
     assert client.post(path, data).status_code == 200
     assert "_auth_user_id" not in client.session

@@ -1,6 +1,6 @@
 # LOK-064 Security verification
 
-**Status** Planned. Architecture and task authorization required before implementation.
+**Status** Local security tests and hosted password gate, headers and login CSRF checks passed. Hosted import ownership, staff MFA and [private media processing and isolation](../docs/progress.md#lok-064-hosted-private-media-processing) passed. Broader visibility checks and durable media recovery remain open.
 
 ## Problem being solved
 

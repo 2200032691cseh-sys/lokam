@@ -1,6 +1,6 @@
 # LOK-051 Shared interests
 
-**Status** Planned. Architecture and task authorization required before implementation.
+**Status** Complete locally. See [verification](../docs/progress.md).
 
 ## Problem being solved
 

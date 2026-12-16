@@ -1,0 +1,13 @@
+{% extends "platform/base.html" %}
+{% block title %}Timeline milestone | Lokam{% endblock %}
+{% block content %}
+<h1>{% if item.pk %}Edit milestone{% else %}Add milestone{% endif %}</h1>
+<p><a href="{% url 'timeline:chapter-edit' chapter.public_id %}">{{ chapter.title }}</a></p>
+<form method="post">
+  {% csrf_token %}{% include "components/form_fields.html" %}
+  <button>Save milestone</button>
+</form>
+{% if item.pk %}
+  <form method="post">{% csrf_token %}<button name="action" value="delete">Remove milestone</button></form>
+{% endif %}
+{% endblock %}

@@ -2,11 +2,16 @@ import unicodedata
 import uuid
 
 from django.conf import settings
+from django.contrib.postgres.indexes import GinIndex
+from django.contrib.postgres.search import SearchVector
 from django.core.exceptions import ValidationError
 from django.db import models
 from django.db.models import Q
 
+from apps.core.links import validate_web_link, web_link
+
 from .identifiers import Namespace, normalize_identifier
+from .subtypes import subtype_label
 
 
 def normalize_name(value):
@@ -54,6 +59,13 @@ class CatalogueItem(models.Model):
     language = models.CharField(max_length=24, blank=True)
     year = models.SmallIntegerField(null=True, blank=True)
     is_public = models.BooleanField(default=False)
+    merged_into = models.ForeignKey(
+        "self",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="merged_duplicates",
+    )
     owner = models.ForeignKey(
         settings.AUTH_USER_MODEL, on_delete=models.CASCADE, null=True, blank=True
     )
@@ -61,15 +73,32 @@ class CatalogueItem(models.Model):
     def __str__(self):
         return self.title
 
+    def subtype_label(self):
+        return subtype_label(self.kind, self.subtype)
+
     class Meta:
         indexes = [
+            GinIndex(
+                fields=["title_key"],
+                opclasses=["gin_trgm_ops"],
+                name="catalogue_title_trgm_idx",
+            ),
+            GinIndex(
+                SearchVector("title_key", config="simple"),
+                name="catalogue_title_fts_idx",
+            ),
             models.Index(
                 fields=["title_key", "id"],
                 name="catalogue_public_title_idx",
                 condition=models.Q(is_public=True, owner__isnull=True),
-            )
+            ),
         ]
         constraints = [
+            models.CheckConstraint(
+                condition=Q(merged_into__isnull=True)
+                | (Q(owner__isnull=True) & ~Q(pk=models.F("merged_into_id"))),
+                name="catalogue_valid_merge_redirect",
+            ),
             models.CheckConstraint(
                 condition=models.Q(kind__in=ItemKind.values),
                 name="catalogue_valid_kind",
@@ -77,6 +106,11 @@ class CatalogueItem(models.Model):
             models.CheckConstraint(
                 condition=models.Q(owner__isnull=True) | models.Q(is_public=False),
                 name="catalogue_custom_never_public",
+            ),
+            models.CheckConstraint(
+                condition=~Q(kind=ItemKind.CULTURE, subtype="personal-heritage")
+                | Q(owner__isnull=False),
+                name="catalogue_heritage_requires_owner",
             ),
         ]
 
@@ -90,6 +124,19 @@ class CatalogueItem(models.Model):
         super().save(*args, **kwargs)
 
 
+class CatalogueMergeAudit(models.Model):
+    source = models.OneToOneField(
+        CatalogueItem, on_delete=models.PROTECT, related_name="merge_record"
+    )
+    target = models.ForeignKey(
+        CatalogueItem, on_delete=models.PROTECT, related_name="merge_history"
+    )
+    operator = models.ForeignKey(
+        settings.AUTH_USER_MODEL, null=True, on_delete=models.SET_NULL
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+
+
 class CatalogueAlias(models.Model):
     item = models.ForeignKey(
         CatalogueItem, on_delete=models.CASCADE, related_name="aliases"
@@ -99,6 +146,13 @@ class CatalogueAlias(models.Model):
     language = models.CharField(max_length=24, blank=True)
 
     class Meta:
+        indexes = [
+            GinIndex(
+                fields=["title_key"],
+                opclasses=["gin_trgm_ops"],
+                name="catalogue_alias_trgm_idx",
+            )
+        ]
         constraints = [
             models.UniqueConstraint(
                 fields=["item", "language", "title_key"], name="catalogue_unique_alias"
@@ -203,6 +257,187 @@ class TVShowCharacter(models.Model):
         ]
 
 
+class MusicArtist(models.Model):
+    item = models.OneToOneField(
+        CatalogueItem, on_delete=models.CASCADE, related_name="music_artist"
+    )
+    artist_type = models.CharField(max_length=60, blank=True)
+
+
+class MusicAlbum(models.Model):
+    item = models.OneToOneField(
+        CatalogueItem, on_delete=models.CASCADE, related_name="music_album"
+    )
+    release_type = models.CharField(max_length=60, blank=True)
+
+
+class MusicRelease(models.Model):
+    item = models.OneToOneField(
+        CatalogueItem, on_delete=models.CASCADE, related_name="music_release"
+    )
+    album = models.ForeignKey(
+        MusicAlbum,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="releases",
+    )
+    release_date = models.CharField(max_length=24, blank=True)
+    country = models.CharField(max_length=24, blank=True)
+
+
+class MusicalWork(models.Model):
+    item = models.OneToOneField(
+        CatalogueItem, on_delete=models.CASCADE, related_name="musical_work"
+    )
+
+
+class MusicRecording(models.Model):
+    item = models.OneToOneField(
+        CatalogueItem, on_delete=models.CASCADE, related_name="music_recording"
+    )
+    work = models.ForeignKey(
+        MusicalWork,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="recordings",
+    )
+    duration_ms = models.PositiveIntegerField(null=True, blank=True)
+
+
+class MusicLink(models.Model):
+    item = models.ForeignKey(
+        CatalogueItem, on_delete=models.CASCADE, related_name="music_links"
+    )
+    service = models.CharField(max_length=40)
+    url = models.URLField(max_length=500)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["item", "url"], name="catalogue_unique_music_link"
+            )
+        ]
+
+
+class HistoricalEntity(models.Model):
+    item = models.OneToOneField(
+        CatalogueItem, on_delete=models.CASCADE, related_name="historical_entity"
+    )
+    start_year = models.SmallIntegerField(null=True, blank=True)
+    end_year = models.SmallIntegerField(null=True, blank=True)
+
+    class Meta:
+        constraints = [
+            models.CheckConstraint(
+                condition=Q(start_year__isnull=True)
+                | Q(end_year__isnull=True)
+                | Q(start_year__lte=models.F("end_year")),
+                name="catalogue_historical_year_order",
+            )
+        ]
+
+
+class Culture(models.Model):
+    item = models.OneToOneField(
+        CatalogueItem, on_delete=models.CASCADE, related_name="culture"
+    )
+    local_name = models.CharField(max_length=240, blank=True)
+
+
+class Place(models.Model):
+    item = models.OneToOneField(
+        CatalogueItem, on_delete=models.CASCADE, related_name="place"
+    )
+    latitude = models.DecimalField(
+        max_digits=8, decimal_places=5, null=True, blank=True
+    )
+    longitude = models.DecimalField(
+        max_digits=8, decimal_places=5, null=True, blank=True
+    )
+
+    class Meta:
+        constraints = [
+            models.CheckConstraint(
+                condition=Q(latitude__isnull=True, longitude__isnull=True)
+                | Q(
+                    latitude__isnull=False,
+                    longitude__isnull=False,
+                    latitude__range=(-90, 90),
+                    longitude__range=(-180, 180),
+                ),
+                name="catalogue_place_valid_coordinates",
+            ),
+        ]
+
+
+class Cuisine(models.Model):
+    item = models.OneToOneField(
+        CatalogueItem, on_delete=models.CASCADE, related_name="cuisine"
+    )
+    regional_tradition = models.CharField(max_length=400, blank=True)
+
+
+class Dish(models.Model):
+    item = models.OneToOneField(
+        CatalogueItem, on_delete=models.CASCADE, related_name="dish"
+    )
+    ingredients = models.CharField(max_length=600, blank=True)
+    flavours = models.CharField(max_length=300, blank=True)
+    textures = models.CharField(max_length=300, blank=True)
+
+
+class Language(models.Model):
+    item = models.OneToOneField(
+        CatalogueItem, on_delete=models.CASCADE, related_name="language_detail"
+    )
+    writing_system = models.CharField(max_length=240, blank=True)
+    script_sample = models.CharField(max_length=300, blank=True)
+
+
+class MythologicalEntity(models.Model):
+    item = models.OneToOneField(
+        CatalogueItem, on_delete=models.CASCADE, related_name="mythological_entity"
+    )
+    tradition_name = models.CharField(max_length=240, blank=True)
+
+
+class Concept(models.Model):
+    item = models.OneToOneField(
+        CatalogueItem, on_delete=models.CASCADE, related_name="concept"
+    )
+    scope_note = models.CharField(max_length=500, blank=True)
+
+
+class Activity(models.Model):
+    item = models.OneToOneField(
+        CatalogueItem, on_delete=models.CASCADE, related_name="activity"
+    )
+    overview = models.CharField(max_length=500, blank=True)
+
+
+class LearningResource(models.Model):
+    item = models.OneToOneField(
+        CatalogueItem, on_delete=models.CASCADE, related_name="learning_resource"
+    )
+    summary = models.CharField(max_length=500, blank=True)
+    resource_url = models.URLField(
+        max_length=500, blank=True, validators=[validate_web_link]
+    )
+    feed_url = models.URLField(
+        max_length=500, blank=True, validators=[validate_web_link]
+    )
+
+    @property
+    def resource_link(self):
+        return web_link(self.resource_url)
+
+    @property
+    def feed_link(self):
+        return web_link(self.feed_url)
+
+
 class Person(models.Model):
     item = models.OneToOneField(
         CatalogueItem, on_delete=models.CASCADE, related_name="person"
@@ -275,6 +510,13 @@ class VocabularyTerm(models.Model):
     key = models.CharField(max_length=480, editable=False)
 
     class Meta:
+        indexes = [
+            GinIndex(
+                fields=["key"],
+                opclasses=["gin_trgm_ops"],
+                name="catalogue_term_trgm_idx",
+            )
+        ]
         ordering = ["kind", "label", "pk"]
         constraints = [
             models.UniqueConstraint(
@@ -391,6 +633,8 @@ class Predicate(models.TextChoices):
     SERIES = "part-of-series", "Part of series"
     FRANCHISE = "part-of-franchise", "Part of franchise"
     MYTHOLOGY = "associated-mythology", "Associated with mythology"
+    TRADITION_PLACE = "tradition-place", "Place associated in the tradition"
+    TRADITION_CONTEXT = "tradition-context", "Related historical context"
     INFLUENCED_BY = "influenced-by", "Influenced by"
     LOCATED_IN = "located-in", "Located in"
     CUISINE = "associated-cuisine", "Associated with cuisine"

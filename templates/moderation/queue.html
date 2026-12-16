@@ -1,0 +1,26 @@
+{% extends "platform/base.html" %}
+{% block title %}Moderation queue | Lokam{% endblock %}
+{% block content %}
+<h1>Moderation queue</h1>
+{{ form.non_field_errors }}
+{{ form.errors.report_id }}
+{{ form.errors.username }}
+<ul>{% for report in page_obj %}
+  <li>
+    Case {{ report.pk }} · {{ report.get_status_display }}
+    {% if report.assigned_to_id == request.user.pk and perms.moderation.review_report %}
+      <a href="{% url 'moderation:case' report.pk %}">Review case {{ report.pk }}</a>
+    {% endif %}
+    {% if triage %}
+      <form method="post">
+        {% csrf_token %}
+        <input type="hidden" name="report_id" value="{{ report.pk }}">
+        <label for="reviewer-{{ report.pk }}">Reviewer for case {{ report.pk }}</label>
+        <input type="text" id="reviewer-{{ report.pk }}" name="username" maxlength="150" required>
+        <button type="submit">Assign</button>
+      </form>
+    {% endif %}
+  </li>
+{% empty %}<li>No cases available.</li>{% endfor %}</ul>
+{% include "components/pagination.html" %}
+{% endblock %}

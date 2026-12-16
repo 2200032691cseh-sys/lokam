@@ -1,6 +1,6 @@
 # LOK-036 Lifetime bucket list
 
-**Status** Planned. Architecture and task authorization required before implementation.
+**Status** Complete locally. See [progress](../docs/progress.md) for verification.
 
 ## Problem being solved
 
@@ -37,6 +37,10 @@ apps/collections/, templates/profiles/bucket.html. Add task-specific verificatio
 ## Database changes
 
 Add or revise BucketListItem using the [schema contract](../docs/database.md). Verify constraints against PostgreSQL.
+
+Each aspiration has either a custom title or a public catalogue target.
+Positions order the list with a stable secondary sort. Fulfilment is
+optional and stores no dates or progress metrics.
 
 ## Implementation instructions
 

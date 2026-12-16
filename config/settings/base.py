@@ -23,6 +23,7 @@ WSGI_APPLICATION = "config.wsgi.application"
 ASGI_APPLICATION = "config.asgi.application"
 
 INSTALLED_APPS = [
+    "django.contrib.postgres",
     "django.contrib.auth",
     "django.contrib.contenttypes",
     "django.contrib.sessions",
@@ -34,9 +35,23 @@ INSTALLED_APPS = [
     "apps.catalogue",
     "apps.integrations",
     "apps.libraries",
+    "apps.collections",
+    "apps.memories",
+    "apps.timeline",
+    "apps.discovery",
+    "apps.social",
+    "apps.moderation",
+    "apps.portability",
+    "apps.operations",
+    "django_otp",
+    "django_otp.plugins.otp_totp",
     "apps.media",
 ]
 LOKAM_JOB_HANDLERS = {
+    "ops-smoke": "apps.jobs.probes.staging_probe",
+    "library-import": "apps.portability.imports.run_import",
+    "library-export": "apps.portability.exports.run_export",
+    "account-erasure": "apps.portability.erasure.run_erasure",
     "account-mail": "apps.accounts.services.send_account_mail",
     "process-media": "apps.media.services.process_media",
     "delete-media": "apps.media.services.delete_media",
@@ -44,6 +59,7 @@ LOKAM_JOB_HANDLERS = {
     "enrich-screen": "apps.integrations.screen_metadata.enrich_screen_job",
     "enrich-tv": "apps.integrations.tvmaze.enrich_show_job",
     "enrich-tv-season": "apps.integrations.tvmaze.enrich_season_job",
+    "enrich-music": "apps.integrations.musicbrainz.enrich_music_job",
 }
 AUTH_USER_MODEL = "accounts.User"
 AUTHENTICATION_BACKENDS = ["apps.accounts.backends.VerifiedEmailBackend"]
@@ -62,16 +78,36 @@ LOKAM_PUBLIC_ORIGIN = os.environ.get(
     "LOKAM_PUBLIC_ORIGIN", "http://127.0.0.1:8000"
 ).rstrip("/")
 SECURE_REFERRER_POLICY = "no-referrer"
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "formatters": {"event": {"format": "%(message)s"}},
+    "handlers": {
+        "operational_events": {
+            "class": "logging.StreamHandler",
+            "formatter": "event",
+        },
+    },
+    "loggers": {
+        "lokam.operations": {
+            "handlers": ["operational_events"],
+            "level": "WARNING",
+            "propagate": False,
+        },
+    },
+}
 PASSWORD_HASHERS = [
     "django.contrib.auth.hashers.Argon2PasswordHasher",
     "django.contrib.auth.hashers.PBKDF2PasswordHasher",
 ]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "apps.operations.middleware.record_operational_response",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "django_otp.middleware.OTPMiddleware",
     "apps.accounts.middleware.enforce_session_generation",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
@@ -108,6 +144,11 @@ TIME_ZONE = "UTC"
 USE_I18N = True
 USE_TZ = True
 STATIC_URL = "/static/"
+LOKAM_PUBLIC_MAP_TILES = os.environ.get("LOKAM_PUBLIC_MAP_TILES", "0") == "1"
+LOKAM_SEMANTIC_ENABLED = os.environ.get("LOKAM_SEMANTIC_ENABLED", "0") == "1"
+LOKAM_TMDB_SUGGESTIONS_ENABLED = (
+    os.environ.get("LOKAM_TMDB_SUGGESTIONS_ENABLED", "0") == "1"
+)
 STATIC_ROOT = BASE_DIR / "staticfiles"
 STATICFILES_DIRS = [BASE_DIR / "static"]
 STORAGES = {
@@ -115,7 +156,19 @@ STORAGES = {
     "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"},
     "private": {
         "BACKEND": "django.core.files.storage.FileSystemStorage",
-        "OPTIONS": {"location": BASE_DIR / "media"},
+        "OPTIONS": {
+            "location": os.environ.get("LOKAM_PRIVATE_STORAGE_ROOT", BASE_DIR / "media")
+        },
+    },
+    "erasure": {
+        "BACKEND": "django.core.files.storage.FileSystemStorage",
+        "OPTIONS": {
+            "location": os.environ.get(
+                "LOKAM_ERASURE_JOURNAL", BASE_DIR / "backups" / "erasure"
+            ),
+            "file_permissions_mode": 0o600,
+            "directory_permissions_mode": 0o700,
+        },
     },
 }
 LOKAM_MEDIA_UPLOAD_BYTES = 8 * 1024 * 1024

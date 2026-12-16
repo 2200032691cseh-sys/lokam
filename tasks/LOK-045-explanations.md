@@ -1,6 +1,10 @@
 # LOK-045 Explanations
 
-**Status** Planned. Architecture and task authorization required before implementation.
+**Status** Complete locally.
+
+The authenticated Discover integration check verified direct and two-hop
+claims, directional source labels, and removal of both paths after permission
+for the first source's relationship field was withdrawn.
 
 ## Problem being solved
 

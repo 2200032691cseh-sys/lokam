@@ -1,6 +1,6 @@
 # LOK-065 Performance verification
 
-**Status** Planned. Architecture and task authorization required before implementation.
+**Status** Local baseline, desktop browser samples and [representative staging load](../docs/progress.md#lok-065-representative-staging-load) recorded. Staging search exceeded its target. Remediation, cold starts, INP and runtime acceptance remain open.
 
 ## Problem being solved
 

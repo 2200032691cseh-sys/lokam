@@ -15,11 +15,46 @@
   {% csrf_token %}<button type="submit">Save to your library</button>
 </form>
 {% endif %}
-<p><small>{{ item.get_kind_display }}{% if item.year is not None %} · {{ item.year }}{% endif %}</small></p>
+<p><small>{{ item.subtype_label|default:item.get_kind_display }}{% if item.year is not None and item.kind != "history" %} · {{ item.year }}{% endif %}</small></p>
+{% if item.kind == "history" %}
+  {% include "catalogue/history_details.html" %}
+{% endif %}
+{% if item.kind == "culture" %}
+  {% include "catalogue/culture_details.html" with culture=item.culture %}
+{% endif %}
+{% if item.kind == "dish" or item.kind == "cuisine" %}
+  {% include "catalogue/food_details.html" %}
+{% endif %}
+{% if item.kind == "language" %}
+  {% include "catalogue/language_details.html" %}
+{% endif %}
+{% if item.kind == "mythology" %}
+  {% include "catalogue/mythology_details.html" %}
+{% endif %}
+{% if item.kind == "concept" and item.concept.scope_note %}
+  <section aria-labelledby="concept-context">
+    <h2 id="concept-context">Context</h2>
+    <p>{{ item.concept.scope_note }}</p>
+  </section>
+{% endif %}
+{% if item.kind == "activity" and item.activity.overview %}
+  <section aria-labelledby="activity-overview">
+    <h2 id="activity-overview">About this activity</h2>
+    <p>{{ item.activity.overview }}</p>
+  </section>
+{% endif %}
+{% if item.kind == "learning" and item.learning_resource %}
+  {% if item.learning_resource.summary %}<p>{{ item.learning_resource.summary }}</p>{% endif %}
+  {% include "components/learning_links.html" with learning=item.learning_resource %}
+{% endif %}
+{% if item.kind == "place" and item.place.latitude is not None and item.place.longitude is not None and item.place %}
+  {% include "catalogue/place_details.html" %}
+{% endif %}
 {% if item.description %}{{ item.description|linebreaks }}{% endif %}
 {% include "catalogue/book_details.html" %}
 {% include "catalogue/movie_details.html" %}
 {% include "catalogue/tv_details.html" %}
+{% include "catalogue/music_details.html" %}
 {% if item.public_credits %}
   <section aria-labelledby="credits">
     <h2 id="credits">Credits</h2>
@@ -52,7 +87,7 @@
   <section aria-labelledby="related">
     <h2 id="related">Related items</h2>
     <ul>{% for relation, label in relations %}
-      <li>{{ label }} · <a href="{% url 'catalogue:detail' relation.public_id %}">{{ relation.title }}</a></li>
+      <li>{{ label }} · <a href="{% url 'catalogue:detail' relation.public_id %}">{{ relation.title }}</a>{% if relation.subtype_label %} · {{ relation.subtype_label }}{% endif %}</li>
     {% endfor %}</ul>
   </section>
 {% endif %}

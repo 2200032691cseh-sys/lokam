@@ -1,14 +1,17 @@
+from django.conf import settings
 from django.core.paginator import Paginator
-from django.shortcuts import get_object_or_404, render
+from django.http import Http404
+from django.shortcuts import redirect, render
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_safe
 
 from apps.media.models import CatalogueImage
 
 from .identifiers import Namespace
-from .models import BookEdition, ItemKind, Movie
+from .models import BookEdition, HistoricalEntity, ItemKind, Movie
+from .music import music_context
 from .relationships import public_relations
-from .services import public_details, public_items
+from .services import public_details, public_items, public_redirect_target
 from .television import television_context
 
 
@@ -30,7 +33,13 @@ def browse(request):
 @never_cache
 @require_safe
 def detail(request, public_id):
-    item = get_object_or_404(public_details(), public_id=public_id)
+    item = public_details().filter(public_id=public_id).first()
+    if item is None:
+        if merged := public_redirect_target(public_id):
+            return redirect(
+                "catalogue:detail", public_id=merged.public_id, permanent=True
+            )
+        raise Http404
     image = (
         CatalogueImage.objects.select_related("source")
         .filter(
@@ -67,13 +76,18 @@ def detail(request, public_id):
             "item": item,
             "relations": public_relations(item),
             "catalogue_image": image,
+            "public_map_tiles": settings.LOKAM_PUBLIC_MAP_TILES,
             "book_editions": book_editions,
             "edition": edition,
             "isbns": isbns,
+            "history": HistoricalEntity.objects.filter(item=item).first()
+            if item.kind == ItemKind.HISTORY
+            else None,
             "movie": Movie.objects.filter(item=item).first()
             if item.kind == ItemKind.MOVIE
             else None,
             **television_context(item, request.GET.get("page")),
+            **music_context(item),
         },
     )
 

@@ -1,6 +1,6 @@
 # LOK-033 Photography and memories
 
-**Status** Planned. Architecture and task authorization required before implementation.
+**Status** Complete locally. See [progress](../docs/progress.md) for verification.
 
 ## Problem being solved
 
@@ -43,6 +43,11 @@ Add or revise Memory, Album and media links using the [schema contract](../docs/
 1. Verify the named dependencies and identify the affected model, service, route or operator workflow.
 2. Create ordered albums and memories with captions, optional dates, alt text and source links.
 3. Verify the workflow through its normal entry point and record the evidence.
+
+Upload or delete underlying images in the existing image library. Attach
+processed images to albums and memories in their editors. Detaching or deleting
+an album or memory removes the links. File deletion stays in the durable media
+pipeline. Memory photo sharing requires explicit opt-in and a visible memory.
 
 ## Security considerations
 

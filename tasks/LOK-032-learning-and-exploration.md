@@ -1,6 +1,6 @@
 # LOK-032 Learning and exploration
 
-**Status** Planned. Architecture and task authorization required before implementation.
+**Status** Complete locally. See [progress](../docs/progress.md) for verification.
 
 ## Problem being solved
 
@@ -32,7 +32,9 @@ See [decision register](../docs/decisions/README.md) for ADR-001 through ADR-004
 
 ## Files to create or modify
 
-apps/catalogue/, apps/integrations/, templates/libraries/learning.html. Add task-specific verification in the closest appropriate suite when code is in scope.
+Catalogue resources and reviewed relationships, the owner-scoped library
+editor, shared learning links and profile filters, and PostgreSQL and browser
+verification.
 
 ## Database changes
 
@@ -43,6 +45,11 @@ Add or revise LearningResource using the [schema contract](../docs/database.md).
 1. Verify the named dependencies and identify the affected model, service, route or operator workflow.
 2. Add resource subtypes, saved notes and legitimate provider/feed links.
 3. Verify the workflow through its normal entry point and record the evidence.
+
+Use `curate_learning` with a citation, optional resource and feed URLs, and
+optional related public IDs. The command stages graph links for review. Feed
+URLs are browsable references. Catalogue ingestion and provider recommendations
+remain in the later candidate-source tasks.
 
 ## Security considerations
 

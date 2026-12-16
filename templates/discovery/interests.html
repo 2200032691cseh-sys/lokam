@@ -1,0 +1,20 @@
+{% extends "platform/base.html" %}
+{% block title %}Choose interests | Lokam{% endblock %}
+{% block content %}
+<h1>Choose interests</h1>
+<p>Choose themes to guide Discover. Saving favourites also helps it suggest related items.</p>
+{% if form.fields.themes.queryset.exists or form.errors %}
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_div }}
+    <button type="submit">Save interests</button>
+  </form>
+{% else %}
+  <p>No catalogue themes are available yet. You can start by finding something to save.</p>
+{% endif %}
+<ul>
+  <li><a href="{% url 'discovery:discover' %}">Continue to Discover</a></li>
+  <li><a href="{% url 'libraries:add' %}">Find something to save</a></li>
+  <li><a href="{% url 'profiles:settings' %}">Customize your profile</a></li>
+</ul>
+{% endblock %}

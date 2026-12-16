@@ -1,6 +1,6 @@
 # LOK-037 Statistics
 
-**Status** Planned. Architecture and task authorization required before implementation.
+**Status** Complete locally. See [progress](../docs/progress.md) for verification.
 
 ## Problem being solved
 
@@ -37,6 +37,10 @@ apps/discovery/, templates/profiles/statistics.html. Add task-specific verificat
 ## Database changes
 
 No additional tables planned. Review existing constraints and indexes.
+
+The tables aggregate the current scoped saved-item queryset. Distinct counts
+avoid double-counting an item with multiple credits or an edge with multiple
+pieces of evidence. Detailed tables display up to twelve results.
 
 ## Implementation instructions
 

@@ -1,6 +1,6 @@
 # LOK-066 Full regression
 
-**Status** Planned. Architecture and task authorization required before implementation.
+**Status** Full local regression verified. Hosted release checks remain open.
 
 ## Problem being solved
 

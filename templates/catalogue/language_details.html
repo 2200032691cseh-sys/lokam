@@ -1,0 +1,13 @@
+{% if item.language_detail.writing_system or item.language_detail.script_sample %}
+  <section aria-labelledby="language-details">
+    <h2 id="language-details">Writing system and script</h2>
+    <dl>
+      {% if item.language_detail.writing_system %}
+        <dt>Writing system</dt><dd><bdi>{{ item.language_detail.writing_system }}</bdi></dd>
+      {% endif %}
+      {% if item.language_detail.script_sample %}
+        <dt>Script sample</dt><dd dir="auto">{{ item.language_detail.script_sample }}</dd>
+      {% endif %}
+    </dl>
+  </section>
+{% endif %}

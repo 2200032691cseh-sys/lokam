@@ -1,6 +1,6 @@
 # LOK-059 Help and policy pages
 
-**Status** Planned. Architecture and task authorization required before implementation.
+**Status** Draft routes verified locally. Named reviews and support contact approval remain open.
 
 ## Problem being solved
 

@@ -2,6 +2,43 @@
 
 **Architecture approved November 24, 2026.** Execution is authorized across the backlog. Complete each dependency and record verification evidence before marking a task done. Tasks without a status below are pending.
 
+## What is pending before launch
+
+Lokam is running in password-protected Railway staging with Neon. The
+[latest checks](../docs/progress.md) passed 145 local tests and three
+isolated pgvector tests. Five of six live provider checks passed on
+rerun. MusicBrainz requested a retry delay. Public release remains a no-go. The current scope is
+zero-cost and no-card. Email and beta work are back in scope. Real
+delivery needs an authenticated sender and a test recipient. Beta
+acceptance needs consenting participants and their feedback.
+
+### What needs your input
+
+The independent checks below can proceed with existing access. The
+following items need identities, consent, or approval for beta and
+public release.
+
+| When | What is needed from you |
+|---|---|
+| Before testing real verification and recovery mail | Connect an authenticated zero-cost sender and designate an inbox for the delivery test. The proposed MailerSend Sandbox supplies a test domain. Keep credentials outside chat and Git. |
+| Before private beta (LOK-067) | Approve the invite cap, account expiry, and invite list once volunteers have consented. Identify who will receive incident alerts and acknowledge a drill. Participant feedback is needed to close the beta task. |
+| Before the production decision (LOK-068) | Identify the service operator and jurisdiction, the reviewers who can sign off on policy and content rights, and the support and rights contacts. Record their decisions and approval to publish the draft policies. |
+| Before public deployment (LOK-069) | Approve the release revision and public rollout after the mandatory checks pass. If available free services cannot meet a release requirement, decide whether to keep Lokam in staging or revisit that requirement. Any spending or billing enrollment requires a separate decision. |
+
+### Checks that can continue independently
+
+| Task | Remaining work |
+|---|---|
+| LOK-060–062 | Verify continued Railway Free operation, hosted worker cadence, production-like durable storage, and an independently retained backup and timed restore. Prepare and test incident routing with synthetic data. Acknowledgement requires the named responder. |
+| LOK-063–064 | Run manual NVDA and hosted signed-in accessibility checks. Verify cross-user visibility, private media, imports, and staff permissions on staging with synthetic accounts. |
+| LOK-065–066 | Run representative staging search and Discover load, cold starts, browser interaction timing, and hosted regression. Recheck provider availability and retry behavior without weakening the tests. |
+| LOK-067–069 | Prepare the beta and launch evidence, exercise release smoke checks in staging, and retain the production no-go decision until the prerequisites above are met. |
+
+Optional conversation remains disabled. Its failed benchmark does not
+require owner action unless the feature is proposed for enablement.
+
+## Task status
+
 | Task | Status | Evidence or next action |
 |---|---|---|
 | LOK-001 | Complete | Product acceptance matrix and task index cover the brief. `python scripts/check_docs.py` checks all task links, ordering and release dependencies. |
@@ -26,6 +63,53 @@
 | LOK-020 | Complete | Books support filtered saved states, private literary annotations and separate editions. Verified author identity, ISBN normalization, repeat ingestion and a live Open Library edition response. |
 | LOK-021 | Complete | Verified film credits, release metadata, watch filters and private annotations. Live Wikidata enrichment returned a director and release date. |
 | LOK-022 | Complete | Verified exact Wikidata-to-TVmaze mapping, live seasons and episodes, private multiple favourites and absence of episode-completion states. |
+| LOK-023 | Complete | Verified MusicBrainz artist search and enrichment, distinct recordings and works, typed music filters, private associations and allowlisted listening links. Memories and playlists connect in LOK-033 and LOK-034. |
+| LOK-024 | Complete locally | PostgreSQL workflow and constraints passed, including signed import, private history saves and reviewed media and museum links. Live Wikidata read and Edge accessibility checks passed. See [progress](../docs/progress.md) for verification. |
+| LOK-025 | Complete locally | Verified private personal heritage, reviewed cross-domain links, alphabetical display and no-script Edge reflow. See [progress](../docs/progress.md). |
+| LOK-026 | Complete locally | Verified private collections, coordinate bounds, list and tile failure fallbacks, and a live Wikidata destination read. Public tile capacity remains a staging check. |
+| LOK-027 | Complete locally | Verified private recipes and food notes, restaurant filtering, cited context links and no-script Edge reflow. |
+| LOK-028 | Complete locally | Verified owner-scoped Unicode words and phrases, dictionary links, known state, cited script details and no-script Edge reflow. |
+| LOK-029 | Complete locally | Verified typed stories and traditions, historical context labels, reviewed links, private notes and Edge reflow. |
+| LOK-030 | Complete locally | Verified cited concepts, reviewed recommendations, private reflections and no-script keyboard reflow. |
+| LOK-031 | Complete locally | Verified undated private experiences, memories and favourites, reviewed destination and learning links, and no-script Edge reflow. |
+| LOK-032 | Complete locally | Verified typed learning formats, private links and notes, cited discovery, URL validation and no-script Edge reflow. |
+| LOK-033 | Complete locally | Verified private album media, editing, download and deletion, and immediate memory photo revocation. |
+| LOK-034 | Complete locally | Verified entry order, private saved-item isolation, consented covers and revocable bookmarks and discovery. |
+| LOK-035 | Complete locally | Verified cross-domain favourites, Home filtering, anonymous preview and current privacy. |
+| LOK-036 | Complete locally | Verified all eligible aspiration types, optional fulfilment, manual order, revocation and no-script Edge reflow. |
+| LOK-037 | Complete locally | Verified authorized distinct counts, source explanations and accessible no-script tables. |
+| LOK-038 | Complete locally | Verified manual-only timeline, optional dates, linked-record revocation and no-script Edge reflow. |
+| LOK-039 | Complete locally | Verified staff review, dry runs, preserved references and annotations, conflict rollback and concurrent retries. |
+| LOK-040 | Complete locally | Verified English and Telugu search, exact IDs, typo tolerance, scoped suggestions and PostgreSQL index plans. |
+| LOK-041 | Complete locally | Verified typed categories, candidate provenance, provider expiry and withdrawal, reviewed feed import and Edge reflow. |
+| LOK-042 | Complete locally | Measured pinned E5-small on CPU. Overall recall was unchanged and Telugu recall fell, so semantic suggestions stay disabled. |
+| LOK-043 | Complete locally | Verified offline ONNX precomputation, version constraints, exact pgvector, timeout and lexical fallback. The flag defaults off. |
+| LOK-044 | Complete locally | Verified normalized ranking, repeated evidence, creator and kind caps, and a sourced exploration slot. |
+| LOK-045 | Complete locally | Verified distinct labels, direct and two-hop source explanations, and withdrawal of factual paths. |
+| LOK-046 | Complete locally | Verified optional themes, public cold-start titles, filtered recommendations and owner-only Rediscovery. |
+| LOK-047 | Complete locally | Verified dismissal, score reduction, member isolation and repeat-safe reset with saved-item rebuild. |
+| LOK-048 | Complete locally | Measured labelled ranking, diversity, coverage, query cost, and zero private results or unsupported factual claims in the fixture. |
+| LOK-049 | Complete locally | Verified follow requests, mutual state, scoped connections, no public counts and immediate revocation. |
+| LOK-050 | Complete locally | Verified public profile and collection URLs, search eligibility and revocation. |
+| LOK-051 | Complete locally | Verified opt-in, public saved-item overlap and private-origin exclusion. |
+| LOK-052 | Complete locally | Verified bilateral blocking, follow and request cancellation, private reporting and retry-safe throttling. |
+| LOK-053 | Complete locally | Implemented staff MFA, assigned evidence, audited decisions and independent appeals. See [progress](../docs/progress.md). |
+| LOK-054 | Complete locally | Verified private notifications, deduplication, relationship revocation and bilateral block suppression. |
+| LOK-055 | Staging plain-text processing verified | Confirmed an HTTPS import and processed it against Neon with a bounded local worker. Real third-party fixtures and hosted scheduling remain open. |
+| LOK-056 | Local and staging export verified | Verified versioned JSON, reauthentication, owner-only access, expiry and library roundtrip. The staging job ran from a bounded workstation worker. |
+| LOK-057 | Complete locally | Verified freeze, interrupted deletion, shared catalogue preservation and simulated restore replay. |
+| LOK-058 | Enablement held | Local candidate failed five synthetic checks. The conversation entry point remains unavailable. |
+| LOK-059 | Drafts verified locally | Six restricted policy routes and support links passed checks. Named review and publication remain open. |
+| LOK-060 | Hosted web, rollback and Trial cron verified | Railway HTTPS, Neon readiness, rollback and two scheduled Trial worker executions passed. Free-plan scheduling, mail and durable storage configuration remain open. |
+| LOK-061 | Neon restore, Trial volume and retained synthetic recovery verified | A retained synthetic media backup restored in 11.42 seconds with checksum and erasure replay verified. Independent hosted media backups, cadence and full recovery remain open. |
+| LOK-062 | Local and hosted drills verified | Railway detected a simulated missing backup and wrote an aggregate alert to a temporary sink. External alert delivery and responder acknowledgement remain open. |
+| LOK-063 | Local and hosted automated evidence | Axe passed across 40 local routes, five hosted public-facing pages and four signed-in staging pages. Manual NVDA and remaining hosted signed-in workflows remain open. |
+| LOK-064 | Local tests and hosted smoke passed | Hosted password gate, login CSRF, staff MFA, import ownership, private media isolation, and profile visibility revocation passed. Additional signed-in privacy flows and durable media recovery remain open. |
+| LOK-065 | Representative staging load and SQL latency measured | Warm search p95 was 2,272 ms. A separate Railway trace measured 709 ms of SQL in a 728 ms warm signed-in request. The search target, cold starts, INP and staging acceptance remain open. |
+| LOK-066 | Local regression verified | 145 local tests and three isolated pgvector tests passed. Five of six live provider checks passed on rerun. MusicBrainz and hosted release evidence remain open. |
+| LOK-067 | Beta preparation recorded | Hosted environment, bounded cohort and participant feedback remain open. |
+| LOK-068 | No-go recorded | Hosted acceptance, policy sign-off and production approval remain open. |
+| LOK-069 | Local probe verified | Live deployment, account and publication smoke, and rollback remain open. |
 
 LOK-017 tests the architecture end to end with one user. LOK-058 is optional. LOK-067 is private beta and LOK-068 is the public launch gate.
 

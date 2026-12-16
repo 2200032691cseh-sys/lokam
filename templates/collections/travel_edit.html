@@ -1,0 +1,17 @@
+{% extends "platform/base.html" %}
+{% block title %}Travel collection | Lokam{% endblock %}
+{% block content %}
+<h1>{% if collection.pk %}{{ collection.title }}{% else %}New travel collection{% endif %}</h1>
+<p><a href="{% url 'collections:travel' %}">Travel collections</a></p>
+<form method="post">
+  {% csrf_token %}
+  {% include "components/form_fields.html" %}
+  <button type="submit">Save collection</button>
+</form>
+{% if collection.pk %}
+<form method="post">
+  {% csrf_token %}
+  <button type="submit" name="action" value="delete">Delete collection</button>
+</form>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,12 @@
+{% if history.start_year or history.end_year %}
+  <dl>
+    {% if history.start_year %}
+      <dt>Start year</dt>
+      <dd>{% if history.start_year < 0 %}{{ history.start_year|stringformat:"d"|slice:"1:" }} BCE{% else %}{{ history.start_year }} CE{% endif %}</dd>
+    {% endif %}
+    {% if history.end_year %}
+      <dt>End year</dt>
+      <dd>{% if history.end_year < 0 %}{{ history.end_year|stringformat:"d"|slice:"1:" }} BCE{% else %}{{ history.end_year }} CE{% endif %}</dd>
+    {% endif %}
+  </dl>
+{% endif %}

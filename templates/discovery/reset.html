@@ -1,0 +1,12 @@
+{% extends "platform/base.html" %}
+{% block title %}Reset recommendations | Lokam{% endblock %}
+{% block content %}
+<h1>Reset recommendations</h1>
+<p>Reset clears selected themes and recommendation feedback. Your saved items stay in your library.</p>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_div }}
+  <button type="submit">Reset recommendations</button>
+</form>
+<p><a href="{% url 'discovery:discover' %}">Cancel and return to Discover</a></p>
+{% endblock %}

@@ -1,6 +1,6 @@
 # LOK-053 Moderator and administrator tools
 
-**Status** Planned. Architecture and task authorization required before implementation.
+**Status** Complete locally. See [verification](../docs/progress.md).
 
 ## Problem being solved
 
