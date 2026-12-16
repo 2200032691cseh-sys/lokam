@@ -15,7 +15,19 @@ local resolver failed.
 Deployment `ece0fd07-8aa8-4449-8fa9-f1938d433525` passed liveness,
 anonymous access protection and authenticated database readiness. The
 small-catalogue timings do not verify the 500 ms indexed-search target.
-The 1,000-row search and Discover fixture needs a rerun on this configuration.
+The 1,000-book fixture was then rerun on this configuration with one
+initial request and 20 warm requests per route at four-way concurrency.
+All requests returned 200 and search returned the expected title.
+
+| Route | Initial request | Warm p95 | Warm maximum |
+|---|---:|---:|---:|
+| Search | 2,216 ms | 3,080 ms | 3,153 ms |
+| Discover | 3,990 ms | 5,761 ms | 5,997 ms |
+
+Compared with the synchronous worker, warm p95 fell by 62% for search
+and 61% for Discover. Search still exceeded 500 ms. Railway's observed
+upstream times also exceeded 500 ms. Removed the account, session,
+catalogue records, tags and vocabulary term after the run.
 
 ## LOK-065 representative staging load
 
