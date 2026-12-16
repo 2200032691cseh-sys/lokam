@@ -3,6 +3,19 @@
 See the [launch checklist](../tasks/README.md#what-is-pending-before-launch)
 for remaining work and the decisions that require the project owner.
 
+## LOK-065 bounded database connection reuse
+
+Added an opt-in connection lifetime with health checks and retained
+the per-request default. Railway staging uses a 30-second lifetime.
+Deployment `5bb76d91-4bb8-44a6-9345-c319aa3f8568` passed liveness,
+password protection and authenticated readiness.
+
+With four Gunicorn threads and 12 warm requests on the same small
+catalogue, search median fell from 1,748 ms to 734 ms. The maximum
+fell from 2,456 ms to 2,356 ms. Five focused tests passed, as did Ruff
+and formatting checks. The representative search and Discover targets
+and the effect on Neon usage remain open.
+
 ## LOK-065 hosted database timing
 
 Railway staging runs in Amsterdam, while its Neon database is in
