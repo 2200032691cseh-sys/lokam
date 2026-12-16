@@ -3,6 +3,29 @@
 See the [launch checklist](../tasks/README.md#what-is-pending-before-launch)
 for remaining work and the decisions that require the project owner.
 
+## LOK-061 hosted recovery and retention gate
+
+The linked Railway staging app has no persistent media volume.
+A read-only Neon inventory returned zero media asset records and
+zero ready records. Staging therefore has no existing media objects
+to recover. The retained workstation archive covers synthetic
+media only.
+
+Mounted a disposable Railway Trial volume and wrote a synthetic
+image. The initial attempt looked for the volume instance before
+its deployment created it. The retry found the instance after the
+seed deployment succeeded. Railway's API rejected the daily
+backup schedule request, so no native backup or restore was run.
+Railway support documents native volume backups as a Pro feature.
+The disposable services were removed and their volumes were
+marked for deletion. Ordinary staging passed liveness, password
+protection and authenticated Neon readiness.
+
+The production recovery gate requires a durable private media
+store, a separately retained erasure journal, and authorized
+backup storage and scheduling that can be exercised together.
+No paid plan was enrolled.
+
 ## LOK-065 search query latency breakdown
 
 Instrumented the standard Django search view in Railway using a

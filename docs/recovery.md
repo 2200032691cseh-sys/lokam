@@ -35,6 +35,20 @@ the database, imports the dump transactionally, and replays erasure
 before reporting its runtime. A failed attempt leaves the environment
 isolated for inspection and requires a fresh target for retry.
 
+### Hosted recovery status
+
+Railway staging currently has no persistent media mount or media asset
+records. The Trial rejected configuration of a daily volume backup
+schedule on a disposable volume. A native volume snapshot belongs to
+the same Railway project and environment, so even an eligible plan
+needs a separate recovery copy to meet the independent retention
+target. [Railway backups](https://docs.railway.com/volumes/backups)
+
+The launch gate requires a durable private media store, an independent
+erasure journal, and encrypted snapshots retained separately from
+the source. Verify a scheduled snapshot and its expiry policy before
+restoring a selected snapshot into an isolated environment.
+
 The local PostgreSQL 17 drill used an encrypted synthetic database and
 two linked media objects. It restored the retained row and matching
 media hash and removed the erased row and object. Snapshot age was

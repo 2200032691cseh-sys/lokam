@@ -1,6 +1,6 @@
 # LOK-061 Backup and restore drills
 
-**Status** [Encrypted Neon staging database restored](../docs/progress.md#lok-061-neon-database-restore-drill) into an isolated local database. Hosted media, retained backups, backup cadence and full recovery targets remain open.
+**Status** Neon database restore and a locally retained synthetic media restore passed. The [hosted recovery gate](../docs/progress.md#lok-061-hosted-recovery-and-retention-gate) remains open because staging has no durable media mount and Railway Trial rejected the daily backup schedule.
 
 ## Problem being solved
 
