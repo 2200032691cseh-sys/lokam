@@ -3,6 +3,21 @@
 See the [launch checklist](../tasks/README.md#what-is-pending-before-launch)
 for remaining work and the decisions that require the project owner.
 
+## LOK-064 hosted private media processing
+
+Railway pre-deploy drill `9b17f252-7c71-4831-9448-f1cbd19339fb`
+processed a synthetic JPEG using the staging worker. The original
+was removed and the owner received a 480 × 240 WebP without EXIF,
+with a private no-store response. An unrelated synthetic account
+received 404. A second worker job deleted the database asset and
+both variants. The synthetic accounts and the temporary hook were
+removed after the drill.
+Ordinary deployment `574c5575-fc0d-4bc4-a483-12283bd5826d` then
+passed liveness, password protection and Neon readiness.
+
+The drill used temporary container storage. Verification of durable
+hosted media recovery remains open.
+
 ## LOK-064 hosted staff MFA
 
 A synthetic staff reviewer signed in to Railway staging over HTTPS.
