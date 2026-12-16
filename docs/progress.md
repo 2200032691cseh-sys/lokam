@@ -3,6 +3,16 @@
 See the [launch checklist](../tasks/README.md#what-is-pending-before-launch)
 for remaining work and the decisions that require the project owner.
 
+## LOK-064 hosted staff MFA
+
+A synthetic staff reviewer signed in to Railway staging over HTTPS.
+The moderation queue redirected to MFA after password sign-in and
+after an incorrect authenticator code. A valid TOTP rotated the
+session, opened the moderation queue, and recorded an audit event.
+Removed the synthetic reviewer, device, sessions and audit fixture.
+The local moderation browser and release boundary suite passed three
+tests.
+
 ## LOK-065 bounded database connection reuse
 
 Added an opt-in connection lifetime with health checks and retained
