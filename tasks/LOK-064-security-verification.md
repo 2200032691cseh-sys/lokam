@@ -1,6 +1,6 @@
 # LOK-064 Security verification
 
-**Status** Local security tests and [hosted password gate, headers and login CSRF smoke](../docs/progress.md#hosted-staging-follow-up) passed. Hosted cross-user, media, import and staff checks remain open.
+**Status** Local security tests and hosted password gate, headers and login CSRF checks passed. [Hosted cross-account checks](../docs/progress.md#lok-064-hosted-cross-account-access-checks) verified import previews and media listings. Hosted media processing, broader visibility checks and staff MFA remain open.
 
 ## Problem being solved
 

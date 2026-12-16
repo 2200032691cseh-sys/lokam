@@ -3,6 +3,20 @@
 See the [launch checklist](../tasks/README.md#what-is-pending-before-launch)
 for remaining work and the decisions that require the project owner.
 
+## LOK-064 hosted cross-account access checks
+
+Two synthetic members signed in over Railway HTTPS. The owner submitted
+a plain-text import through the normal form and could open its preview.
+The other member received 404 for the same preview URL, with no title
+in the response. The owner could see a synthetic image record in their
+media list, and the other member's list omitted it. This checked media
+metadata isolation. Hosted image processing and file recovery still
+need verification. Removed the accounts, sessions and fixtures.
+
+The focused media, memories and browser import suite passed seven
+tests, with one live provider test skipped. It covered local private
+image processing and browser import confirmation.
+
 ## Django security update
 
 The dependency audit found seven advisories in Django 5.2.19. Updated
