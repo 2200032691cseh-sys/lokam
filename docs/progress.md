@@ -3,6 +3,29 @@
 See the [launch checklist](../tasks/README.md#what-is-pending-before-launch)
 for remaining work and the decisions that require the project owner.
 
+## LOK-065 representative staging load
+
+Ran the 1,000-book and 40-tag synthetic fixture against Railway staging.
+An authenticated member with one favourite exercised catalogue search
+and Discover. Each route had one initial request and 20 warm requests
+with four concurrent clients. All requests returned 200, and search
+returned the expected title.
+
+| Route | Initial request | Warm p95 | Warm maximum |
+|---|---:|---:|---:|
+| Search | 2,498 ms | 8,198 ms | 8,353 ms |
+| Discover | 4,023 ms | 14,880 ms | 14,912 ms |
+
+These are end-to-end workstation timings. Railway also reported
+multi-second upstream times. Staging uses one Gunicorn worker with its
+default synchronous configuration. Search exceeded the 500 ms
+acceptance target, and cold-start and browser INP acceptance remain open.
+
+Fixture cleanup first hit the protected tag reference. Removed the
+40 matching tags before deleting the 1,000 exact-title fixture records
+and the fixture vocabulary term. The synthetic member and session
+were also removed.
+
 ## LOK-060 hosted worker execution
 
 A temporary Railway pre-deploy command enqueued one synthetic

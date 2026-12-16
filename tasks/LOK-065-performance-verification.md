@@ -1,6 +1,6 @@
 # LOK-065 Performance verification
 
-**Status** Local baseline and [concurrent staging search and desktop browser samples](../docs/progress.md#lok-064-and-lok-065-staging-checks) recorded. Representative load, cold starts, INP and runtime acceptance remain open.
+**Status** Local baseline, desktop browser samples and [representative staging load](../docs/progress.md#lok-065-representative-staging-load) recorded. Staging search exceeded its target. Remediation, cold starts, INP and runtime acceptance remain open.
 
 ## Problem being solved
 
