@@ -105,7 +105,7 @@ require owner action unless the feature is proposed for enablement.
 | LOK-062 | Local drill verified | Generic health, redacted events, local incident routing and rotation passed. Hosted acknowledgement remains open. |
 | LOK-063 | Local and hosted automated evidence | Axe passed across 40 local routes, five hosted public-facing pages and four signed-in staging pages. Manual NVDA and remaining hosted signed-in workflows remain open. |
 | LOK-064 | Local tests and hosted smoke passed | Hosted password gate, login CSRF, moderation denial, import preview ownership and media listing isolation passed. Hosted media and import processing, broader visibility checks and staff MFA remain open. |
-| LOK-065 | Representative staging load measured | After Gunicorn tuning, warm p95 was 3,080 ms for search and 5,761 ms for Discover with four concurrent clients. Search still exceeds its target. Cold starts, INP and staging acceptance remain open. |
+| LOK-065 | Representative staging load measured | With Gunicorn tuning and bounded connection reuse, warm p95 was 2,272 ms for search and 3,888 ms for Discover. Search still exceeds its target. Cold starts, INP and staging acceptance remain open. |
 | LOK-066 | Local regression verified | 145 local tests and three isolated pgvector tests passed. Five of six live provider checks passed on rerun. MusicBrainz and hosted release evidence remain open. |
 | LOK-067 | Beta preparation recorded | Hosted environment, bounded cohort and participant feedback remain open. |
 | LOK-068 | No-go recorded | Hosted acceptance, policy sign-off and production approval remain open. |

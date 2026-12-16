@@ -12,9 +12,15 @@ password protection and authenticated readiness.
 
 With four Gunicorn threads and 12 warm requests on the same small
 catalogue, search median fell from 1,748 ms to 734 ms. The maximum
-fell from 2,456 ms to 2,356 ms. Five focused tests passed, as did Ruff
-and formatting checks. The representative search and Discover targets
-and the effect on Neon usage remain open.
+fell from 2,456 ms to 2,356 ms. Five focused tests passed, as did Ruff,
+formatting and both GitHub checks on the tuning revision.
+
+With the 1,000-book and 40-tag fixture, four concurrent clients completed
+20 warm requests per route. Search p95 fell from 3,080 ms to 2,272 ms.
+Discover p95 fell from 5,761 ms to 3,888 ms. All requests returned 200
+and search returned the fixture title. The test account, session and
+fixture were removed. Search still exceeds the 500 ms target. The
+effect on Neon usage remains open.
 
 ## LOK-065 hosted database timing
 
