@@ -1,28 +1,46 @@
 # Lokam
 
-Lokam is a planned personal website and discovery tool for interests spread across books, film, music, history, culture and travel. It aims to give people one place to keep what they find and discover connections across subjects.
+Lokam is a personal website and discovery app for the things you want to
+remember across books, film, music, history, culture, and travel. Save a book
+with your own notes, add it to a collection, and follow its credited
+connections to a film or another subject. Share the pages you choose to
+publish. A new profile starts private.
 
-## Status
+## What you can do
 
-The local application supports registration and recovery with console email, private-by-default personal websites, a public catalogue, saved items, and related discoveries from verified links and shared subjects. Open Library and Wikidata supply book and screen metadata. See the [task index](tasks/README.md) for verified implementation progress.
+- **Keep a personal library.** Search the shared catalogue or enter a title by
+  hand. Save items, record notes, and organize them into collections.
+- **Build a personal site.** Use profile pages, memories, and a timeline to
+  tell your story. Set visibility per page and preview what a visitor can see.
+- **Find connections.** Discover draws from sourced relationships, shared
+  subjects, and saved interests. Editorial links retain their source records.
+- **Take your data with you.** Preview an import before confirming it,
+  download a versioned JSON export, or request account erasure.
 
-The [development progress log](docs/progress.md) records the current branch, verification and next task.
+Lokam runs on password-protected Railway staging with Neon PostgreSQL.
+The public launch remains gated on email delivery, recurring workers,
+durable media recovery, accessibility review, and performance acceptance.
+The [launch checklist](tasks/README.md#what-is-pending-before-launch) records
+the open items and the [progress log](docs/progress.md) links the evidence.
 
-## Architecture
+## Run it locally
 
-The architecture uses Django 5.2 LTS, Python 3.13, PostgreSQL 17, Django templates and plain CSS. A shared catalogue holds canonical information. User-owned records hold saves, annotations and sharing preferences. PostgreSQL also supports search, graph relationships and bounded background work. See the [architecture](docs/architecture.md), [decision register](docs/decisions/README.md) and [database design](docs/database.md).
+You’ll need Python 3.13, [uv](https://docs.astral.sh/uv/getting-started/installation/),
+and [PostgreSQL 17](https://www.postgresql.org/download/).
 
-## Local setup and testing
-
-Install [uv](https://docs.astral.sh/uv/getting-started/installation/) and [PostgreSQL 17](https://www.postgresql.org/download/windows/). Clone the repository, then install the locked development dependencies.
-
-```powershell
+```sh
+git clone https://github.com/2200032691cseh-sys/lokam.git
+cd lokam
+git switch feat/history
 uv python install 3.13
 uv sync --locked
-Copy-Item .env.example .env
 ```
 
-Create the local database using an administrative PostgreSQL login. Run the following at a `psql` prompt. The local test runner needs `CREATEDB` to manage test databases.
+Copy `.env.example` to `.env`. In PowerShell, run
+`Copy-Item .env.example .env`. On Linux or macOS, run `cp .env.example .env`.
+
+In `psql`, connect as a PostgreSQL administrator and create a local role and
+database. The role needs `CREATEDB` so pytest can create its test database.
 
 ```sql
 CREATE ROLE lokam LOGIN CREATEDB;
@@ -30,19 +48,58 @@ CREATE ROLE lokam LOGIN CREATEDB;
 CREATE DATABASE lokam OWNER lokam;
 ```
 
-Set `LOKAM_DB_PASSWORD` and a unique `LOKAM_SECRET_KEY` in the ignored `.env` file. Keep PostgreSQL bound to loopback for local work. Development uses console email. Test the database login with `psql -h 127.0.0.1 -U lokam -d lokam -c "select 1"`. Run `uv run python scripts/check_docs.py` to verify the planning documents. The [testing plan](docs/testing.md) describes application checks.
+Put the password you just set in `LOKAM_DB_PASSWORD` and set a unique
+`LOKAM_SECRET_KEY` in the ignored `.env` file. Then start Django.
 
-```powershell
-uv run --env-file .env python manage.py check
-uv run --env-file .env pytest --ds=config.settings.test
-uv run ruff check .
-uv run ruff format --check .
+```sh
+uv run --locked --env-file .env python manage.py migrate
+uv run --locked --env-file .env python manage.py runserver
 ```
 
-Start the local app with `uv run --env-file .env python manage.py migrate` and `uv run --env-file .env python manage.py runserver`. Run `uv run --env-file .env python manage.py run_jobs` in another terminal to deliver pending account mail. Use the local origin in `.env` for links printed by the console backend.
+Open <http://127.0.0.1:8000/>. After signing up, run the worker in a second
+terminal. Development prints verification and recovery links to that
+terminal. Run the command again when you queue more work.
 
-## Deployment and limitations
+```sh
+uv run --locked --env-file .env python manage.py run_jobs --limit 20 --seconds 60
+```
 
-The [deployment plan](docs/deployment.md) covers the proposed environment configuration, provider setup and release gates. The [recovery plan](docs/recovery.md) describes backup and restore requirements. Hosting, live integrations and application performance remain unverified.
+## How it’s built
 
-See [contributing](CONTRIBUTING.md), [security reporting](SECURITY.md) and the [changelog](CHANGELOG.md).
+Lokam is a modular Django application on PostgreSQL 17. The HTML comes from
+Django templates, with vanilla JavaScript where it improves interaction.
+Gunicorn serves staging, and WhiteNoise serves versioned static files.
+
+- **Catalogue and identity.** Canonical records and source references
+  belong to the shared catalogue. Saves, notes, and sharing choices belong
+  to individual accounts. Search applies visibility before ranking or counting.
+- **Search.** PostgreSQL handles exact identifiers, token search, and
+  trigram matching. The first catalogue page fetches its rows and exact count
+  in one statement. Staging traces measured database round-trip overhead
+  and the performance target remains open.
+- **Background jobs.** Workers claim jobs with PostgreSQL row locks and
+  commit a lease before processing outside the transaction. Completion
+  requires the active lease, so an expired worker cannot finalize a newer claim.
+- **Recovery.** Encrypted bundles carry a database dump, media files, and
+  checksum manifests. Restore runs in isolation and replays the erasure journal
+  before the recovered data can serve requests.
+
+Read the [architecture](docs/architecture.md), [database design](docs/database.md),
+and [invariants](docs/invariants.md) for the decisions behind those boundaries.
+
+## Verify a change
+
+```sh
+uv run --locked --env-file .env pytest
+uv run --locked ruff check .
+uv run --locked ruff format --check .
+uv run --locked python scripts/check_docs.py
+```
+
+The test configuration uses an isolated PostgreSQL test database and
+in-memory email. GitHub Actions runs the repository and application checks
+on pull requests. The [testing guide](docs/testing.md) explains the opt-in
+browser, accessibility, restore, performance, and live-provider checks.
+
+[Contributing](CONTRIBUTING.md) · [Security reporting](SECURITY.md) ·
+[Deployment](docs/deployment.md) · [Backup and recovery](docs/recovery.md)
