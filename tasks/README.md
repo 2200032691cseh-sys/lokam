@@ -101,11 +101,11 @@ require owner action unless the feature is proposed for enablement.
 | LOK-058 | Enablement held | Local candidate failed five synthetic checks. The conversation entry point remains unavailable. |
 | LOK-059 | Drafts verified locally | Six restricted policy routes and support links passed checks. Named review and publication remain open. |
 | LOK-060 | Hosted web, rollback and Trial cron verified | Railway HTTPS, Neon readiness, rollback and two scheduled Trial worker executions passed. Free-plan scheduling, mail and durable storage configuration remain open. |
-| LOK-061 | Neon restore and Trial volume persistence verified | Encrypted staging database restored in 17.44 seconds. A synthetic WebP survived a Railway volume redeploy. Independent hosted media backups, cadence and full recovery remain open. |
+| LOK-061 | Neon restore, Trial volume and retained synthetic recovery verified | A retained synthetic media backup restored in 11.42 seconds with checksum and erasure replay verified. Independent hosted media backups, cadence and full recovery remain open. |
 | LOK-062 | Local and hosted drills verified | Railway detected a simulated missing backup and wrote an aggregate alert to a temporary sink. External alert delivery and responder acknowledgement remain open. |
 | LOK-063 | Local and hosted automated evidence | Axe passed across 40 local routes, five hosted public-facing pages and four signed-in staging pages. Manual NVDA and remaining hosted signed-in workflows remain open. |
 | LOK-064 | Local tests and hosted smoke passed | Hosted password gate, login CSRF, staff MFA, import ownership, private media isolation, and profile visibility revocation passed. Additional signed-in privacy flows and durable media recovery remain open. |
-| LOK-065 | Representative staging load measured | With Gunicorn tuning and bounded connection reuse, warm p95 was 2,272 ms for search and 3,888 ms for Discover. Search still exceeds its target. Cold starts, INP and staging acceptance remain open. |
+| LOK-065 | Representative staging load and SQL latency measured | Warm search p95 was 2,272 ms. A separate Railway trace measured 709 ms of SQL in a 728 ms warm signed-in request. The search target, cold starts, INP and staging acceptance remain open. |
 | LOK-066 | Local regression verified | 145 local tests and three isolated pgvector tests passed. Five of six live provider checks passed on rerun. MusicBrainz and hosted release evidence remain open. |
 | LOK-067 | Beta preparation recorded | Hosted environment, bounded cohort and participant feedback remain open. |
 | LOK-068 | No-go recorded | Hosted acceptance, policy sign-off and production approval remain open. |

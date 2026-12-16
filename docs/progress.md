@@ -3,6 +3,45 @@
 See the [launch checklist](../tasks/README.md#what-is-pending-before-launch)
 for remaining work and the decisions that require the project owner.
 
+## LOK-065 search query latency breakdown
+
+Instrumented the standard Django search view in Railway using a
+1,000-book synthetic catalogue and a query with a verified match.
+Each session type made one request after closing its database
+connection and then four warm requests. Times exclude browser and
+public HTTP transit.
+
+| Session | First request | Warm median | Warm SQL median | SQL statements |
+|---|---:|---:|---:|---|
+| Anonymous | 1,864 ms | 383 ms | 365 ms | Result count and page read |
+| Signed in | 2,007 ms | 728 ms | 709 ms | Session, user, result count and page read |
+
+The signed-in median was dominated by four separate database round
+trips. Session lookup took 171 ms, user lookup 169 ms, result count
+174 ms, and the page read 185 ms at their individual medians. The
+earlier no-match probe used one fewer query because no result page
+needed fetching. The 500 ms target remains open. The synthetic data
+and the temporary deployment hook were removed.
+Ordinary staging deployment `1a76bb98-6313-4f02-981d-f072fb5b6fde`
+passed liveness, password protection and database readiness.
+
+## LOK-061 retained synthetic media backup and restore
+
+Created and retained an age-encrypted backup of a quiesced synthetic
+PostgreSQL database and two WebP files. Removed the source database
+and original files before restoring into an isolated database and
+media directory. The retained image matched its SHA-256 checksum.
+Replaying the separate erasure journal removed the second account
+and image. Snapshot age was 14.04 seconds and restore took 11.42
+seconds. Deleted the disposable restore database and retained the
+encrypted archive, verification record and synthetic erasure journal
+under the workstation's Lokam backup-drill directory. The drill
+identity is stored in a separate directory.
+
+This verifies recovery from a locally retained synthetic backup.
+Production-like retention scheduling, independent storage failure
+domains, and recovery of real hosted media remain open.
+
 ## LOK-056 Railway export verification
 
 A synthetic member requested an export through the staging HTTPS form
