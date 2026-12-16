@@ -24,6 +24,13 @@ if not ALLOWED_HOSTS or any(
 ):
     raise ImproperlyConfigured("LOKAM_ALLOWED_HOSTS must contain explicit hostnames.")
 
+try:
+    db_connection_age = int(os.environ.get("LOKAM_DB_CONN_MAX_AGE", "0"))
+except ValueError as error:
+    raise ImproperlyConfigured("LOKAM_DB_CONN_MAX_AGE must be an integer.") from error
+if not 0 <= db_connection_age <= 60:
+    raise ImproperlyConfigured("LOKAM_DB_CONN_MAX_AGE must be between 0 and 60.")
+
 DATABASES = {
     "default": {
         **BASE_DATABASES["default"],
@@ -31,6 +38,8 @@ DATABASES = {
         "NAME": required_setting("LOKAM_DB_NAME"),
         "USER": required_setting("LOKAM_DB_USER"),
         "PASSWORD": required_setting("LOKAM_DB_PASSWORD"),
+        "CONN_MAX_AGE": db_connection_age,
+        "CONN_HEALTH_CHECKS": db_connection_age > 0,
         "OPTIONS": {
             "connect_timeout": 5,
             "sslmode": "verify-full",

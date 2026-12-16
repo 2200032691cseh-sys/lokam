@@ -28,6 +28,12 @@ must replace inbound forwarding headers before enabling
 `LOKAM_TRUST_PROXY_TLS=1`. Serve static files with WhiteNoise after
 collecting the manifest.
 
+Production defaults to a new database connection per request.
+`LOKAM_DB_CONN_MAX_AGE` accepts 0 to 60 seconds. A positive value
+enables health checks for reused connections. With threaded Gunicorn,
+budget for up to one active database connection per thread and verify
+the effect on Neon sleep and usage before adopting the setting.
+
 Django's strict deployment check also reports HSTS subdomain and preload
 warnings until the operator verifies the host policy. Set
 `LOKAM_HSTS_INCLUDE_SUBDOMAINS=1` only when all affected subdomains use

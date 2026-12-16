@@ -51,6 +51,7 @@ def test_lok_060_production_configuration_requires_distinct_storage(
     }
     for name, value in values.items():
         monkeypatch.setenv(name, value)
+    monkeypatch.delenv("LOKAM_DB_CONN_MAX_AGE", raising=False)
     key = "config.settings.production"
     try:
         with pytest.raises(ImproperlyConfigured, match="must be separate"):
@@ -60,6 +61,15 @@ def test_lok_060_production_configuration_requires_distinct_storage(
         assert config.DATABASES["default"]["OPTIONS"]["sslmode"] == "verify-full"
         assert config.EMAIL_USE_TLS and config.SESSION_COOKIE_SECURE
         assert config.STORAGES["staticfiles"]["BACKEND"].startswith("whitenoise.")
+        assert config.DATABASES["default"]["CONN_MAX_AGE"] == 0
+        assert not config.DATABASES["default"]["CONN_HEALTH_CHECKS"]
+        monkeypatch.setenv("LOKAM_DB_CONN_MAX_AGE", "30")
+        importlib.reload(config)
+        assert config.DATABASES["default"]["CONN_MAX_AGE"] == 30
+        assert config.DATABASES["default"]["CONN_HEALTH_CHECKS"]
+        monkeypatch.setenv("LOKAM_DB_CONN_MAX_AGE", "61")
+        with pytest.raises(ImproperlyConfigured, match="between 0 and 60"):
+            importlib.reload(config)
     finally:
         sys.modules.pop(key, None)
 
