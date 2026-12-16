@@ -3,6 +3,20 @@
 See the [launch checklist](../tasks/README.md#what-is-pending-before-launch)
 for remaining work and the decisions that require the project owner.
 
+## LOK-065 staging Gunicorn tuning
+
+Kept four request threads on one Gunicorn worker after a controlled
+Railway test. Twelve warm catalogue search requests with four concurrent
+clients dropped from 6,872 ms median and 9,672 ms maximum to 1,748 ms
+median and 2,456 ms maximum. Both runs used the same small catalogue and
+verified HTTPS. The workstation used the public DNS answer after its
+local resolver failed.
+
+Deployment `ece0fd07-8aa8-4449-8fa9-f1938d433525` passed liveness,
+anonymous access protection and authenticated database readiness. The
+small-catalogue timings do not verify the 500 ms indexed-search target.
+The 1,000-row search and Discover fixture needs a rerun on this configuration.
+
 ## LOK-065 representative staging load
 
 Ran the 1,000-book and 40-tag synthetic fixture against Railway staging.
