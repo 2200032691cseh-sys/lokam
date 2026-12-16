@@ -1,6 +1,6 @@
 # LOK-060 Staging infrastructure
 
-**Status** Local preflight, Railway staging web smoke, [staging rollback](../docs/progress.md#lok-060-railway-rollback-drill) and [one-shot hosted worker execution](../docs/progress.md#lok-060-hosted-worker-execution) verified. Free-plan operation, mail, durable storage and recurring cadence remain open.
+**Status** Local preflight, Railway staging web smoke, [staging rollback](../docs/progress.md#lok-060-railway-rollback-drill) and [two scheduled executions on Railway Trial](../docs/progress.md#additional-staging-release-drills) verified. Free-plan scheduling, mail and durable storage configuration remain open.
 
 ## Problem being solved
 

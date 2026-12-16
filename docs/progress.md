@@ -16,6 +16,10 @@ a recurring runner for that plan remains open.
 A disposable Singapore service was configured to measure access to
 the Singapore Neon database. The build exceeded the drill timeout and
 produced no latency measurement. The temporary service was removed.
+A second deployment with only Python, psycopg and certifi stalled
+while Railway loaded its build images. It timed out after six
+minutes. Removed the retry service and restored the local CLI link
+to ordinary staging.
 The Amsterdam staging site passed liveness, password protection and
 authenticated readiness after the drills. Its search target remains
 unmet.
