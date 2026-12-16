@@ -95,7 +95,7 @@ require owner action unless the feature is proposed for enablement.
 | LOK-052 | Complete locally | Verified bilateral blocking, follow and request cancellation, private reporting and retry-safe throttling. |
 | LOK-053 | Complete locally | Implemented staff MFA, assigned evidence, audited decisions and independent appeals. See [progress](../docs/progress.md). |
 | LOK-054 | Complete locally | Verified private notifications, deduplication, relationship revocation and bilateral block suppression. |
-| LOK-055 | Implemented locally | Verified preview, permissions, malformed inputs and worker retry. Real third-party fixtures remain open. |
+| LOK-055 | Staging plain-text processing verified | Confirmed an HTTPS import and processed it against Neon with a bounded local worker. Real third-party fixtures and hosted scheduling remain open. |
 | LOK-056 | Complete locally | Verified versioned JSON, reauthentication, owner-only media references, expiry and library roundtrip. |
 | LOK-057 | Complete locally | Verified freeze, interrupted deletion, shared catalogue preservation and simulated restore replay. |
 | LOK-058 | Enablement held | Local candidate failed five synthetic checks. The conversation entry point remains unavailable. |

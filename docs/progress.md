@@ -3,6 +3,15 @@
 See the [launch checklist](../tasks/README.md#what-is-pending-before-launch)
 for remaining work and the decisions that require the project owner.
 
+## LOK-055 staging import processing
+
+A synthetic member submitted and confirmed a plain-text import through
+Railway HTTPS. The confirmation queued one job in Neon. A bounded
+worker on the development workstation claimed it and recorded success.
+The imported title appeared in the owner's preview and was saved to
+their library. The synthetic account and session were removed.
+Hosted scheduling and real third-party import fixtures remain open.
+
 ## LOK-064 hosted cross-account access checks
 
 Two synthetic members signed in over Railway HTTPS. The owner submitted
