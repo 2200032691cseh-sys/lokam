@@ -3,6 +3,20 @@
 See the [launch checklist](../tasks/README.md#what-is-pending-before-launch)
 for remaining work and the decisions that require the project owner.
 
+## LOK-062 Railway incident drill
+
+The Railway pre-deploy drill `5161df9f-77c0-40ed-bf9f-a1d2b018af09`
+ran the operational monitor against Neon. A simulated missing backup
+raised the expected alert. The temporary file sink contained only the
+responder label, aggregate metrics and alert codes. The hook and
+temporary output were removed afterward. Both local operations tests
+passed. The ordinary redeployment passed liveness, password
+protection and Neon readiness. External alert delivery and acknowledgement by a named
+responder remain open.
+
+The MusicBrainz rerun passed two local checks. The live lookup again
+returned a provider retry-delay response, so live acceptance remains open.
+
 ## LOK-064 hosted profile visibility
 
 Two synthetic members tested profile visibility on Railway. The
