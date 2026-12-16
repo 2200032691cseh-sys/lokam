@@ -1,6 +1,7 @@
 from urllib.parse import urlencode
 
 from django.core.paginator import Paginator
+from django.db.models import Count, Window
 from django.http import JsonResponse
 from django.shortcuts import render
 from django.urls import reverse
@@ -23,9 +24,16 @@ def index(request):
     if form.is_valid():
         data = form.cleaned_data
         scope = data["scope"]
-        page_obj = Paginator(search_rows(request.user, **data), 24).get_page(
-            request.GET.get("page")
-        )
+        rows = search_rows(request.user, **data)
+        page_number = request.GET.get("page")
+        if scope == "catalogue" and page_number in (None, "1"):
+            # Get the first page and its exact total in one database round trip.
+            first_page = list(rows.annotate(search_total=Window(Count("pk")))[:24])
+            paginator = Paginator(first_page, 24)
+            paginator.count = first_page[0].search_total if first_page else 0
+            page_obj = paginator.page(1)
+        else:
+            page_obj = Paginator(rows, 24).get_page(page_number)
         if (
             request.user.is_authenticated
             and scope in {"catalogue", "library"}

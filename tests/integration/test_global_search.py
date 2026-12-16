@@ -25,6 +25,39 @@ from apps.search.services import search_rows
 
 
 @pytest.mark.django_db
+def test_lok_040_first_catalogue_page_fetches_exact_count_with_results(
+    client, django_assert_num_queries
+):
+    titles = [f"River guide {index:02}" for index in range(25)]
+    CatalogueItem.objects.bulk_create(
+        [
+            CatalogueItem(
+                kind=ItemKind.BOOK, title=title, title_key=title.lower(), is_public=True
+            )
+            for title in titles
+        ]
+    )
+    path = reverse("search:index")
+    params = {"query": "River guide", "scope": "catalogue"}
+    for page_params in (params, {**params, "page": "1"}):
+        with django_assert_num_queries(1):
+            page = client.get(path, page_params).context["page_obj"]
+        assert page.paginator.count == 25
+        assert page.has_next()
+        assert [row.title for row in page] == titles[:24]
+
+    second = client.get(path, {**params, "page": "2"}).context["page_obj"]
+    assert [row.title for row in second] == titles[24:]
+    assert second.paginator.count == 25
+    with django_assert_num_queries(1):
+        empty = client.get(path, {**params, "query": "No matching result"}).context[
+            "page_obj"
+        ]
+    assert not list(empty)
+    assert empty.paginator.count == 0
+
+
+@pytest.mark.django_db
 def test_lok_040_unicode_partial_token_typo_and_exact_identifier_search(client):
     item = CatalogueItem.objects.create(
         kind=ItemKind.BOOK, title="The Mountain Garden", is_public=True
