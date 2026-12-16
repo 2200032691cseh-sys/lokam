@@ -3,6 +3,22 @@
 See the [launch checklist](../tasks/README.md#what-is-pending-before-launch)
 for remaining work and the decisions that require the project owner.
 
+## LOK-065 hosted database timing
+
+Railway staging runs in Amsterdam, while its Neon database is in
+Singapore. Six paired probes from a Railway pre-deploy container
+measured a median of 1,512.5 ms for a fresh hostname-verified TLS
+connection plus `SELECT 1`, and 186 ms for `SELECT 1` on the same
+connection. The measurements cover connection and query overhead,
+with no search workload.
+
+The initial probe attempted to render the search page before static
+collection and failed. The existing deployment stayed live. The
+database-only retry passed and its temporary pre-deploy hook was
+cleared. The ordinary redeployment passed liveness, password protection,
+authenticated home and readiness. Search acceptance remains open. A nearby database and bounded
+connection reuse are candidates for a separate measured trial.
+
 ## LOK-065 staging Gunicorn tuning
 
 Kept four request threads on one Gunicorn worker after a controlled
