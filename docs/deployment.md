@@ -7,7 +7,7 @@ reviewed before enrollment. Recheck their limits before release.
 
 | Candidate | Current documentation and impact |
 |---|---|
-| Railway staging | HTTPS, password protection and Neon readiness verified. Continued operation on the Free plan, hosted worker cadence, durable private media and rollback still need evidence. |
+| Railway staging | HTTPS, password protection, Neon readiness and staging rollback verified. Continued operation on the Free plan, hosted worker cadence and durable private media still need evidence. |
 | Neon Free | 100 CU-hours, 1 GB storage and 5 GB public transfer per project monthly where applicable. Compute sleeps after 5 minutes; 6-hour instant restore history. Quota exhaustion can suspend access. Docs list pg_trgm and vector; verify both with target credentials. [Plans](https://neon.com/docs/introduction/plans) · [Extensions](https://neon.com/docs/extensions/pg-extensions) |
 | Cloudflare R2 Standard | 10 GB-month, 1M Class A, 10M Class B monthly, free internet egress. Billing enrollment and overage exposure must be confirmed in the account. Use private buckets and request quotas. [Pricing](https://developers.cloudflare.com/r2/pricing/) · [Enrollment](https://developers.cloudflare.com/r2/get-started/) |
 | Cloudflare DNS/CDN | Optional for owned domain; use provider HTTPS hostname in development. Cache versioned static assets only until publication/withdrawal semantics are reviewed. Domain purchase and ownership are open. [DNS](https://developers.cloudflare.com/dns/) |

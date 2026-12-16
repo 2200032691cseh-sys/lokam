@@ -3,6 +3,17 @@
 See the [launch checklist](../tasks/README.md#what-is-pending-before-launch)
 for remaining work and the decisions that require the project owner.
 
+## LOK-060 Railway rollback drill
+
+Deployed a second copy of the patched staging application and verified
+HTTPS liveness, password protection and Neon readiness. Railway rolled
+back to the previous Django 5.2.20 deployment
+`7bf3f935-275a-48d0-9b46-4583fd16b1e1`. The resulting deployment
+`a204eb2e-a5c6-494a-a014-3cbf2a7c28ea` reported success with reason
+`rollback`. Liveness, authenticated home and readiness returned 200,
+and anonymous home returned 401. The current staging password worked
+after rollback. Production rollback remains a separate release check.
+
 ## LOK-055 staging import processing
 
 A synthetic member submitted and confirmed a plain-text import through

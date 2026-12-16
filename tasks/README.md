@@ -29,7 +29,7 @@ public release.
 
 | Task | Remaining work |
 |---|---|
-| LOK-060–062 | Verify continued Railway Free operation, hosted worker cadence, production-like durable storage, an independently retained backup and timed restore, and staging rollback. Prepare and test incident routing with synthetic data. Acknowledgement requires the named responder. |
+| LOK-060–062 | Verify continued Railway Free operation, hosted worker cadence, production-like durable storage, and an independently retained backup and timed restore. Prepare and test incident routing with synthetic data. Acknowledgement requires the named responder. |
 | LOK-063–064 | Run manual NVDA and hosted signed-in accessibility checks. Verify cross-user visibility, private media, imports, and staff permissions on staging with synthetic accounts. |
 | LOK-065–066 | Run representative staging search and Discover load, cold starts, browser interaction timing, and hosted regression. Recheck provider availability and retry behavior without weakening the tests. |
 | LOK-067–069 | Prepare the beta and launch evidence, exercise release smoke checks in staging, and retain the production no-go decision until the prerequisites above are met. |
@@ -100,7 +100,7 @@ require owner action unless the feature is proposed for enablement.
 | LOK-057 | Complete locally | Verified freeze, interrupted deletion, shared catalogue preservation and simulated restore replay. |
 | LOK-058 | Enablement held | Local candidate failed five synthetic checks. The conversation entry point remains unavailable. |
 | LOK-059 | Drafts verified locally | Six restricted policy routes and support links passed checks. Named review and publication remain open. |
-| LOK-060 | Hosted web and staging queue smoke verified | Railway HTTPS, password gate and Neon readiness passed. A local worker completed a staging job. Free-plan operation, mail, durable storage, hosted worker cadence and rollback remain open. |
+| LOK-060 | Hosted web, queue smoke and staging rollback verified | Railway HTTPS, password gate, Neon readiness and rollback passed. A local worker completed a staging job. Free-plan operation, mail, durable storage and hosted worker cadence remain open. |
 | LOK-061 | Neon staging database restore verified | Encrypted staging database restored in 17.44 seconds. Local media and erasure replay passed earlier. Hosted media, retained backups, cadence and full recovery targets remain open. |
 | LOK-062 | Local drill verified | Generic health, redacted events, local incident routing and rotation passed. Hosted acknowledgement remains open. |
 | LOK-063 | Local and hosted automated evidence | Axe passed across 40 local routes, five hosted public-facing pages and four signed-in staging pages. Manual NVDA and remaining hosted signed-in workflows remain open. |
