@@ -3,6 +3,26 @@
 See the [launch checklist](../tasks/README.md#what-is-pending-before-launch)
 for remaining work and the decisions that require the project owner.
 
+## LOK-065 first-page catalogue query
+
+Combined the first catalogue page and exact result count into one
+PostgreSQL statement. Other pages retain the existing pagination path.
+A focused regression test verifies one query for the first page and
+the empty case, plus exact totals and second-page results. Five search
+and public sharing tests passed, along with Ruff and both GitHub checks.
+
+The patched staging deployment
+`1141425b-e24b-4048-a4fc-c171d19a8db6` returned the expected title in
+all 20 warm requests at four-way concurrency. The initial request
+took 1,016 ms, warm p95 was 2,921 ms, and the maximum was 8,207 ms.
+The previous run's p95 was 2,272 ms. This retest did not improve the
+end-to-end p95.
+
+A same-connection Neon comparison alternated both SQL paths against
+the same 1,000 synthetic books. Median time fell from 168 ms to 100 ms
+with identical totals and ordered results. Retained the query reduction
+and removed the synthetic fixtures. The 500 ms release target remains open.
+
 ## LOK-061 hosted recovery and retention gate
 
 The linked Railway staging app has no persistent media volume.
