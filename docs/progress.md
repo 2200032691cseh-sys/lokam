@@ -3,6 +3,19 @@
 See the [launch checklist](../tasks/README.md#what-is-pending-before-launch)
 for remaining work and the decisions that require the project owner.
 
+## LOK-056 Railway export verification
+
+A synthetic member requested an export through the staging HTTPS form
+using their password. A bounded workstation worker processed the
+Neon staging job. The member reauthenticated and downloaded the
+version 1 JSON attachment. A second member received 404 for the
+export detail and could not download it. After setting the synthetic
+export's expiry in the past, the owner could no longer download it
+and the stored payload was cleared. Both synthetic accounts, their
+sessions and the export records were removed.
+
+The focused local export and Edge browser tests both passed.
+
 ## Additional staging release drills
 
 The temporary Railway Trial worker ran the bounded command on a
