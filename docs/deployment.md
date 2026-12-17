@@ -22,7 +22,7 @@ Use a bounded command via monitored local scheduling for beta or a hosting-suppo
 ## Staging preflight
 
 Configure `config.settings.production` with the HTTPS origin, explicit
-hosts, verified PostgreSQL TLS, SMTP credentials and separate absolute,
+hosts, verified PostgreSQL TLS, email credentials and separate absolute,
 persistent paths for private files and the erasure journal. A trusted proxy
 must replace inbound forwarding headers before enabling
 `LOKAM_TRUST_PROXY_TLS=1`. Serve static files with WhiteNoise after
@@ -60,6 +60,20 @@ when a configured runner handles it. Run an account verification and
 recovery delivery test with an approved recipient, verify provider quotas
 in the enrolled accounts, measure worker cadence, and record rollback
 evidence before calling staging verified.
+
+### Railway account email
+
+Railway disables outbound SMTP on Trial and Free. Use
+`LOKAM_EMAIL_TRANSPORT=mailersend` with `LOKAM_MAILERSEND_API_TOKEN`
+and a `LOKAM_DEFAULT_FROM_EMAIL` on the Sandbox sending domain.
+Keep the API token in the staging secret store. The Sandbox can send
+to two recipients before account approval. [Railway email delivery](https://docs.railway.com/networking/outbound-networking) · [MailerSend Sandbox](https://www.mailersend.com/help/sandbox-mode-and-the-professional-trial)
+
+Use the bounded job runner to send queued verification and recovery
+messages. Check that an authorized inbox receives each link and that
+the link works on the staging origin. Provider acceptance is only
+queueing evidence. The `--smtp` preflight option applies to SMTP
+environments.
 
 No external staging accounts, sender, domain or storage were provisioned
 for this check. Persistent mount independence, real SMTP delivery, quotas,

@@ -52,6 +52,7 @@ def test_lok_060_production_configuration_requires_distinct_storage(
     for name, value in values.items():
         monkeypatch.setenv(name, value)
     monkeypatch.delenv("LOKAM_DB_CONN_MAX_AGE", raising=False)
+    monkeypatch.setenv("LOKAM_EMAIL_TRANSPORT", "smtp")
     key = "config.settings.production"
     try:
         with pytest.raises(ImproperlyConfigured, match="must be separate"):

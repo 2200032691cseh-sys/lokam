@@ -107,12 +107,19 @@ MIDDLEWARE = [
     *BASE_MIDDLEWARE[1:],
 ]
 
-EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
-EMAIL_HOST = required_setting("LOKAM_SMTP_HOST")
-EMAIL_HOST_USER = required_setting("LOKAM_SMTP_USER")
-EMAIL_HOST_PASSWORD = required_setting("LOKAM_SMTP_PASSWORD")
-EMAIL_PORT = 587
-EMAIL_USE_TLS = True
+email_transport = os.environ.get("LOKAM_EMAIL_TRANSPORT", "smtp")
+if email_transport == "smtp":
+    EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
+    EMAIL_HOST = required_setting("LOKAM_SMTP_HOST")
+    EMAIL_HOST_USER = required_setting("LOKAM_SMTP_USER")
+    EMAIL_HOST_PASSWORD = required_setting("LOKAM_SMTP_PASSWORD")
+    EMAIL_PORT = 587
+    EMAIL_USE_TLS = True
+elif email_transport == "mailersend":
+    EMAIL_BACKEND = "apps.accounts.email_backend.MailerSendEmailBackend"
+    LOKAM_MAILERSEND_API_TOKEN = required_setting("LOKAM_MAILERSEND_API_TOKEN")
+else:
+    raise ImproperlyConfigured("LOKAM_EMAIL_TRANSPORT must be smtp or mailersend.")
 EMAIL_TIMEOUT = 5
 DEFAULT_FROM_EMAIL = required_setting("LOKAM_DEFAULT_FROM_EMAIL")
 validate_email(DEFAULT_FROM_EMAIL)
